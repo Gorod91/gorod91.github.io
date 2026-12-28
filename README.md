@@ -17,5 +17,5 @@ Il repository è pubblico: niente password, chiavi segrete o dati personali.
 
 - `tornei.json`: i dati, un torneo per riga. Gli `id` di tornei e partite non si cambiano, perché i link aperti sono legati a quelli.
 - `index.html`: la pagina.
-- Profili e link aperti stanno su Supabase, nelle tabelle `vod_profili` e `vod_aperti`. La chiave nella pagina è quella pubblica.
+- Profili, link aperti e posizione nei video stanno su Supabase, nelle tabelle `vod_profili` e `vod_aperti`. La chiave nella pagina è quella pubblica.
 - Niente risultati, punteggi o nomi dopo il primo turno in file, messaggi di commit e testi.

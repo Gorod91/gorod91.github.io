@@ -174,9 +174,10 @@ paint();document.querySelector('.race').addEventListener('click',e=>{const x=e.t
 const API='https://eymvyuqjgnfwlnijjcgw.supabase.co/rest/v1/',PUB='sb_publishable_boOJjOnfDmtwQ0bip1-p3A_KlU8Ji5Y';
 const rest=async(path,o={})=>{const x=await fetch(API+path,{...o,headers:{apikey:PUB,'Content-Type':'application/json',...o.headers}});if(!x.ok){const e=new Error('http '+x.status);e.stato=x.status;throw e}const q=await x.text();return q?JSON.parse(q):null};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-let io=null,seen={},queue=Promise.resolve();
+let fresco=0,io=null,seen={},queue=Promise.resolve();
 const LOCALE={id:'',nome:'Senza profilo',razza:'protoss'};
-const keep=()=>store.set('vod-visti-'+(io?.id||'locale'),seen);
+const adesso=x=>Math.max(Date.now(),(x?.t||0)+1); // regge anche se l'orologio di un altro dispositivo e' avanti
+const keep=()=>{const k='vod-visti-'+(io?.id||'locale'),o=store.get(k)||{};for(const t in o)for(const m in o[t]){const a=seen[t]??={};if(!a[m]||a[m].t<o[t][m].t)a[m]=o[t][m]}store.set(k,seen)};
 const is=(t,m)=>!!seen[t]?.[m]?.v;
 const status=x=>$('sync').textContent=x;
 const solo='I tuoi link aperti per ora sono salvati solo in questo browser.';
@@ -185,14 +186,15 @@ async function sync(){const p=io;if(!p?.id){status('Senza profilo, i link aperti
  try{const srv={};for(let n=0;;n+=1000){const q=await rest('vod_aperti?select=torneo,partita,v,t,s,fine&profilo=eq.'+p.id+'&order=torneo,partita&limit=1000&offset='+n);q.forEach(x=>(srv[x.torneo]??={})[x.partita]={v:x.v,t:+x.t,s:x.s,fine:x.fine});if(q.length<1000)break}
   if(io!==p)return;const mancano=[];
   for(const t in seen)for(const m in seen[t]){const o=srv[t]?.[m];if(!o||o.t<seen[t][m].t)mancano.push([t,m,seen[t][m]])}
-  for(const t in srv)for(const m in srv[t]){const a=seen[t]??={};if(!a[m]||a[m].t<srv[t][m].t)a[m]=srv[t][m]}
+  for(const t in srv)for(const m in srv[t]){const a=seen[t]??={};if(!a[m]||a[m].t<srv[t][m].t)a[m]=srv[t][m];else if(a[m].s==null){a[m].s=srv[t][m].s;a[m].fine=srv[t][m].fine}}
+  fresco=Date.now();
   keep();if(list.length)refresh();status('I link aperti e il tema seguono il profilo '+p.nome+' su ogni dispositivo.');push(mancano)}catch(e){if(io===p)status(solo)}}
 
 // Icone originali dei profili, una per razza.
 const IC={terran:'<path d="M32 10l19 11v22L32 54 13 43V21z"/><path d="M22 37l10-12 10 12"/>',zerg:'<path d="M14 14c4 18 6 26 18 38 12-12 14-20 18-38"/><path d="M32 16v18M24 24c1 6 3 10 8 14 5-4 7-8 8-14"/>',protoss:'<path d="M32 8l12 24-12 24-12-24z"/><path d="M10 20l5 12-5 12M54 20l-5 12 5 12"/>'};
 const av=z=>`<svg class="av" data-r="${esc(z)}" viewBox="0 0 64 64" aria-hidden="true">${IC[z]||IC.protoss}</svg>`;
 const razza=z=>{if(!IC[z])return;root.dataset.race=z;paint();store.set('sc2-razza-ultima',z)};
-function entra(p){io=p;if(p.id)store.set('vod-profilo',p);seen=store.get('vod-visti-'+(p.id||'locale'))||{};razza(p.razza);$('io').innerHTML=av(p.razza)+'<span>'+esc(p.nome)+'</span>';$('chi').hidden=true;$('app').hidden=false;if(list.length)show();sync()}
+function entra(p){io=p;fresco=0;if(p.id)store.set('vod-profilo',p);seen=store.get('vod-visti-'+(p.id||'locale'))||{};razza(p.razza);$('io').innerHTML=av(p.razza)+'<span>'+esc(p.nome)+'</span>';$('chi').hidden=true;$('app').hidden=false;if(list.length)show();sync()}
 async function scegli(){$('app').hidden=true;const c=$('chi');c.hidden=false;c.innerHTML='<p>Carico i profili…</p>';
  let ps;try{ps=await rest('vod_profili?select=id,nome,razza&order=creato')}catch(e){c.innerHTML='<h1>Profili non raggiungibili</h1><p>Riprova tra poco. Puoi comunque guardare i video senza profilo.</p><div class="riga"><button type="button" class="b main" data-a="riprova">Riprova</button><button type="button" class="b" data-a="senza">Continua senza profilo</button></div>';c.onclick=e=>{const a=e.target.dataset.a;a==='riprova'?scegli():a==='senza'&&entra(LOCALE)};return}
  c.innerHTML=`<h1>Chi sta guardando?</h1><div class="ps">${ps.map((p,i)=>`<button type="button" data-i="${i}">${av(p.razza)}<span>${esc(p.nome)}</span></button>`).join('')}<button type="button" data-i="n"><b class="piu" aria-hidden="true">+</b><span>Nuovo profilo</span></button></div>`;
@@ -235,10 +237,12 @@ addEventListener('hashchange',()=>show(true));
 box.addEventListener('click',e=>{const b=e.target.closest('.rev');if(!b)return;const w=$('w-'+b.dataset.id),on=!w.textContent;
  w.textContent=on?names(b.dataset.c):'';b.textContent=on?'Nascondi giocatori':'Mostra giocatori';b.setAttribute('aria-expanded',on)});
 // Aprire un link lo segna come aperto; la casella resta modificabile a mano.
-const opened=e=>{const a=e.target.closest('.go');if(!a||e.button>1)return;const i=a.closest('li').querySelector('input');if(i&&!i.checked){i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}))}};
+const segnaAperto=a=>{const i=a.closest('li').querySelector('input');if(i&&!i.checked){i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}))}};
+const interno=(e,a)=>e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&dove(a.href);
+const opened=e=>{const a=e.target.closest('.go');if(a&&e.button<2&&!interno(e,a))segnaAperto(a)};
 box.addEventListener('click',opened);box.addEventListener('auxclick',opened);
 box.addEventListener('change',e=>{const t=cur(),m=e.target.dataset.m;if(!t||!m)return;
- const g=seen[t.id]??={},x=g[m]={...g[m],v:e.target.checked,t:Date.now()};e.target.closest('li').classList.toggle('seen',e.target.checked);keep();push([[t.id,m,x]])});
+ const g=seen[t.id]??={},x=g[m]={...g[m],v:e.target.checked,t:adesso(g[m])};e.target.closest('li').classList.toggle('seen',e.target.checked);keep();push([[t.id,m,x]])});
 // Aggiorna le caselle senza ridisegnare, per non richiudere i nomi già rivelati.
 const refresh=()=>{const t=cur();if(!t)return home();box.querySelectorAll('input[data-m]').forEach(i=>{i.checked=is(t.id,i.dataset.m);i.closest('li').classList.toggle('seen',i.checked)});
  box.querySelectorAll('.go,.tutto').forEach(a=>{const m=a.dataset.m||a.closest('li').querySelector('input').dataset.m;a.parentElement.querySelector('.prog').textContent=visto(t.id,m,a.href);if(!a.dataset.m)a.textContent=tasto(t.id,m,a.href)})};
@@ -258,11 +262,14 @@ const audio=m=>{if(P){P.muto=m;$('mu').textContent=m?'Attiva audio':'Togli audio
 const orologio=n=>{n=Math.max(0,Math.floor(n));$('pe').textContent=[n/3600|0,n%3600/60|0,n%60].map(x=>String(x).padStart(2,'0')).join(':').replace(/^00:/,'')};
 // Posizione: letta ogni secondo, nel browser ogni 5, sul profilo ogni 20 e a ogni pausa o chiusura.
 // I primi 3 secondi si saltano: il lettore puo' dare ancora un tempo vecchio.
-const segna=me=>{if(me!==P||!me.ora||!me.da||Date.now()-me.da<3000)return;const n=me.ora();if(!(n>0))return;me.pos=n;orologio(n-me.v.s);
+// Dopo un salto il lettore da' ancora il tempo vecchio: per un momento vale la meta.
+const salto=me=>me.meta&&Date.now()-me.meta.t<1500;
+const vaiA=n=>{const me=P;n=Math.max(0,n);me.meta={n,t:Date.now()};me.pos=n;me.finito=false;orologio(n-me.v.s);me.vai(n)};
+const segna=me=>{if(me!==P||!me.ora||!me.da||Date.now()-me.da<3000)return;if(!me.q&&me.leggiQ)me.leggiQ();if(salto(me))return;const n=me.ora();if(!(n>=0))return;me.pos=n;orologio(n-me.v.s);
  if(me.on){me.n=(me.n||0)+1;if(me.n%20===0)salva();else if(me.n%5===0)salva(true)}};
 const salva=solo=>{const me=P;if(!me?.v.m||me.pos==null||!io)return;const{t,m}=me.v,s=Math.floor(me.pos),g=seen[t]??={},x=g[m];
  if(x&&x.s===s&&!!x.fine===!!me.finito&&solo)return;if(me.inviato===s+'|'+!!me.finito)return;
- g[m]={v:x?.v??true,t:Date.now(),s,fine:!!me.finito};keep();if(!solo){me.inviato=s+'|'+!!me.finito;push([[t,m,g[m]]])}};
+ g[m]={v:x?.v??true,t:adesso(x),s,fine:!!me.finito};keep();if(!solo){me.inviato=s+'|'+!!me.finito;push([[t,m,g[m]]])}};
 // Qualita': Twitch la lascia scegliere, YouTube accetta solo l'automatica. La scelta vale per i video successivi.
 const qualita=w=>{const q=$('ql'),l=w?.getQualities?.()||[];q.disabled=!l.length;q.title=l.length?'':'Qui la qualità è automatica';
  if(!l.length){q.innerHTML='<option>Automatica</option>';return}
@@ -275,30 +282,30 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
  $('vid').innerHTML='<div id="slot"></div>';St.classList.toggle('mio',!nat);St.classList.remove('ferma');qualita(null);D.querySelectorAll('.pc [data-k]').forEach(b=>b.hidden=nat&&!['nat','fs'].includes(b.dataset.k));
  $('nat').textContent=nat?'Nascondi durata':'Comandi originali';audio(false);stato(false);velo(nat||v.w?'':'Avvio il video…');
  me.giro=setInterval(()=>segna(me),1000);orologio(da-v.s);
- const partito=()=>{if(!qui())return;stato(true);St.classList.remove('ferma');me.finito=false;me.da||=Date.now();clearTimeout(me.att);clearTimeout(me.muta);if(nat||me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
- const fermo=()=>{if(!qui())return;stato(false);salva();if(!nat&&v.y)St.classList.add('ferma')};
+ const partito=()=>{if(!qui())return;stato(true);St.classList.remove('ferma');me.finito=false;me.ferma=false;me.da||=Date.now();clearTimeout(me.att);clearTimeout(me.muta);if(nat||me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
+ const fermo=()=>{if(!qui()||(salto(me)&&!me.ferma))return;stato(false);salva();if(!nat&&v.y){velo('');St.classList.add('ferma')}};
  const finito=()=>{if(!qui())return;stato(false);me.finito=true;salva();velo('Il video è finito.','')};
  if(!nat&&WK)me.muta=setTimeout(()=>{if(qui()&&!me.on&&me.play){me.zitto(true);audio(true);me.play()}},5000);
  if(!nat&&v.y)me.att=setTimeout(()=>qui()&&!me.on&&velo('Il video è pronto.','Riproduci'),8500);
  try{
   if(v.y){await load('https://www.youtube.com/iframe_api');while(!self.YT?.Player){await new Promise(k=>setTimeout(k,60));if(!qui())return}if(!qui())return;
    const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:da,controls:nat?1:0,disablekb:nat?0:1,fs:nat?1:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>{clearTimeout(me.att);clearTimeout(me.muta);qui()&&velo('YouTube non permette di vedere qui questo video. Usa “Apri sul sito”.')}}});
-   Object.assign(me,{play:()=>y.playVideo(),pause:()=>y.pauseVideo(),ora:()=>y.getCurrentTime?.()||da,vai:n=>y.seekTo(n,true),zitto:m=>m?y.mute():y.unMute(),fine:()=>{try{y.destroy()}catch(e){}}});
+   Object.assign(me,{play:()=>y.playVideo(),pause:()=>y.pauseVideo(),ora:()=>me.da?y.getCurrentTime():da,vai:n=>y.seekTo(n,true),zitto:m=>m?y.mute():y.unMute(),fine:()=>{try{y.destroy()}catch(e){}}});
   }else{await load('https://player.twitch.tv/js/embed/v1.js');if(!qui())return;
    const w=new Twitch.Player('slot',{width:'100%',height:'100%',video:v.w,time:hms(da),controls:!!nat,autoplay:true,muted:false,parent:[location.hostname]});
-   w.addEventListener(Twitch.Player.PLAYING,()=>{partito();if(qui()&&!me.q&&w.getQualities?.().length){me.q=true;qualita(w)}});w.addEventListener(Twitch.Player.PAUSE,fermo);w.addEventListener(Twitch.Player.ENDED,finito);
+   w.addEventListener(Twitch.Player.PLAYING,()=>{partito();me.leggiQ()});w.addEventListener(Twitch.Player.PAUSE,fermo);w.addEventListener(Twitch.Player.ENDED,finito);
    if(Twitch.Player.PLAYBACK_BLOCKED)w.addEventListener(Twitch.Player.PLAYBACK_BLOCKED,()=>{if(qui()&&!nat){w.setMuted(true);audio(true);w.play()}});
-   Object.assign(me,{play:()=>w.play(),pause:()=>w.pause(),ora:()=>w.getCurrentTime()||da,vai:n=>w.seek(n),zitto:m=>w.setMuted(m),setQ:q=>w.setQuality(q)});}
+   Object.assign(me,{leggiQ:()=>{if(qui()&&!me.q&&w.getQualities?.().length){me.q=true;qualita(w)}},play:()=>w.play(),pause:()=>w.pause(),ora:()=>me.da?w.getCurrentTime():da,vai:n=>w.seek(n),zitto:m=>w.setMuted(m),setQ:q=>w.setQuality(q)});}
  }catch(e){if(qui())velo('Non riesco a caricare il lettore. Usa “Apri sul sito”.')}}
 const apri=(u,n,t,m)=>{const v={...dove(u),t,m},x=seen[t]?.[m];if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);$('pn').textContent=n;$('ext').href=u;D.showModal();avvia(v,false)};
 const comando=k=>{if(!P)return;
  if(k==='fs')return intero();
  if(!P.play)return;
  if(k==='nat'){const v={...P.v,da:Math.max(0,Math.floor(P.ora()))};return avvia(v,!P.nat)}
- if(k==='pp')return P.on?P.pause():vai();
+ if(k==='pp'){if(!P.on)return vai();P.ferma=true;return P.pause()}
  if(k==='mu'){P.zitto(!P.muto);return audio(!P.muto)}
- if(k==='ini')return P.vai(P.v.s);
- P.vai(Math.max(0,P.ora()+ +k))};
+ if(k==='ini')return vaiA(P.v.s);
+ vaiA((salto(P)?P.meta.n:P.ora())+ +k)};
 D.querySelector('.pc').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)comando(b.dataset.k)});
 const vai=()=>{if(!P?.play)return;if(P.v.y&&!P.visto){velo('Avvio il video…');return P.play()}velo('');setTimeout(()=>P?.play(),150)}; // Twitch non parte se e' coperto
 St.onclick=e=>{if(scopri){scopri=false;return}if(!e.target.closest('#velo'))comando('pp')};$('vb').onclick=vai;
@@ -306,10 +313,10 @@ $('ext').onclick=()=>D.close();$('px').onclick=()=>D.close();
 D.addEventListener('close',()=>{if(P&&!P.finito)segna(P);salva();giro++;clearTimeout(P?.att);clearTimeout(P?.muta);clearInterval(P?.giro);P?.fine?.();P=null;$('vid').innerHTML='';esciFs();if(list.length&&io)refresh()});
 addEventListener('pagehide',()=>{if(P&&!P.finito)segna(P);salva()});
 // Tastiera: spazio vale sempre play/pausa, anche se il fuoco e' su un pulsante (che si attiva con Invio).
-D.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
+document.addEventListener('keydown',e=>{if(!D.open||e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
  const k=e.key===' '||e.key==='k'?'pp':e.key==='ArrowLeft'?(e.shiftKey?'-60':'-10'):e.key==='ArrowRight'?(e.shiftKey?'60':'10'):{f:'fs',m:'mu'}[e.key.toLowerCase()];
  if(k){e.preventDefault();if(!e.repeat||+k)comando(k)}});
-D.addEventListener('keyup',e=>{if(e.key===' '&&e.target.tagName!=='SELECT')e.preventDefault()});
+document.addEventListener('keyup',e=>{if(D.open&&e.key===' '&&e.target.tagName!=='SELECT')e.preventDefault()});
 // Schermo intero: quello del browser dove c'e' (con prefisso su Safari vecchi), altrimenti il video riempie la pagina (iPhone).
 let quieto,scopri=false;const muovi=()=>{C.classList.remove('fermo');clearTimeout(quieto);if(C.classList.contains('pieno'))quieto=setTimeout(()=>C.classList.add('fermo'),3000)};
 const inFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
@@ -320,6 +327,10 @@ const intero=()=>{if(C.classList.contains('pieno'))return esciFs();const q=C.req
 // Col dito, il primo tocco a comandi nascosti li fa solo ricomparire.
 C.addEventListener('pointerdown',e=>{scopri=e.pointerType==='touch'&&C.classList.contains('fermo')},true);
 ['pointermove','pointerdown','focusin'].forEach(x=>C.addEventListener(x,muovi));
-box.addEventListener('click',e=>{const a=e.target.closest('.go,.tutto');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!dove(a.href))return;e.preventDefault();apri(a.href,a.closest('li')?.querySelector('b').textContent||a.textContent,cur().id,a.dataset.m||a.closest('li').querySelector('input').dataset.m)});
+let apro=false;
+box.addEventListener('click',async e=>{const a=e.target.closest('.go,.tutto');if(!a||!interno(e,a))return;e.preventDefault();if(apro)return;apro=true;
+ const t=cur().id,li=a.closest('li'),m=a.dataset.m||li.querySelector('input').dataset.m;
+ if(io?.id&&Date.now()-fresco>15000)await Promise.race([sync(),new Promise(k=>setTimeout(k,900))]);
+ apro=false;if(li)segnaAperto(a);apri(a.href,li?.querySelector('b').textContent||a.textContent,t,m)});
 }
 </script></body></html>
