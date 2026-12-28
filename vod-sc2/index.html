@@ -273,7 +273,7 @@ box.addEventListener('change',e=>{const t=cur(),m=e.target.dataset.m;if(!t||!m)r
 const refresh=()=>{const t=cur();if(!t)return home();box.querySelectorAll('input[data-m]').forEach(i=>{i.checked=is(t.id,i.dataset.m);i.closest('li').classList.toggle('seen',i.checked)});
  box.querySelectorAll('.go,.tutto').forEach(a=>{const m=a.dataset.m||a.closest('li').querySelector('input').dataset.m;a.parentElement.querySelector('.prog').textContent=visto(t.id,m,a.href);if(!a.dataset.m)a.textContent=tasto(t.id,m,a.href)})};
 
-const ready=fetch('tornei.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{list=j;if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
+const ready=fetch('tornei.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{list=j;if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
 $('io').onclick=()=>{store.del('vod-profilo');scegli()};
 {const p=store.get('vod-profilo');if(/[?&]ospite\b/.test(location.search))entra(LOCALE);else if(p?.id&&p.nome){entra(p);
  rest('vod_profili?select=id,nome,razza&id=eq.'+p.id).then(q=>{if(io!==p)return;if(!q.length){store.del('vod-profilo');return scegli()}if(q[0].razza!==p.razza||q[0].nome!==p.nome){Object.assign(p,q[0]);store.set('vod-profilo',p);razza(p.razza);$('io').innerHTML=av(p.razza)+'<span>'+esc(p.nome)+'</span>'}}).catch(()=>{})}else scegli()}
