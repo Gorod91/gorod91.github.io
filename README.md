@@ -1,1 +1,21 @@
 # gorod91.github.io
+
+Siti e piccole app pubblicati con GitHub Pages dal ramo `main`. Ogni progetto sta in una cartella e risponde a `https://gorod91.github.io/<cartella>/`.
+
+| Cartella | Contenuto |
+| --- | --- |
+| `vod-sc2` | VOD dei tornei di StarCraft II, senza spoiler |
+
+## Aggiungere un progetto
+
+1. Crea una cartella con il suo `index.html`. Non usare il nome di un repository che ha già Pages attivo (per esempio `PosizioneLive`): l'indirizzo sarebbe lo stesso.
+2. Aggiungi il link in `index.html` e una riga nella tabella qui sopra.
+
+Il repository è pubblico: niente password, chiavi segrete o dati personali.
+
+## vod-sc2
+
+- `tornei.json`: i dati, un torneo per riga. Gli `id` di tornei e partite non si cambiano, perché i link aperti sono legati a quelli.
+- `index.html`: la pagina.
+- Profili e link aperti stanno su Supabase, nelle tabelle `vod_profili` e `vod_aperti`. La chiave nella pagina è quella pubblica.
+- Niente risultati, punteggi o nomi dopo il primo turno in file, messaggi di commit e testi.

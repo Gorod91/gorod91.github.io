@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOD SC2 senza spoiler</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="VOD dei tornei di StarCraft II in ordine, senza risultati.">
+<meta name="theme-color" content="#040b19">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600&display=swap">
+<script>try{document.documentElement.dataset.race=JSON.parse(localStorage.getItem("sc2-razza-ultima"))||"protoss"}catch(e){document.documentElement.dataset.race="protoss"}</script>
+<style>
+:root{color-scheme:dark;--bg:#071226;--deep:#040b19;--card:#0e2142;--ink:#f3f3ea;--soft:#b3c4e0;--line:#28487a;--moon:#f0cf7e;--hot:#71dcff;--on:#04202e;--r:8px;--rc:12px}
+:root[data-race=terran]{--bg:#17130f;--deep:#0e0b09;--card:#27211c;--ink:#f6f0e6;--soft:#cdbfae;--line:#55463a;--moon:#ffc78b;--hot:#ff9440;--on:#2a1100;--r:8px;--rc:12px}
+:root[data-race=zerg]{--bg:#190a17;--deep:#10060f;--card:#2c1428;--ink:#f8edf1;--soft:#d5b5c8;--line:#5c2f50;--moon:#eda9c3;--hot:#c4ea4e;--on:#1e2800;--r:8px;--rc:12px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Chakra Petch",Figtree,sans-serif;font-weight:600;line-height:1.05;margin:0}
+p{margin:0}a{color:var(--hot)}
+.in{max-width:980px;margin:auto;padding-inline:max(5vw,16px)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+button{font:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;background:none;border:1px solid var(--line);border-radius:var(--r);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}.b:hover{border-color:var(--hot);color:var(--hot)}
+.b.main{background:var(--hot);border-color:var(--hot);color:var(--on)}.b.main:hover{filter:brightness(1.15);color:var(--on)}
+.b:disabled{opacity:.5;cursor:default}
+.av{display:block;border-radius:var(--rc);fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.av[data-r=terran]{background:#3a2414;stroke:#ff9440}.av[data-r=zerg]{background:#2f1738;stroke:#c4ea4e}.av[data-r=protoss]{background:#0f2c57;stroke:#71dcff}
+/* Scelta del profilo */
+#chi{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:32px;padding:32px 16px;text-align:center;background:var(--deep)}
+#chi h1{font-size:clamp(30px,6vw,46px)}
+.ps{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;max-width:760px}
+.ps button{width:128px;padding:0;background:none;border:0;color:var(--soft);font-size:18px;cursor:pointer}
+.ps .av,.ps .piu{width:128px;height:128px;margin-bottom:10px;border:3px solid transparent;transition:border-color .15s}
+.ps .piu{display:grid;place-items:center;border:2px dashed var(--line);border-radius:var(--rc);font-size:52px;line-height:1}
+.ps button:hover{color:var(--ink)}.ps button:hover .av,.ps button:hover .piu{border-color:var(--hot)}
+.ps span{display:block;overflow-wrap:anywhere}
+#nuovo{display:grid;gap:18px;width:min(380px,90vw);text-align:left}
+#nuovo label{display:block;font-weight:600}#nuovo input[type=text]{display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+#nuovo fieldset{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;border:0}#nuovo legend{padding:0 0 6px;font-weight:600}
+#nuovo fieldset label{display:grid;justify-items:center;gap:6px;padding:12px 4px;font-weight:400;border:1px solid var(--line);border-radius:var(--r);cursor:pointer}
+#nuovo fieldset label:has(:checked){border-color:var(--hot);background:var(--card)}#nuovo fieldset .av{width:52px;height:52px}
+#nuovo fieldset input{position:absolute;opacity:0;width:1px;height:1px}#nuovo fieldset label:has(:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
+.riga{display:flex;flex-wrap:wrap;gap:10px}#err{color:var(--moon);min-height:1.5em}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;margin-bottom:12px}
+#io{margin-left:auto;padding:4px 14px 4px 5px;background:color-mix(in srgb,var(--card) 88%,transparent)}#io .av{width:34px;height:34px;border-radius:6px}
+/* Lettore */
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--ink);background:#000}
+dialog[open]{display:flex;flex-direction:column}
+.pt,.pc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(12px,env(safe-area-inset-left));background:var(--deep)}
+.pt b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pc .sp{flex:1}
+#stage{position:relative;flex:1;min-height:0;background:#000}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#stage.mio iframe{pointer-events:none}
+#tap,#velo{position:absolute;inset:0;width:100%;border:0;color:var(--ink)}#tap{background:none;cursor:pointer}
+#velo{display:grid;place-content:center;justify-items:center;gap:16px;padding:20px;text-align:center;background:var(--deep)}
+#play:fullscreen .pt{display:none}
+@media(max-width:600px){.pc .b{padding:0 12px;font-size:15px}.pc .sp{display:none}}
+</style></head><body>
+<div id="chi" hidden></div>
+<div id="app" hidden>
+
+<style>
+header{position:relative;overflow:hidden;background:var(--deep)}
+header .in{position:relative;padding-block:16px 76px}
+header h1{font-size:clamp(32px,5vw,46px);max-width:13ch}
+header p{max-width:30ch;margin-top:12px;color:var(--soft)}
+header>svg{position:absolute;inset:0;width:100%;height:100%;display:none}
+:root:not([data-race]) .protoss,:root[data-race=protoss] .protoss,:root[data-race=terran] .terran,:root[data-race=zerg] .zerg{display:block}
+.k1{fill:color-mix(in srgb,var(--card) 60%,var(--deep))}.k2{fill:var(--card)}.k3{fill:var(--line)}.k4{fill:var(--hot)}.k5{fill:var(--moon)}.kb{fill:var(--bg)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.back[hidden]{display:none}
+.race{display:inline-flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;border:0}
+.race button{min-height:44px;padding:0 18px;font:600 16px Figtree,system-ui,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:var(--r);cursor:pointer}
+.race button:hover{border-color:var(--hot)}
+.race button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on)}
+@media(max-width:640px){header>svg{top:auto;height:150px}header .in{padding-block:12px 166px}}
+</style>
+<header>
+<svg class="terran" viewBox="0 0 1200 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle class="k1" cx="1040" cy="116" r="86"/>
+<path class="k1" d="M600 320l90-48 70 22 80-40 90 30 110-34 100 40 60-18v48z"/>
+<path class="k2" d="M770 320v-62l26-26h190l26 26v62z"/><path class="k3" d="M796 232h190l8 8H788zM770 288h242v7H770z"/>
+<path class="k4" d="M790 252h28v14h-28zm36 0h28v14h-28zm36 0h28v14h-28zm36 0h28v14h-28zm36 0h28v14h-28z"/>
+<path class="k2" d="M828 232l14-104h20l14 104z"/><path class="k3" d="M837 166h30l2 10h-34zM833 198h38l2 10h-42z"/>
+<path class="k3" d="M806 62c-14 44 18 82 66 76z"/><path class="k2" d="M806 62c22 16 48 44 66 76-30-14-54-42-66-76z"/><path class="k3" d="M838 104l22-26 5 4-22 26z"/><circle class="k4" cx="864" cy="78" r="7"/>
+<path class="k2" d="M1048 320v-14h120v14z"/><path class="k3" d="M1144 306V130h9v176zM1118 170h30v7h-30zM1118 226h30v7h-30z"/>
+<path class="k5" d="M1086 292V160c0-26 10-44 20-54 10 10 20 28 20 54v132z"/><path class="k4" d="M1088 148c3-19 10-33 18-42 8 9 15 23 18 42zM1086 250l-16 26v20h16zM1126 250l16 26v20h-16z"/><circle class="kb" cx="1106" cy="180" r="8"/>
+<path class="kb" d="M0 320v-20h1200v24H0z"/></svg>
+<svg class="zerg" viewBox="0 0 1200 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle class="k1" cx="960" cy="130" r="100"/>
+<path class="k1" d="M480 320c90-50 170-52 270-34s190-46 300-30 110 14 150 10v54z"/>
+<path class="k2" d="M800 320c-6-84 20-140-34-206 78 44 104 120 98 206zM1050 320c-8-96 40-150 34-236 48 80 48 160 28 236zM690 320c-2-44 8-70-18-104 42 22 58 62 54 104z"/>
+<path class="k3" d="M884 320c-10-66-4-108-48-150 70 28 94 88 90 150zM1130 320c0-52 24-78 20-122 34 42 34 82 22 122z"/>
+<path class="k2" d="M900 320c0-52 30-80 66-80s66 28 66 80z"/><circle class="k4" cx="966" cy="284" r="24"/><circle class="k4" cx="924" cy="300" r="10"/><circle class="k4" cx="1010" cy="300" r="11"/><path class="kb" d="M0 320v-20c300-12 500 10 700 0s300-8 500 2v22H0z"/></svg>
+<svg class="protoss" viewBox="0 0 1200 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle class="k1" cx="960" cy="140" r="112"/>
+<path class="k1" d="M600 320l110-44 90 24 60-20h200l70-26 110 40v26z"/>
+<path class="k3" d="M952 0h16l10 92h-36z" opacity=".55"/>
+<path class="k2" d="M780 320v-30h36v-30h36v-30h36v-28h144v28h36v30h36v30h36v30z"/>
+<path class="k3" d="M780 290h360v7H780zM816 260h288v7H816zM852 230h216v7H852zM888 202h144v7H888z"/>
+<path class="k2" d="M922 202l12-92h52l12 92z"/><path class="k3" d="M960 110h26l12 92h-38z"/>
+<path class="k5" d="M922 110h76l-10-16h-56zM912 202h96v-9h-96z"/><path class="k4" d="M940 94a20 20 0 0 1 40 0z"/>
+<path class="k4" d="M944 300v-40a16 16 0 0 1 32 0v40z"/>
+<path class="k2" d="M1118 290l8-96h16l8 96z"/><path class="k5" d="M1124 194h20l-10-14z"/>
+<path class="kb" d="M0 320v-20h1200v24H0z"/></svg>
+<div class="in"><div class="barra"><a class="back" id="back" href="#tornei" hidden>Tutti i tornei</a><button type="button" class="b" id="io" aria-label="Cambia profilo"></button></div><h1 id="ttl">VOD SC2 senza spoiler</h1>
+<p id="sub">Scegli un torneo. Nessun risultato, e i giocatori restano nascosti finché non li riveli tu.</p>
+<fieldset class="race" aria-label="Tema"><button type="button" id="r-terran" data-r="terran">Terran</button><button type="button" id="r-zerg" data-r="zerg">Zerg</button><button type="button" id="r-protoss" data-r="protoss">Protoss</button></fieldset></div>
+</header>
+
+<style>
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rc);padding:clamp(18px,3vw,30px);margin-bottom:20px}
+main{padding-block:8px 40px}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+h2{font-size:30px}.top span{color:var(--soft)}
+.note{color:var(--soft);max-width:66ch;margin-top:8px}
+ol{list-style:none;margin:20px 0 0;padding:0}
+li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+li>div{flex:1 1 200px}.who{display:block;color:var(--moon);font-weight:600}
+.rev{min-height:44px;width:172px;background:none;border:1px solid var(--soft);border-radius:var(--r);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}.rev:hover{border-color:var(--hot);color:var(--hot)}
+li b{display:block;font-weight:600}li small{font-size:15px;color:var(--soft)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--hot);color:var(--on);font-weight:600;text-decoration:none;border-radius:var(--r)}
+.go:hover{filter:brightness(1.15)}
+label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+input{width:22px;height:22px;accent-color:var(--hot);margin:0}
+li.seen>div{opacity:.55}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 20px;margin:18px 0 0;padding:16px 18px;background:var(--deep)}
+.pairs strong{grid-column:1/-1}
+@media(max-width:600px){li>div{flex-basis:100%}.rev{width:156px;font-size:15px}.go{padding:0 14px}}
+.t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:20px 24px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--rc);color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.t:hover{border-color:var(--hot);background:color-mix(in srgb,var(--card) 84%,var(--hot))}.t h2{font-size:26px}.t:hover h2{color:var(--hot)}.t span{color:var(--soft)}.t .n{text-align:right}
+.bar{grid-column:1/-1;height:5px;overflow:hidden;border-radius:var(--r);background:var(--line);margin-top:8px}.bar i{display:block;height:100%;background:var(--hot)}
+.t .pr,.pr{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:var(--moon)}.head{padding:4px 0 18px}
+.pips{display:inline-flex;gap:7px;padding:0 3px}.pips i{width:10px;height:10px;transform:rotate(45deg);border:1.5px solid var(--moon);opacity:.45}.pips .on{background:var(--moon);opacity:1}
+.top-s{padding:28px 24px 26px;border:2px solid var(--moon);background:color-mix(in srgb,var(--card) 55%,var(--line))}.top-s h2{font-size:clamp(28px,4.4vw,36px)}.top-s>span{color:var(--ink)}.top-s .pr{font-weight:600;font-size:18px;color:var(--moon)}.top-s .pips i{width:13px;height:13px}.top-s .pips{gap:9px}.top-s .bar{height:7px;background:color-mix(in srgb,var(--moon) 30%,var(--deep))}.top-s:hover{border-color:var(--hot);background:color-mix(in srgb,var(--card) 40%,var(--line))}
+.year{padding:30px 0 2px;font-size:22px;color:var(--moon)}
+footer p+p{margin-top:10px}
+footer{background:var(--deep);color:var(--soft);padding-block:28px}
+</style>
+<main class="in" id="list"><p class="note" style="padding-block:28px">Carico i tornei…</p></main>
+<footer><div class="in"><p>I video si aprono qui senza mostrare durata e tempo rimanente. Se passi a YouTube, Twitch o sc2links, evita commenti, titoli e video consigliati: possono anticipare l’esito.</p><p>Il livello dei tornei è quello di Liquipedia: S è il massimo, poi A, B e C.</p><p id="sync">I tuoi link aperti sono salvati in questo browser.</p></div></footer>
+</div>
+<dialog id="play" aria-labelledby="pn">
+<div class="pt"><b id="pn"></b><button type="button" class="b" id="px">Chiudi</button></div>
+<div id="stage"><div id="vid"></div><button type="button" id="tap" aria-label="Riproduci o metti in pausa"></button><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Riproduci</button></div></div>
+<div class="pc"><button type="button" class="b main" data-k="pp" id="pp">Pausa</button><button type="button" class="b" data-k="-10">−10 s</button><button type="button" class="b" data-k="10">+10 s</button><button type="button" class="b" data-k="60">+1 min</button><button type="button" class="b" data-k="mu" id="mu">Togli audio</button><button type="button" class="b" data-k="fs">Schermo intero</button><span class="sp"></span><button type="button" class="b" data-k="nat" id="nat">Comandi originali</button><a class="b" id="ext" target="_blank" rel="noopener noreferrer">Apri sul sito</a></div>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),box=$('list');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const safe=u=>/^https:\/\//.test(u)?esc(u):'#tornei';
+const names=c=>{try{return new TextDecoder().decode(Uint8Array.from(atob(c),x=>x.charCodeAt(0)))}catch(e){return 'Giocatori non disponibili'}};
+const day=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('it-IT',o);
+const full={day:'numeric',month:'long',year:'numeric'};
+const range=t=>t.inizio===t.fine?day(t.fine,full):t.inizio.slice(0,4)!==t.fine.slice(0,4)?day(t.inizio,full)+' – '+day(t.fine,full):t.inizio.slice(0,7)===t.fine.slice(0,7)?day(t.inizio,{day:'numeric'})+'–'+day(t.fine,full):day(t.inizio,{day:'numeric',month:'long'})+' – '+day(t.fine,full);
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+let list=[];
+// Riconosce i video incorporabili: {w:id Twitch | y:id YouTube, s:secondi}.
+const dove=u=>{try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,''),q=x.searchParams.get('t')||'',c=/^\d+s?$/.test(q)?parseInt(q):[['h',3600],['m',60],['s',1]].reduce((n,[k,z])=>n+z*(+(q.match(new RegExp('(\\d+)'+k))||[])[1]||0),0);
+ if(h==='twitch.tv'){const i=x.pathname.match(/^\/videos\/(\d+)/);return i&&{w:i[1],s:c}}
+ if(h==='youtube.com'||h==='youtu.be'){const i=h==='youtu.be'?x.pathname.slice(1):x.searchParams.get('v');return i&&{y:i,s:c}}}catch(e){}return null};
+const root=document.documentElement,paint=()=>document.querySelectorAll('.race button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===root.dataset.race));
+paint();document.querySelector('.race').addEventListener('click',e=>{const x=e.target.dataset.r;if(!x)return;razza(x);if(!io)return;io.razza=x;$('io').querySelector('svg').outerHTML=av(x);if(io.id){store.set('vod-profilo',io);rest('vod_profili?id=eq.'+io.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({razza:x})}).catch(()=>{})}});
+
+// Segni: {torneo:{partita:{v:bool,t:ms}}}, per profilo. Copia nel browser, originale su Supabase.
+// La chiave e' pubblica per natura: cosa puo' fare lo decidono le regole del database.
+const API='https://eymvyuqjgnfwlnijjcgw.supabase.co/rest/v1/',PUB='sb_publishable_boOJjOnfDmtwQ0bip1-p3A_KlU8Ji5Y';
+const rest=async(path,o={})=>{const x=await fetch(API+path,{...o,headers:{apikey:PUB,'Content-Type':'application/json',...o.headers}});if(!x.ok){const e=new Error('http '+x.status);e.stato=x.status;throw e}const q=await x.text();return q?JSON.parse(q):null};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let io=null,seen={},queue=Promise.resolve();
+const LOCALE={id:'',nome:'Senza profilo',razza:'protoss'};
+const keep=()=>store.set('vod-visti-'+(io?.id||'locale'),seen);
+const is=(t,m)=>!!seen[t]?.[m]?.v;
+const status=x=>$('sync').textContent=x;
+const solo='I tuoi link aperti per ora sono salvati solo in questo browser.';
+const push=rows=>{const p=io;if(!p?.id||!rows.length)return;queue=queue.then(()=>rest('vod_aperti?on_conflict=profilo,torneo,partita',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows.map(([torneo,partita,x])=>({profilo:p.id,torneo,partita,v:x.v,t:x.t})))})).then(()=>io===p&&status('I link aperti e il tema seguono il profilo '+p.nome+' su ogni dispositivo.')).catch(()=>io===p&&status(solo))};
+async function sync(){const p=io;if(!p?.id){status('Senza profilo, i link aperti restano solo in questo browser.');return}
+ try{const srv={};for(let n=0;;n+=1000){const q=await rest('vod_aperti?select=torneo,partita,v,t&profilo=eq.'+p.id+'&order=torneo,partita&limit=1000&offset='+n);q.forEach(x=>(srv[x.torneo]??={})[x.partita]={v:x.v,t:+x.t});if(q.length<1000)break}
+  if(io!==p)return;const mancano=[];
+  for(const t in seen)for(const m in seen[t]){const o=srv[t]?.[m];if(!o||o.t<seen[t][m].t)mancano.push([t,m,seen[t][m]])}
+  for(const t in srv)for(const m in srv[t]){const a=seen[t]??={};if(!a[m]||a[m].t<srv[t][m].t)a[m]=srv[t][m]}
+  keep();if(list.length)refresh();status('I link aperti e il tema seguono il profilo '+p.nome+' su ogni dispositivo.');push(mancano)}catch(e){if(io===p)status(solo)}}
+
+// Icone originali dei profili, una per razza.
+const IC={terran:'<path d="M32 10l19 11v22L32 54 13 43V21z"/><path d="M22 37l10-12 10 12"/>',zerg:'<path d="M14 14c4 18 6 26 18 38 12-12 14-20 18-38"/><path d="M32 16v18M24 24c1 6 3 10 8 14 5-4 7-8 8-14"/>',protoss:'<path d="M32 8l12 24-12 24-12-24z"/><path d="M10 20l5 12-5 12M54 20l-5 12 5 12"/>'};
+const av=z=>`<svg class="av" data-r="${esc(z)}" viewBox="0 0 64 64" aria-hidden="true">${IC[z]||IC.protoss}</svg>`;
+const razza=z=>{if(!IC[z])return;root.dataset.race=z;paint();store.set('sc2-razza-ultima',z)};
+function entra(p){io=p;if(p.id)store.set('vod-profilo',p);seen=store.get('vod-visti-'+(p.id||'locale'))||{};razza(p.razza);$('io').innerHTML=av(p.razza)+'<span>'+esc(p.nome)+'</span>';$('chi').hidden=true;$('app').hidden=false;if(list.length)show();sync()}
+async function scegli(){$('app').hidden=true;const c=$('chi');c.hidden=false;c.innerHTML='<p>Carico i profili…</p>';
+ let ps;try{ps=await rest('vod_profili?select=id,nome,razza&order=creato')}catch(e){c.innerHTML='<h1>Profili non raggiungibili</h1><p>Riprova tra poco. Puoi comunque guardare i video senza profilo.</p><div class="riga"><button type="button" class="b main" data-a="riprova">Riprova</button><button type="button" class="b" data-a="senza">Continua senza profilo</button></div>';c.onclick=e=>{const a=e.target.dataset.a;a==='riprova'?scegli():a==='senza'&&entra(LOCALE)};return}
+ c.innerHTML=`<h1>Chi sta guardando?</h1><div class="ps">${ps.map((p,i)=>`<button type="button" data-i="${i}">${av(p.razza)}<span>${esc(p.nome)}</span></button>`).join('')}<button type="button" data-i="n"><b class="piu" aria-hidden="true">+</b><span>Nuovo profilo</span></button></div>`;
+ c.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;b.dataset.i==='n'?nuovo(ps):entra(ps[b.dataset.i])}}
+function nuovo(ps){const c=$('chi');c.onclick=null;
+ c.innerHTML=`<h1>Nuovo profilo</h1><form id="nuovo"><label>Nome<input type="text" id="nome" maxlength="16" autocomplete="off" autocapitalize="none" required></label><fieldset><legend>Razza</legend>${['terran','zerg','protoss'].map(z=>`<label><input type="radio" name="z" value="${z}"${z==='protoss'?' checked':''}>${av(z)}${cap(z)}</label>`).join('')}</fieldset><p id="err" role="alert"></p><div class="riga"><button class="b main">Crea profilo</button><button type="button" class="b" id="ann">Annulla</button></div></form>`;
+ $('nome').focus();$('ann').onclick=scegli;
+ $('nuovo').onsubmit=async e=>{e.preventDefault();const nome=$('nome').value.trim(),z=e.target.elements.z.value,er=x=>$('err').textContent=x,b=e.submitter||e.target.querySelector('.main');
+  if(!nome)return er('Scrivi un nome.');if(ps.some(p=>p.nome.toLowerCase()===nome.toLowerCase()))return er('Questo profilo esiste già: torna indietro e sceglilo.');
+  b.disabled=true;try{const[p]=await rest('vod_profili?select=id,nome,razza',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({nome,razza:z})});entra(p)}
+  catch(x){b.disabled=false;er(x.stato===409?'Questo profilo esiste già: torna indietro e sceglilo.':'Non riesco a creare il profilo. Riprova tra poco.')}}}
+
+const LV={S:4,A:3,B:2,C:1};
+const prestige=t=>{const n=LV[t.livello]||0,x=[t.tipo,n?'Livello '+t.livello:'',t.premio?'Montepremi '+t.premio:''].filter(Boolean).map(esc).join(' · ');return x?`<span class="pr">${n?`<span class="pips" aria-hidden="true">${[1,2,3,4].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`:''}${x}</span>`:''};
+const count=t=>{const p=t.giorni.flatMap(g=>g.partite);return[p.filter(m=>is(t.id,m.id)).length,p.length]};
+const ext='target="_blank" rel="noopener noreferrer"';
+function home(){
+ let y='';const n0=new Date(),now=[n0.getFullYear(),String(n0.getMonth()+1).padStart(2,'0'),String(n0.getDate()).padStart(2,'0')].join('-');
+ box.innerHTML=[...list].sort((a,b)=>b.fine.localeCompare(a.fine)).map(t=>{const[n,k]=count(t),yy=t.fine>=now?'In corso':cap(day(t.fine,{month:'long',year:'numeric'})),h=yy!==y?`<h2 class="year">${esc(y=yy)}</h2>`:'';
+ return h+`<a class="t${t.livello==='S'?' top-s':''}" href="#${esc(t.id)}"><h2>${esc(t.nome)}</h2><span class="n">${n} di ${k} aperti</span><span>${esc(range(t))}${t.luogo?', '+esc(t.luogo):''}</span>${prestige(t)}<div class="bar"><i style="width:${k?n/k*100:0}%"></i></div></a>`}).join('')||'<p class="note" style="padding-block:28px">Ancora nessun torneo.</p>';
+}
+function one(t){
+ box.innerHTML=(prestige(t)&&`<div class="head">${prestige(t)}</div>`)+t.giorni.map(g=>`<section><div class="top"><h2>${esc(g.titolo)}</h2><span>${esc(cap(day(g.data,{weekday:'long',day:'numeric',month:'long'})))}</span></div>${g.nota?`<p class="note">${esc(g.nota)}</p>`:''}
+${g.coppie?.length?`<div class="pairs"><strong>Accoppiamenti iniziali</strong>${g.coppie.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+<ol>${g.partite.map(m=>`<li class="${is(t.id,m.id)?'seen':''}"><div><b>${esc(m.fase)}</b><small>${esc(m.info)}</small><span class="who" id="w-${esc(m.id)}" aria-live="polite"></span></div>${m.chi?`<button type="button" class="rev" data-id="${esc(m.id)}" data-c="${esc(m.chi)}" aria-expanded="false" aria-controls="w-${esc(m.id)}">Mostra giocatori</button>`:''}<a class="go" href="${safe(m.url)}" ${ext} aria-label="Guarda: ${esc(m.fase)}">${dove(m.url)?'Guarda':'Su sc2links'}</a><label><input type="checkbox" id="v-${esc(m.id)}" data-m="${esc(m.id)}" ${is(t.id,m.id)?'checked':''}>Aperto</label></li>`).join('')}</ol>
+${g.completo?`<p class="note"><a class="tutto" href="${safe(g.completo.url)}" ${ext}>${esc(g.completo.testo)}</a></p>`:''}</section>`).join('');
+}
+const cur=()=>list.find(t=>t.id===location.hash.slice(1));
+function show(top){
+ const t=cur();$('back').hidden=!t;
+ $('ttl').textContent=t?t.nome:'VOD SC2 senza spoiler';
+ $('sub').textContent=t?range(t)+(t.luogo?', '+t.luogo:'')+'. Guarda le partite nell’ordine in cui le trovi.':'Scegli un torneo. Nessun risultato, e i giocatori restano nascosti finché non li riveli tu.';
+ t?one(t):home();if(top)scrollTo(0,0);
+}
+addEventListener('hashchange',()=>show(true));
+box.addEventListener('click',e=>{const b=e.target.closest('.rev');if(!b)return;const w=$('w-'+b.dataset.id),on=!w.textContent;
+ w.textContent=on?names(b.dataset.c):'';b.textContent=on?'Nascondi giocatori':'Mostra giocatori';b.setAttribute('aria-expanded',on)});
+// Aprire un link lo segna come aperto; la casella resta modificabile a mano.
+const opened=e=>{const a=e.target.closest('.go');if(!a||e.button>1)return;const i=a.closest('li').querySelector('input');if(i&&!i.checked){i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}))}};
+box.addEventListener('click',opened);box.addEventListener('auxclick',opened);
+box.addEventListener('change',e=>{const t=cur(),m=e.target.dataset.m;if(!t||!m)return;
+ const x=(seen[t.id]??={})[m]={v:e.target.checked,t:Date.now()};e.target.closest('li').classList.toggle('seen',e.target.checked);keep();push([[t.id,m,x]])});
+// Aggiorna le caselle senza ridisegnare, per non richiudere i nomi già rivelati.
+const refresh=()=>{const t=cur();if(!t)return home();box.querySelectorAll('input[data-m]').forEach(i=>{i.checked=is(t.id,i.dataset.m);i.closest('li').classList.toggle('seen',i.checked)})};
+
+const ready=fetch('tornei.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{list=j;if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
+$('io').onclick=()=>{store.del('vod-profilo');scegli()};
+{const p=store.get('vod-profilo');if(p?.id&&p.nome){entra(p);
+ rest('vod_profili?select=id,nome,razza&id=eq.'+p.id).then(q=>{if(io!==p)return;if(!q.length){store.del('vod-profilo');return scegli()}if(q[0].razza!==p.razza||q[0].nome!==p.nome){Object.assign(p,q[0]);store.set('vod-profilo',p);razza(p.razza);$('io').innerHTML=av(p.razza)+'<span>'+esc(p.nome)+'</span>'}}).catch(()=>{})}else scegli()}
+addEventListener('visibilitychange',()=>{if(!document.hidden&&io)sync()});
+
+// Lettore: usa le API di Twitch e YouTube senza i loro comandi, che mostrerebbero la durata.
+const js={},load=u=>js[u]??=new Promise((ok,no)=>{const k=document.createElement('script');k.src=u;k.onload=ok;k.onerror=()=>{delete js[u];no()};document.head.append(k)});
+const D=$('play'),St=$('stage');let P=null,giro=0;
+const velo=(x,b)=>{$('velo').hidden=!x;$('vt').textContent=x||'';$('vb').hidden=!b;$('vb').textContent=b||''};
+const stato=on=>{if(P){P.on=on;$('pp').textContent=on?'Pausa':'Riproduci'}};
+const audio=m=>{if(P){P.muto=m;$('mu').textContent=m?'Attiva audio':'Togli audio';$('mu').classList.toggle('main',m)}};
+const hms=n=>`${n/3600|0}h${n%3600/60|0}m${n%60|0}s`;
+async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();P={v,nat,on:false};const me=P;
+ $('vid').innerHTML='<div id="slot"></div>';St.classList.toggle('mio',!nat);$('tap').hidden=nat;D.querySelectorAll('.pc [data-k]').forEach(b=>b.hidden=nat&&!['nat','fs'].includes(b.dataset.k));
+ $('nat').textContent=nat?'Nascondi durata':'Comandi originali';audio(false);stato(false);velo(nat?'':'Avvio il video…');
+ const partito=()=>{if(!qui())return;stato(true);clearTimeout(me.att);if(nat||me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
+ const fermo=()=>{if(!qui()||nat)return;stato(false);velo('In pausa','Riproduci')};
+ const finito=()=>{if(!qui())return;stato(false);velo('Il video è finito.','')};
+ if(!nat)me.att=setTimeout(()=>qui()&&!me.on&&velo('Il video è pronto.','Riproduci'),7000);
+ try{
+  if(v.y){await load('https://www.youtube.com/iframe_api');while(!self.YT?.Player){await new Promise(k=>setTimeout(k,60));if(!qui())return}if(!qui())return;
+   const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:v.s,controls:nat?1:0,disablekb:nat?0:1,fs:nat?1:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>qui()&&velo('Questo video non si può vedere qui. Usa “Apri sul sito”.')}});
+   Object.assign(me,{play:()=>y.playVideo(),pause:()=>y.pauseVideo(),ora:()=>y.getCurrentTime?.()||v.s,vai:n=>y.seekTo(n,true),zitto:m=>m?y.mute():y.unMute(),fine:()=>{try{y.destroy()}catch(e){}}});
+  }else{await load('https://player.twitch.tv/js/embed/v1.js');if(!qui())return;
+   const w=new Twitch.Player('slot',{width:'100%',height:'100%',video:v.w,time:hms(v.s),controls:!!nat,autoplay:true,muted:false,parent:[location.hostname]});
+   w.addEventListener(Twitch.Player.PLAYING,partito);w.addEventListener(Twitch.Player.PAUSE,fermo);w.addEventListener(Twitch.Player.ENDED,finito);
+   if(Twitch.Player.PLAYBACK_BLOCKED)w.addEventListener(Twitch.Player.PLAYBACK_BLOCKED,()=>{if(qui()&&!nat){w.setMuted(true);audio(true);w.play()}});
+   Object.assign(me,{play:()=>w.play(),pause:()=>w.pause(),ora:()=>w.getCurrentTime()||v.s,vai:n=>w.seek(n),zitto:m=>w.setMuted(m)});}
+ }catch(e){if(qui())velo('Non riesco a caricare il lettore. Usa “Apri sul sito”.')}}
+const apri=(u,n)=>{const v=dove(u);$('pn').textContent=n;$('ext').href=u;D.showModal();avvia(v,false)};
+const comando=k=>{if(!P)return;
+ if(k==='fs'){if(document.fullscreenElement)return document.exitFullscreen();return D.requestFullscreen?.().catch(()=>{})}
+ if(!P.play)return;
+ if(k==='nat'){const v={...P.v,s:Math.max(0,Math.floor(P.ora()))};return avvia(v,!P.nat)}
+ if(k==='pp')return P.on?P.pause():P.play();
+ if(k==='mu'){P.zitto(!P.muto);return audio(!P.muto)}
+ P.vai(Math.max(0,P.ora()+ +k))};
+D.querySelector('.pc').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)comando(b.dataset.k)});
+$('tap').onclick=()=>comando('pp');$('vb').onclick=()=>{velo(P?.visto?'':'Avvio il video…');P?.play?.()};
+$('ext').onclick=()=>D.close();$('px').onclick=()=>D.close();
+D.addEventListener('close',()=>{giro++;clearTimeout(P?.att);P?.fine?.();P=null;$('vid').innerHTML='';if(document.fullscreenElement)document.exitFullscreen()});
+D.addEventListener('keydown',e=>{if(P?.nat||e.target.closest('.b')&&e.key===' ')return;const k={' ':'pp',k:'pp',ArrowLeft:'-10',ArrowRight:'10',f:'fs',m:'mu'}[e.key];if(k){e.preventDefault();comando(k)}});
+if(!D.requestFullscreen)D.querySelector('[data-k=fs]').remove();
+box.addEventListener('click',e=>{const a=e.target.closest('.go,.tutto');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!dove(a.href))return;e.preventDefault();apri(a.href,a.closest('li')?.querySelector('b').textContent||a.textContent)});
+}
+</script></body></html>
