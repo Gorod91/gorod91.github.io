@@ -251,7 +251,7 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
  if(!nat&&v.y)me.att=setTimeout(()=>qui()&&!me.on&&velo('Il video è pronto.','Riproduci'),7000);
  try{
   if(v.y){await load('https://www.youtube.com/iframe_api');while(!self.YT?.Player){await new Promise(k=>setTimeout(k,60));if(!qui())return}if(!qui())return;
-   const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:v.s,controls:nat?1:0,disablekb:nat?0:1,fs:nat?1:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>qui()&&velo('Questo video non si può vedere qui. Usa “Apri sul sito”.')}});
+   const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:v.s,controls:nat?1:0,disablekb:nat?0:1,fs:nat?1:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>{clearTimeout(me.att);qui()&&velo('YouTube non permette di vedere qui questo video. Usa “Apri sul sito”.')}}});
    Object.assign(me,{play:()=>y.playVideo(),pause:()=>y.pauseVideo(),ora:()=>y.getCurrentTime?.()||v.s,vai:n=>y.seekTo(n,true),zitto:m=>m?y.mute():y.unMute(),fine:()=>{try{y.destroy()}catch(e){}}});
   }else{await load('https://player.twitch.tv/js/embed/v1.js');if(!qui())return;
    const w=new Twitch.Player('slot',{width:'100%',height:'100%',video:v.w,time:hms(v.s),controls:!!nat,autoplay:true,muted:false,parent:[location.hostname]});
