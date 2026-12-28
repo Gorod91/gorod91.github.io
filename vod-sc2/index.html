@@ -44,14 +44,15 @@ button{font:inherit}
 .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;margin-bottom:12px}
 #io{margin-left:auto;padding:4px 14px 4px 5px;background:color-mix(in srgb,var(--card) 88%,transparent)}#io .av{width:34px;height:34px;border-radius:6px}
 /* Lettore */
-dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--ink);background:#000}
+html:has(dialog[open]){overflow:hidden}
+dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--ink);background:#000}
 dialog[open]{display:flex;flex-direction:column}
 .pt,.pc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(12px,env(safe-area-inset-left));background:var(--deep)}
 .pt b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pc .sp{flex:1}
 #stage{position:relative;flex:1;min-height:0;background:#000}
 #stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#stage.mio iframe{pointer-events:none}
-#tap,#velo{position:absolute;inset:0;width:100%;border:0;color:var(--ink)}#tap{background:none;cursor:pointer}
-#velo{display:grid;place-content:center;justify-items:center;gap:16px;padding:20px;text-align:center;background:var(--deep)}
+#stage.mio{cursor:pointer}
+#velo{position:absolute;inset:0;cursor:default;display:grid;place-content:center;justify-items:center;gap:16px;padding:20px;text-align:center;background:var(--deep)}
 #play:fullscreen .pt{display:none}
 @media(max-width:600px){.pc .b{padding:0 12px;font-size:15px}.pc .sp{display:none}}
 </style></head><body>
@@ -137,7 +138,7 @@ footer{background:var(--deep);color:var(--soft);padding-block:28px}
 </div>
 <dialog id="play" aria-labelledby="pn">
 <div class="pt"><b id="pn"></b><button type="button" class="b" id="px">Chiudi</button></div>
-<div id="stage"><div id="vid"></div><button type="button" id="tap" aria-label="Riproduci o metti in pausa"></button><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Riproduci</button></div></div>
+<div id="stage"><div id="vid"></div><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Riproduci</button></div></div>
 <div class="pc"><button type="button" class="b main" data-k="pp" id="pp">Pausa</button><button type="button" class="b" data-k="-10">−10 s</button><button type="button" class="b" data-k="10">+10 s</button><button type="button" class="b" data-k="60">+1 min</button><button type="button" class="b" data-k="mu" id="mu">Togli audio</button><button type="button" class="b" data-k="fs">Schermo intero</button><span class="sp"></span><button type="button" class="b" data-k="nat" id="nat">Comandi originali</button><a class="b" id="ext" target="_blank" rel="noopener noreferrer">Apri sul sito</a></div>
 </dialog>
 
@@ -242,12 +243,12 @@ const stato=on=>{if(P){P.on=on;$('pp').textContent=on?'Pausa':'Riproduci'}};
 const audio=m=>{if(P){P.muto=m;$('mu').textContent=m?'Attiva audio':'Togli audio';$('mu').classList.toggle('main',m)}};
 const hms=n=>`${n/3600|0}h${n%3600/60|0}m${n%60|0}s`;
 async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();P={v,nat,on:false};const me=P;
- $('vid').innerHTML='<div id="slot"></div>';St.classList.toggle('mio',!nat);$('tap').hidden=nat;D.querySelectorAll('.pc [data-k]').forEach(b=>b.hidden=nat&&!['nat','fs'].includes(b.dataset.k));
- $('nat').textContent=nat?'Nascondi durata':'Comandi originali';audio(false);stato(false);velo(nat?'':'Avvio il video…');
+ $('vid').innerHTML='<div id="slot"></div>';St.classList.toggle('mio',!nat);D.querySelectorAll('.pc [data-k]').forEach(b=>b.hidden=nat&&!['nat','fs'].includes(b.dataset.k));
+ $('nat').textContent=nat?'Nascondi durata':'Comandi originali';audio(false);stato(false);velo(nat||v.w?'':'Avvio il video…');
  const partito=()=>{if(!qui())return;stato(true);clearTimeout(me.att);if(nat||me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
  const fermo=()=>{if(!qui()||nat)return;stato(false);velo('In pausa','Riproduci')};
  const finito=()=>{if(!qui())return;stato(false);velo('Il video è finito.','')};
- if(!nat)me.att=setTimeout(()=>qui()&&!me.on&&velo('Il video è pronto.','Riproduci'),7000);
+ if(!nat&&v.y)me.att=setTimeout(()=>qui()&&!me.on&&velo('Il video è pronto.','Riproduci'),7000);
  try{
   if(v.y){await load('https://www.youtube.com/iframe_api');while(!self.YT?.Player){await new Promise(k=>setTimeout(k,60));if(!qui())return}if(!qui())return;
    const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:v.s,controls:nat?1:0,disablekb:nat?0:1,fs:nat?1:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>qui()&&velo('Questo video non si può vedere qui. Usa “Apri sul sito”.')}});
@@ -263,11 +264,12 @@ const comando=k=>{if(!P)return;
  if(k==='fs'){if(document.fullscreenElement)return document.exitFullscreen();return D.requestFullscreen?.().catch(()=>{})}
  if(!P.play)return;
  if(k==='nat'){const v={...P.v,s:Math.max(0,Math.floor(P.ora()))};return avvia(v,!P.nat)}
- if(k==='pp')return P.on?P.pause():P.play();
+ if(k==='pp')return P.nat?0:P.on?P.pause():vai();
  if(k==='mu'){P.zitto(!P.muto);return audio(!P.muto)}
  P.vai(Math.max(0,P.ora()+ +k))};
 D.querySelector('.pc').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)comando(b.dataset.k)});
-$('tap').onclick=()=>comando('pp');$('vb').onclick=()=>{velo(P?.visto?'':'Avvio il video…');P?.play?.()};
+const vai=()=>{if(!P?.play)return;if(P.v.y&&!P.visto){velo('Avvio il video…');return P.play()}velo('');setTimeout(()=>P?.play(),150)}; // Twitch non parte se e' coperto
+St.onclick=e=>{if(!e.target.closest('#velo'))comando('pp')};$('vb').onclick=vai;
 $('ext').onclick=()=>D.close();$('px').onclick=()=>D.close();
 D.addEventListener('close',()=>{giro++;clearTimeout(P?.att);P?.fine?.();P=null;$('vid').innerHTML='';if(document.fullscreenElement)document.exitFullscreen()});
 D.addEventListener('keydown',e=>{if(P?.nat||e.target.closest('.b')&&e.key===' ')return;const k={' ':'pp',k:'pp',ArrowLeft:'-10',ArrowRight:'10',f:'fs',m:'mu'}[e.key];if(k){e.preventDefault();comando(k)}});
