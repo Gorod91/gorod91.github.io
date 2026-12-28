@@ -25,8 +25,7 @@ button{font:inherit}
 .b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;background:none;border:1px solid var(--line);border-radius:var(--r);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}.b:hover{border-color:var(--hot);color:var(--hot)}
 .b.main{background:var(--hot);border-color:var(--hot);color:var(--on)}.b.main:hover{filter:brightness(1.15);color:var(--on)}
 .b:disabled{opacity:.5;cursor:default}
-.av{display:block;border-radius:var(--rc);fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
-.av[data-r=terran]{background:#3a2414;stroke:#ff9440}.av[data-r=zerg]{background:#2f1738;stroke:#c4ea4e}.av[data-r=protoss]{background:#0f2c57;stroke:#71dcff}
+.av{display:block;object-fit:cover;border-radius:var(--rc)}
 /* Scelta del profilo */
 #chi{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:32px;padding:32px 16px;text-align:center;background:var(--deep)}
 #chi h1{font-size:clamp(30px,6vw,46px)}
@@ -93,44 +92,21 @@ dialog{position:fixed;inset:0;z-index:10;width:100%;height:100dvh;max-width:none
 
 <style>
 header{position:relative;overflow:hidden;background:var(--deep)}
-header .in{position:relative;padding-block:16px 76px}
+header::before,header::after{content:"";position:absolute;inset:0}
+header::before{background:var(--foto) 100% 62%/cover no-repeat}
+header::after{background:linear-gradient(0deg,var(--bg),transparent 72px),linear-gradient(90deg,var(--deep),color-mix(in srgb,var(--deep) 60%,transparent) 38%,transparent 62%)}
+:root{--foto:url(sfondo-protoss.webp)}:root[data-race=terran]{--foto:url(sfondo-terran.webp)}:root[data-race=zerg]{--foto:url(sfondo-zerg.webp)}
+header .in{position:relative;z-index:1;padding-block:16px 84px}
 header h1{font-size:clamp(32px,5vw,46px);max-width:13ch}
 header p{max-width:30ch;margin-top:12px;color:var(--soft)}
-header>svg{position:absolute;inset:0;width:100%;height:100%;display:none}
-:root:not([data-race]) .protoss,:root[data-race=protoss] .protoss,:root[data-race=terran] .terran,:root[data-race=zerg] .zerg{display:block}
-.k1{fill:color-mix(in srgb,var(--card) 60%,var(--deep))}.k2{fill:var(--card)}.k3{fill:var(--line)}.k4{fill:var(--hot)}.k5{fill:var(--moon)}.kb{fill:var(--bg)}
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.back[hidden]{display:none}
 .race{display:inline-flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;border:0}
 .race button{min-height:44px;padding:0 18px;font:600 16px Figtree,system-ui,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:var(--r);cursor:pointer}
 .race button:hover{border-color:var(--hot)}
 .race button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on)}
-@media(max-width:640px){header>svg{top:auto;height:150px}header .in{padding-block:12px 166px}}
+@media(max-width:640px){header::before,header::after{top:auto;height:230px}header::before{background-size:auto 100%;background-position:100% 0}header::after{background:linear-gradient(0deg,var(--bg),transparent 56px),linear-gradient(180deg,var(--deep),transparent 80px)}header .in{padding-block:12px 200px}}
 </style>
 <header>
-<svg class="terran" viewBox="0 0 1200 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle class="k1" cx="1040" cy="116" r="86"/>
-<path class="k1" d="M600 320l90-48 70 22 80-40 90 30 110-34 100 40 60-18v48z"/>
-<path class="k2" d="M770 320v-62l26-26h190l26 26v62z"/><path class="k3" d="M796 232h190l8 8H788zM770 288h242v7H770z"/>
-<path class="k4" d="M790 252h28v14h-28zm36 0h28v14h-28zm36 0h28v14h-28zm36 0h28v14h-28zm36 0h28v14h-28z"/>
-<path class="k2" d="M828 232l14-104h20l14 104z"/><path class="k3" d="M837 166h30l2 10h-34zM833 198h38l2 10h-42z"/>
-<path class="k3" d="M806 62c-14 44 18 82 66 76z"/><path class="k2" d="M806 62c22 16 48 44 66 76-30-14-54-42-66-76z"/><path class="k3" d="M838 104l22-26 5 4-22 26z"/><circle class="k4" cx="864" cy="78" r="7"/>
-<path class="k2" d="M1048 320v-14h120v14z"/><path class="k3" d="M1144 306V130h9v176zM1118 170h30v7h-30zM1118 226h30v7h-30z"/>
-<path class="k5" d="M1086 292V160c0-26 10-44 20-54 10 10 20 28 20 54v132z"/><path class="k4" d="M1088 148c3-19 10-33 18-42 8 9 15 23 18 42zM1086 250l-16 26v20h16zM1126 250l16 26v20h-16z"/><circle class="kb" cx="1106" cy="180" r="8"/>
-<path class="kb" d="M0 320v-20h1200v24H0z"/></svg>
-<svg class="zerg" viewBox="0 0 1200 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle class="k1" cx="960" cy="130" r="100"/>
-<path class="k1" d="M480 320c90-50 170-52 270-34s190-46 300-30 110 14 150 10v54z"/>
-<path class="k2" d="M800 320c-6-84 20-140-34-206 78 44 104 120 98 206zM1050 320c-8-96 40-150 34-236 48 80 48 160 28 236zM690 320c-2-44 8-70-18-104 42 22 58 62 54 104z"/>
-<path class="k3" d="M884 320c-10-66-4-108-48-150 70 28 94 88 90 150zM1130 320c0-52 24-78 20-122 34 42 34 82 22 122z"/>
-<path class="k2" d="M900 320c0-52 30-80 66-80s66 28 66 80z"/><circle class="k4" cx="966" cy="284" r="24"/><circle class="k4" cx="924" cy="300" r="10"/><circle class="k4" cx="1010" cy="300" r="11"/><path class="kb" d="M0 320v-20c300-12 500 10 700 0s300-8 500 2v22H0z"/></svg>
-<svg class="protoss" viewBox="0 0 1200 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle class="k1" cx="960" cy="140" r="112"/>
-<path class="k1" d="M600 320l110-44 90 24 60-20h200l70-26 110 40v26z"/>
-<path class="k3" d="M952 0h16l10 92h-36z" opacity=".55"/>
-<path class="k2" d="M780 320v-30h36v-30h36v-30h36v-28h144v28h36v30h36v30h36v30z"/>
-<path class="k3" d="M780 290h360v7H780zM816 260h288v7H816zM852 230h216v7H852zM888 202h144v7H888z"/>
-<path class="k2" d="M922 202l12-92h52l12 92z"/><path class="k3" d="M960 110h26l12 92h-38z"/>
-<path class="k5" d="M922 110h76l-10-16h-56zM912 202h96v-9h-96z"/><path class="k4" d="M940 94a20 20 0 0 1 40 0z"/>
-<path class="k4" d="M944 300v-40a16 16 0 0 1 32 0v40z"/>
-<path class="k2" d="M1118 290l8-96h16l8 96z"/><path class="k5" d="M1124 194h20l-10-14z"/>
-<path class="kb" d="M0 320v-20h1200v24H0z"/></svg>
 <div class="in"><div class="barra"><a class="back" id="back" href="#tornei" hidden>Tutti i tornei</a><button type="button" class="b" id="io" aria-label="Cambia profilo"></button></div><h1 id="ttl">VOD SC2 senza spoiler</h1>
 <p id="sub">Scegli un torneo. Nessun risultato, e i giocatori restano nascosti finché non li riveli tu.</p>
 <fieldset class="race" aria-label="Tema"><button type="button" id="r-terran" data-r="terran">Terran</button><button type="button" id="r-zerg" data-r="zerg">Zerg</button><button type="button" id="r-protoss" data-r="protoss">Protoss</button></fieldset></div>
@@ -192,7 +168,7 @@ const dove=u=>{try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,''),q=x.
  if(h==='twitch.tv'){const i=x.pathname.match(/^\/videos\/(\d+)/);return i&&{w:i[1],s:c}}
  if(h==='youtube.com'||h==='youtu.be'){const i=h==='youtu.be'?x.pathname.slice(1):x.searchParams.get('v');return i&&{y:i,s:c}}}catch(e){}return null};
 const root=document.documentElement,paint=()=>document.querySelectorAll('.race button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===root.dataset.race));
-paint();document.querySelector('.race').addEventListener('click',e=>{const x=e.target.dataset.r;if(!x)return;razza(x);if(!io)return;io.razza=x;$('io').querySelector('svg').outerHTML=av(x);if(io.id){store.set('vod-profilo',io);rest('vod_profili?id=eq.'+io.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({razza:x})}).catch(()=>{})}});
+paint();document.querySelector('.race').addEventListener('click',e=>{const x=e.target.dataset.r;if(!x)return;razza(x);if(!io)return;io.razza=x;$('io').querySelector('.av').outerHTML=av(x);if(io.id){store.set('vod-profilo',io);rest('vod_profili?id=eq.'+io.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({razza:x})}).catch(()=>{})}});
 
 // Segni: {torneo:{partita:{v:aperto,t:ms,s:secondo del video,fine:bool}}}, per profilo. Copia nel browser, originale su Supabase.
 // La chiave e' pubblica per natura: cosa puo' fare lo decidono le regole del database.
@@ -216,8 +192,8 @@ async function sync(){const p=io;if(!p?.id){status('Senza profilo, i link aperti
   keep();if(list.length)refresh();status('I link aperti e il tema seguono il profilo '+p.nome+' su ogni dispositivo.');push(mancano)}catch(e){if(io===p)status(solo)}}
 
 // Icone originali dei profili, una per razza.
-const IC={terran:'<path d="M32 10l19 11v22L32 54 13 43V21z"/><path d="M22 37l10-12 10 12"/>',zerg:'<path d="M14 14c4 18 6 26 18 38 12-12 14-20 18-38"/><path d="M32 16v18M24 24c1 6 3 10 8 14 5-4 7-8 8-14"/>',protoss:'<path d="M32 8l12 24-12 24-12-24z"/><path d="M10 20l5 12-5 12M54 20l-5 12 5 12"/>'};
-const av=z=>`<svg class="av" data-r="${esc(z)}" viewBox="0 0 64 64" aria-hidden="true">${IC[z]||IC.protoss}</svg>`;
+const IC={terran:1,zerg:1,protoss:1};
+const av=z=>`<img class="av" src="icona-${IC[z]?z:'protoss'}.webp" width="128" height="128" alt="">`;
 const razza=z=>{if(!IC[z])return;root.dataset.race=z;paint();store.set('sc2-razza-ultima',z)};
 function entra(p){io=p;fresco=0;if(p.id)store.set('vod-profilo',p);seen=store.get('vod-visti-'+(p.id||'locale'))||{};razza(p.razza);$('io').innerHTML=av(p.razza)+'<span>'+esc(p.nome)+'</span>';$('chi').hidden=true;$('app').hidden=false;if(list.length)show();sync()}
 async function scegli(){$('app').hidden=true;const c=$('chi');c.hidden=false;c.innerHTML='<p>Carico i profili…</p>';
