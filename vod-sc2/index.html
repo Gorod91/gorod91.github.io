@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VOD SC2 senza spoiler</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="VOD dei tornei di StarCraft II in ordine, senza risultati.">
 <meta name="theme-color" content="#040b19">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icona.png"><link rel="icon" href="icona.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VOD SC2"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600&display=swap">
 <script>try{document.documentElement.dataset.race=JSON.parse(localStorage.getItem("sc2-razza-ultima"))||"protoss"}catch(e){document.documentElement.dataset.race="protoss"}</script>
 <style>
@@ -15,7 +17,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Chakra Petch",Figtree,sans-serif;font-weight:600;line-height:1.05;margin:0}
 p{margin:0}a{color:var(--hot)}
-.in{max-width:980px;margin:auto;padding-inline:max(5vw,16px)}
+.in{max-width:980px;margin:auto;padding-inline:max(5vw,16px,env(safe-area-inset-left),env(safe-area-inset-right))}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
@@ -46,9 +48,9 @@ button{font:inherit}
 /* Lettore */
 html:has(dialog[open]){overflow:hidden}
 dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:var(--ink);background:#000}
-dialog[open]{display:flex;flex-direction:column}
-.pt,.pc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(12px,env(safe-area-inset-left));background:var(--deep)}
-.pt b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pc .sp{flex:1}
+#cine{display:flex;flex-direction:column;width:100%;height:100%;background:#000}
+.pt,.pc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(12px,env(safe-area-inset-left),env(safe-area-inset-right));background:var(--deep)}
+.pc{padding-bottom:max(10px,env(safe-area-inset-bottom))}.pt b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pc .sp{flex:1}
 #stage{position:relative;flex:1;min-height:0;background:#000}
 #stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#stage.mio iframe{pointer-events:none}
 #stage.mio{cursor:pointer}
@@ -56,7 +58,10 @@ dialog[open]{display:flex;flex-direction:column}
 .q{gap:8px;padding-left:4px;color:var(--soft);font-size:15px}.q select{height:44px;max-width:150px;padding:0 8px;font:600 15px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}.q select:disabled{opacity:.6}
 /* In pausa YouTube mostra titolo e altri video: si coprono solo quelle due strisce, l'immagine resta */
 #stage.ferma::before,#stage.ferma::after{content:"";position:absolute;inset:0 0 auto;height:76px;background:#000}#stage.ferma::after{inset:auto 0 0;height:32%}
-#play:fullscreen .pt{display:none}
+#cine.pieno .pt{display:none}
+/* A schermo intero i comandi stanno sopra il video e spariscono se non si muove nulla */
+#cine.pieno:has(.mio) .pc{position:absolute;inset:auto 0 0;background:color-mix(in srgb,var(--deep) 88%,transparent);transition:opacity .2s}
+#cine.pieno.fermo:has(.mio) .pc{opacity:0;pointer-events:none}#cine.pieno.fermo:has(.mio) #stage{cursor:none}
 .pc .b{padding:0 12px;font-size:15px}@media(max-width:600px){.pc{gap:6px}.pc .b{padding:0 10px;font-size:14px}.pc .sp{display:none}}
 </style></head><body>
 <div id="chi" hidden></div>
@@ -140,11 +145,11 @@ footer{background:var(--deep);color:var(--soft);padding-block:28px}
 <main class="in" id="list"><p class="note" style="padding-block:28px">Carico i tornei…</p></main>
 <footer><div class="in"><p>I video si aprono qui senza mostrare durata e tempo rimanente. Se passi a YouTube, Twitch o sc2links, evita commenti, titoli e video consigliati: possono anticipare l’esito.</p><p>Il livello dei tornei è quello di Liquipedia: S è il massimo, poi A, B e C.</p><p id="sync">I tuoi link aperti sono salvati in questo browser.</p></div></footer>
 </div>
-<dialog id="play" aria-labelledby="pn">
+<dialog id="play" aria-labelledby="pn"><div id="cine">
 <div class="pt"><b id="pn"></b><span id="pe"></span><button type="button" class="b" id="px">Chiudi</button></div>
 <div id="stage"><div id="vid"></div><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Riproduci</button></div></div>
 <div class="pc"><button type="button" class="b main" data-k="pp" id="pp" title="Spazio">Pausa</button><button type="button" class="b" data-k="-60" title="Maiusc + freccia sinistra">−1 min</button><button type="button" class="b" data-k="-10" title="Freccia sinistra">−10 s</button><button type="button" class="b" data-k="10" title="Freccia destra">+10 s</button><button type="button" class="b" data-k="60" title="Maiusc + freccia destra">+1 min</button><button type="button" class="b" data-k="ini">Dall’inizio</button><button type="button" class="b" data-k="mu" id="mu">Togli audio</button><label class="q">Qualità<select id="ql"></select></label><button type="button" class="b" data-k="fs">Schermo intero</button><span class="sp"></span><button type="button" class="b" data-k="nat" id="nat">Comandi originali</button><a class="b" id="ext" target="_blank" rel="noopener noreferrer">Apri sul sito</a></div>
-</dialog>
+</div></dialog>
 
 <script>
 {
@@ -246,7 +251,7 @@ addEventListener('visibilitychange',()=>{if(document.hidden)salva();else if(io)s
 
 // Lettore: usa le API di Twitch e YouTube senza i loro comandi, che mostrerebbero la durata.
 const js={},load=u=>js[u]??=new Promise((ok,no)=>{const k=document.createElement('script');k.src=u;k.onload=ok;k.onerror=()=>{delete js[u];no()};document.head.append(k)});
-const D=$('play'),St=$('stage');let P=null,giro=0;
+const D=$('play'),St=$('stage'),C=$('cine');let P=null,giro=0;
 const velo=(x,b)=>{$('velo').hidden=!x;$('vt').textContent=x||'';$('vb').hidden=!b;$('vb').textContent=b||''};
 const stato=on=>{if(P){P.on=on;$('pp').textContent=on?'Pausa':'Riproduci'}};
 const audio=m=>{if(P){P.muto=m;$('mu').textContent=m?'Attiva audio':'Togli audio';$('mu').classList.toggle('main',m)}};
@@ -264,18 +269,20 @@ const qualita=w=>{const q=$('ql'),l=w?.getQualities?.()||[];q.disabled=!l.length
  const vuole=store.get('vod-qualita'),c=vuole&&l.some(x=>x.group===vuole)?vuole:w.getQuality()||'auto';if(vuole===c&&w.getQuality()!==c)w.setQuality(c);
  q.innerHTML=l.map(x=>`<option value="${esc(x.group)}"${x.group===c?' selected':''}>${esc(x.group==='auto'?'Automatica':x.name.replace('(Source)','(originale)'))}</option>`).join('')};
 $('ql').onchange=e=>{store.set('vod-qualita',e.target.value);P?.setQ?.(e.target.value);e.target.blur()};
+const WK=/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Android/.test(navigator.userAgent);
 const hms=n=>`${n/3600|0}h${n%3600/60|0}m${n%60|0}s`;
 async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();salva();clearInterval(P?.giro);P={v,nat,on:false,pos:null,da:0};const me=P,da=v.da??v.s;
  $('vid').innerHTML='<div id="slot"></div>';St.classList.toggle('mio',!nat);St.classList.remove('ferma');qualita(null);D.querySelectorAll('.pc [data-k]').forEach(b=>b.hidden=nat&&!['nat','fs'].includes(b.dataset.k));
  $('nat').textContent=nat?'Nascondi durata':'Comandi originali';audio(false);stato(false);velo(nat||v.w?'':'Avvio il video…');
  me.giro=setInterval(()=>segna(me),1000);orologio(da-v.s);
- const partito=()=>{if(!qui())return;stato(true);St.classList.remove('ferma');me.finito=false;me.da||=Date.now();clearTimeout(me.att);if(nat||me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
+ const partito=()=>{if(!qui())return;stato(true);St.classList.remove('ferma');me.finito=false;me.da||=Date.now();clearTimeout(me.att);clearTimeout(me.muta);if(nat||me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
  const fermo=()=>{if(!qui())return;stato(false);salva();if(!nat&&v.y)St.classList.add('ferma')};
  const finito=()=>{if(!qui())return;stato(false);me.finito=true;salva();velo('Il video è finito.','')};
- if(!nat&&v.y)me.att=setTimeout(()=>qui()&&!me.on&&velo('Il video è pronto.','Riproduci'),7000);
+ if(!nat&&WK)me.muta=setTimeout(()=>{if(qui()&&!me.on&&me.play){me.zitto(true);audio(true);me.play()}},5000);
+ if(!nat&&v.y)me.att=setTimeout(()=>qui()&&!me.on&&velo('Il video è pronto.','Riproduci'),8500);
  try{
   if(v.y){await load('https://www.youtube.com/iframe_api');while(!self.YT?.Player){await new Promise(k=>setTimeout(k,60));if(!qui())return}if(!qui())return;
-   const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:da,controls:nat?1:0,disablekb:nat?0:1,fs:nat?1:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>{clearTimeout(me.att);qui()&&velo('YouTube non permette di vedere qui questo video. Usa “Apri sul sito”.')}}});
+   const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:da,controls:nat?1:0,disablekb:nat?0:1,fs:nat?1:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>{clearTimeout(me.att);clearTimeout(me.muta);qui()&&velo('YouTube non permette di vedere qui questo video. Usa “Apri sul sito”.')}}});
    Object.assign(me,{play:()=>y.playVideo(),pause:()=>y.pauseVideo(),ora:()=>y.getCurrentTime?.()||da,vai:n=>y.seekTo(n,true),zitto:m=>m?y.mute():y.unMute(),fine:()=>{try{y.destroy()}catch(e){}}});
   }else{await load('https://player.twitch.tv/js/embed/v1.js');if(!qui())return;
    const w=new Twitch.Player('slot',{width:'100%',height:'100%',video:v.w,time:hms(da),controls:!!nat,autoplay:true,muted:false,parent:[location.hostname]});
@@ -285,7 +292,7 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
  }catch(e){if(qui())velo('Non riesco a caricare il lettore. Usa “Apri sul sito”.')}}
 const apri=(u,n,t,m)=>{const v={...dove(u),t,m},x=seen[t]?.[m];if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);$('pn').textContent=n;$('ext').href=u;D.showModal();avvia(v,false)};
 const comando=k=>{if(!P)return;
- if(k==='fs'){if(document.fullscreenElement)return document.exitFullscreen();return D.requestFullscreen?.().catch(()=>{})}
+ if(k==='fs')return intero();
  if(!P.play)return;
  if(k==='nat'){const v={...P.v,da:Math.max(0,Math.floor(P.ora()))};return avvia(v,!P.nat)}
  if(k==='pp')return P.on?P.pause():vai();
@@ -294,16 +301,25 @@ const comando=k=>{if(!P)return;
  P.vai(Math.max(0,P.ora()+ +k))};
 D.querySelector('.pc').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)comando(b.dataset.k)});
 const vai=()=>{if(!P?.play)return;if(P.v.y&&!P.visto){velo('Avvio il video…');return P.play()}velo('');setTimeout(()=>P?.play(),150)}; // Twitch non parte se e' coperto
-St.onclick=e=>{if(!e.target.closest('#velo'))comando('pp')};$('vb').onclick=vai;
+St.onclick=e=>{if(scopri){scopri=false;return}if(!e.target.closest('#velo'))comando('pp')};$('vb').onclick=vai;
 $('ext').onclick=()=>D.close();$('px').onclick=()=>D.close();
-D.addEventListener('close',()=>{if(P&&!P.finito)segna(P);salva();giro++;clearTimeout(P?.att);clearInterval(P?.giro);P?.fine?.();P=null;$('vid').innerHTML='';if(document.fullscreenElement)document.exitFullscreen();if(list.length&&io)refresh()});
+D.addEventListener('close',()=>{if(P&&!P.finito)segna(P);salva();giro++;clearTimeout(P?.att);clearTimeout(P?.muta);clearInterval(P?.giro);P?.fine?.();P=null;$('vid').innerHTML='';esciFs();if(list.length&&io)refresh()});
 addEventListener('pagehide',()=>{if(P&&!P.finito)segna(P);salva()});
 // Tastiera: spazio vale sempre play/pausa, anche se il fuoco e' su un pulsante (che si attiva con Invio).
 D.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
  const k=e.key===' '||e.key==='k'?'pp':e.key==='ArrowLeft'?(e.shiftKey?'-60':'-10'):e.key==='ArrowRight'?(e.shiftKey?'60':'10'):{f:'fs',m:'mu'}[e.key.toLowerCase()];
  if(k){e.preventDefault();if(!e.repeat||+k)comando(k)}});
 D.addEventListener('keyup',e=>{if(e.key===' '&&e.target.tagName!=='SELECT')e.preventDefault()});
-if(!D.requestFullscreen)D.querySelector('[data-k=fs]').remove();
+// Schermo intero: quello del browser dove c'e' (con prefisso su Safari vecchi), altrimenti il video riempie la pagina (iPhone).
+let quieto,scopri=false;const muovi=()=>{C.classList.remove('fermo');clearTimeout(quieto);if(C.classList.contains('pieno'))quieto=setTimeout(()=>C.classList.add('fermo'),3000)};
+const inFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const pieno=on=>{C.classList.toggle('pieno',on);D.querySelector('[data-k=fs]').textContent=on?'Esci':'Schermo intero';muovi()};
+const esciFs=()=>{if(inFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else pieno(false)};
+const intero=()=>{if(C.classList.contains('pieno'))return esciFs();const q=C.requestFullscreen||C.webkitRequestFullscreen;if(!q)return pieno(true);try{q.call(C)?.catch?.(()=>pieno(true))}catch(e){pieno(true)}};
+['fullscreenchange','webkitfullscreenchange'].forEach(x=>document.addEventListener(x,()=>pieno(!!inFs())));
+// Col dito, il primo tocco a comandi nascosti li fa solo ricomparire.
+C.addEventListener('pointerdown',e=>{scopri=e.pointerType==='touch'&&C.classList.contains('fermo')},true);
+['pointermove','pointerdown','focusin'].forEach(x=>C.addEventListener(x,muovi));
 box.addEventListener('click',e=>{const a=e.target.closest('.go,.tutto');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!dove(a.href))return;e.preventDefault();apri(a.href,a.closest('li')?.querySelector('b').textContent||a.textContent,cur().id,a.dataset.m||a.closest('li').querySelector('input').dataset.m)});
 }
 </script></body></html>

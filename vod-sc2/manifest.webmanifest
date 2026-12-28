@@ -1,0 +1,16 @@
+{
+ "name": "VOD SC2 senza spoiler",
+ "short_name": "VOD SC2",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#040b19",
+ "theme_color": "#040b19",
+ "icons": [
+  {
+   "src": "icona.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
