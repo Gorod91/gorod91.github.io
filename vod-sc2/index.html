@@ -81,6 +81,7 @@ dialog{position:fixed;inset:0;z-index:10;width:100%;height:100dvh;max-width:none
 #menu .testa{margin-bottom:4px;font-weight:600;border-bottom:1px solid var(--line);border-radius:9px 9px 0 0}
 #menu [role=menuitemradio] svg{stroke:var(--hot);visibility:hidden}#menu [aria-checked=true]{color:var(--hot)}#menu [aria-checked=true] svg{visibility:visible}
 .solo{display:none!important}#cine.nat .solo{display:inline-flex!important}#cine.nat .pc>#bar,#cine.nat .cr>:not(.sempre,.solo,#pn){display:none}
+#cine:not(.tab) :focus-visible{outline:none}
 #cine.fermo .pc{display:none}#cine.fermo #stage{cursor:none}
 /* Se sotto il video avanza posto (schermi 16:10) la barra tiene il suo spazio e l'immagine non si sposta */
 #cine.posto.fermo .pc{display:block;visibility:hidden}
@@ -143,7 +144,7 @@ h2{font-size:30px}.top span{color:var(--soft)}
 .note{color:var(--soft);max-width:66ch;margin-top:8px}
 ol{list-style:none;margin:20px 0 0;padding:0}
 li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-li>div{flex:1 1 200px}li .go{min-width:104px;justify-content:center}.who{display:block;color:var(--moon);font-weight:600}
+li>.inf{flex:1 1 200px}li .go{min-width:104px;justify-content:center}.riv{display:grid;justify-items:center;gap:6px;width:196px}.who{max-width:100%;color:var(--moon);font-size:20px;line-height:1.25;font-weight:600;text-align:center;overflow-wrap:anywhere}.who:empty{display:none}
 .rev{min-height:44px;width:172px;background:none;border:1px solid var(--soft);border-radius:var(--r);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}.rev:hover{border-color:var(--hot);color:var(--hot)}
 li b{display:block;font-weight:600}li small{font-size:15px;color:var(--soft)}
 .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--hot);color:var(--on);font-weight:600;text-decoration:none;border-radius:var(--r)}
@@ -154,11 +155,11 @@ li.seen b,li.seen small{opacity:.55}.prog{color:var(--hot);font-weight:600;font-
 #pe{font-variant-numeric:tabular-nums;color:var(--soft)}
 .pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 20px;margin:18px 0 0;padding:16px 18px;background:var(--deep)}
 .pairs strong{grid-column:1/-1}
-@media(max-width:600px){li>div{flex-basis:100%}.rev{width:156px;font-size:15px}.go{padding:0 14px}}
+@media(max-width:600px){li>.inf{flex-basis:100%}.riv{width:156px}.rev{width:156px;font-size:15px}.go{padding:0 14px}}
 .t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:20px 24px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--rc);color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
 .t:hover{border-color:var(--hot);background:color-mix(in srgb,var(--card) 84%,var(--hot))}.t h2{font-size:26px}.t:hover h2{color:var(--hot)}.t span{color:var(--soft)}.t .n{text-align:right}
 .bar{grid-column:1/-1;height:5px;overflow:hidden;border-radius:var(--r);background:var(--line);margin-top:8px}.bar i{display:block;height:100%;background:var(--hot)}
-.t .pr,.pr{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:var(--moon)}.head{padding:4px 0 18px}
+.t .pr,.pr{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:var(--moon)}.head{display:grid;gap:8px;padding:4px 0 18px}.det{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 22px;color:var(--ink)}.t .det span{color:var(--ink)}.det i{margin-right:4px;font-style:normal;color:var(--soft)}
 .pips{display:inline-flex;gap:7px;padding:0 3px}.pips i{width:10px;height:10px;transform:rotate(45deg);border:1.5px solid var(--moon);opacity:.45}.pips .on{background:var(--moon);opacity:1}
 .top-s{padding:28px 24px 26px;border:2px solid var(--moon);background:color-mix(in srgb,var(--card) 55%,var(--line))}.top-s h2{font-size:clamp(28px,4.4vw,36px)}.top-s>span{color:var(--ink)}.top-s .pr{font-weight:600;font-size:18px;color:var(--moon)}.top-s .pips i{width:13px;height:13px}.top-s .pips{gap:9px}.top-s .bar{height:7px;background:color-mix(in srgb,var(--moon) 30%,var(--deep))}.top-s:hover{border-color:var(--hot);background:color-mix(in srgb,var(--card) 40%,var(--line))}
 .year{padding:30px 0 2px;font-size:22px;color:var(--moon)}
@@ -237,24 +238,25 @@ const prestige=t=>{const n=LV[t.livello]||0,x=[t.tipo,n?'Livello '+t.livello:'',
 const durata=n=>{const h=n/3600|0,m=n%3600/60|0;return [h&&h+' h',(m||!h)&&m+' min'].filter(Boolean).join(' ')};
 const visto=(t,m,u)=>{const x=seen[t]?.[m],d=dove(u);if(!x||!d)return'';if(x.fine)return'Visto fino alla fine';return x.s-d.s>=60?'Visti '+durata(x.s-d.s):''};
 const tasto=(t,m,u)=>!dove(u)?'Su sc2links':/^Visti /.test(visto(t,m,u))?'Riprendi':'Guarda';
+const dettagli=t=>{const x=[t.luogo&&`<span><i>Luogo</i> ${esc(t.luogo)}</span>`,t.cast&&`<span><i>Cast</i> ${esc(t.cast)}</span>`].filter(Boolean).join('');return x&&`<div class="det">${x}</div>`};
 const count=t=>{const p=t.giorni.flatMap(g=>g.partite);return[p.filter(m=>is(t.id,m.id)).length,p.length]};
 const ext='target="_blank" rel="noopener noreferrer"';
 function home(){
  let y='';const n0=new Date(),now=[n0.getFullYear(),String(n0.getMonth()+1).padStart(2,'0'),String(n0.getDate()).padStart(2,'0')].join('-');
  box.innerHTML=[...list].sort((a,b)=>b.fine.localeCompare(a.fine)).map(t=>{const[n,k]=count(t),yy=t.fine>=now?'In corso':cap(day(t.fine,{month:'long',year:'numeric'})),h=yy!==y?`<h2 class="year">${esc(y=yy)}</h2>`:'';
- return h+`<a class="t${t.livello==='S'?' top-s':''}" href="#${esc(t.id)}"><h2>${esc(t.nome)}</h2><span class="n">${n} di ${k} aperti</span><span>${esc(range(t))}${t.luogo?', '+esc(t.luogo):''}</span>${prestige(t)}<div class="bar"><i style="width:${k?n/k*100:0}%"></i></div></a>`}).join('')||'<p class="note" style="padding-block:28px">Ancora nessun torneo.</p>';
+ return h+`<a class="t${t.livello==='S'?' top-s':''}" href="#${esc(t.id)}"><h2>${esc(t.nome)}</h2><span class="n">${n} di ${k} aperti</span><span>${esc(range(t))}</span>${dettagli(t)}${prestige(t)}<div class="bar"><i style="width:${k?n/k*100:0}%"></i></div></a>`}).join('')||'<p class="note" style="padding-block:28px">Ancora nessun torneo.</p>';
 }
 function one(t){
- box.innerHTML=(prestige(t)&&`<div class="head">${prestige(t)}</div>`)+t.giorni.map((g,i)=>`<section><div class="top"><h2>${esc(g.titolo)}</h2><span>${esc(cap(day(g.data,{weekday:'long',day:'numeric',month:'long'})))}</span></div>${g.nota?`<p class="note">${esc(g.nota)}</p>`:''}
+ box.innerHTML=`<div class="head">${dettagli(t)}${prestige(t)}</div>`+t.giorni.map((g,i)=>`<section><div class="top"><h2>${esc(g.titolo)}</h2><span>${esc(cap(day(g.data,{weekday:'long',day:'numeric',month:'long'})))}</span></div>${g.cast?`<p class="note">Cast: ${esc(g.cast)}</p>`:''}${g.nota?`<p class="note">${esc(g.nota)}</p>`:''}
 ${g.coppie?.length?`<div class="pairs"><strong>Accoppiamenti iniziali</strong>${g.coppie.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
-<ol>${g.partite.map(m=>`<li class="${is(t.id,m.id)?'seen':''}"><div><b>${esc(m.fase)}</b><small>${esc(m.info)}</small><span class="prog">${visto(t.id,m.id,m.url)}</span><span class="who" id="w-${esc(m.id)}" aria-live="polite"></span></div>${m.chi?`<button type="button" class="rev" data-id="${esc(m.id)}" data-c="${esc(m.chi)}" aria-expanded="false" aria-controls="w-${esc(m.id)}">Mostra giocatori</button>`:''}<a class="go" href="${safe(m.url)}" ${ext} aria-label="Guarda: ${esc(m.fase)}">${tasto(t.id,m.id,m.url)}</a><label><input type="checkbox" id="v-${esc(m.id)}" data-m="${esc(m.id)}" ${is(t.id,m.id)?'checked':''}>Aperto</label></li>`).join('')}</ol>
+<ol>${g.partite.map(m=>`<li class="${is(t.id,m.id)?'seen':''}"><div class="inf"><b>${esc(m.fase)}</b><small>${esc(m.info)}${m.cast?' · Cast: '+esc(m.cast):''}</small><span class="prog">${visto(t.id,m.id,m.url)}</span></div>${m.chi?`<div class="riv"><button type="button" class="rev" data-id="${esc(m.id)}" data-c="${esc(m.chi)}" aria-expanded="false" aria-controls="w-${esc(m.id)}">Mostra giocatori</button><span class="who" id="w-${esc(m.id)}" aria-live="polite"></span></div>`:''}<a class="go" href="${safe(m.url)}" ${ext} aria-label="Guarda: ${esc(m.fase)}">${tasto(t.id,m.id,m.url)}</a><label><input type="checkbox" id="v-${esc(m.id)}" data-m="${esc(m.id)}" ${is(t.id,m.id)?'checked':''}>Aperto</label></li>`).join('')}</ol>
 ${g.completo?`<p class="note"><a class="tutto" data-m="_c${i}" href="${safe(g.completo.url)}" ${ext}>${esc(g.completo.testo)}</a> <span class="prog">${visto(t.id,'_c'+i,g.completo.url)}</span></p>`:''}</section>`).join('');
 }
 const cur=()=>list.find(t=>t.id===location.hash.slice(1));
 function show(top){
  const t=cur();$('back').hidden=!t;
  $('ttl').textContent=t?t.nome:'VOD SC2 senza spoiler';
- $('sub').textContent=t?range(t)+(t.luogo?', '+t.luogo:'')+'. Guarda le partite nell’ordine in cui le trovi.':'Scegli un torneo. Nessun risultato, e i giocatori restano nascosti finché non li riveli tu.';
+ $('sub').textContent=t?range(t)+'. Guarda le partite nell’ordine in cui le trovi.':'Scegli un torneo. Nessun risultato, e i giocatori restano nascosti finché non li riveli tu.';
  t?one(t):home();if(top)scrollTo(0,0);
 }
 addEventListener('hashchange',()=>show(true));
@@ -273,7 +275,7 @@ const refresh=()=>{const t=cur();if(!t)return home();box.querySelectorAll('input
 
 const ready=fetch('tornei.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{list=j;if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
 $('io').onclick=()=>{store.del('vod-profilo');scegli()};
-{const p=store.get('vod-profilo');if(p?.id&&p.nome){entra(p);
+{const p=store.get('vod-profilo');if(/[?&]ospite\b/.test(location.search))entra(LOCALE);else if(p?.id&&p.nome){entra(p);
  rest('vod_profili?select=id,nome,razza&id=eq.'+p.id).then(q=>{if(io!==p)return;if(!q.length){store.del('vod-profilo');return scegli()}if(q[0].razza!==p.razza||q[0].nome!==p.nome){Object.assign(p,q[0]);store.set('vod-profilo',p);razza(p.razza);$('io').innerHTML=av(p.razza)+'<span>'+esc(p.nome)+'</span>'}}).catch(()=>{})}else scegli()}
 addEventListener('visibilitychange',()=>{if(document.hidden)salva();else if(io)sync()});
 
@@ -382,6 +384,7 @@ D.addEventListener('close',()=>{clearTimeout(clic);clic=null;$('suona').hidden=t
 addEventListener('pagehide',()=>{if(P&&!P.finito)segna(P);salva()});
 // Tastiera: spazio vale sempre play/pausa, anche se il fuoco e' su un pulsante (che si attiva con Invio).
 document.addEventListener('keydown',e=>{if(!D.open||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Tab')C.classList.add('tab');
  if(e.key==='Escape'){if(!$('menu').hidden)return menu(false);if(inFs())return;return C.classList.contains('pieno')?esciFs():chiudi()}
  const k=e.key===' '||e.key==='k'?'pp':e.key==='ArrowLeft'?(e.shiftKey?'-60':'-10'):e.key==='ArrowRight'?(e.shiftKey?'60':'10'):{f:'fs',m:'mu',arrowup:'su',arrowdown:'giu'}[e.key.toLowerCase()];
  if(k){e.preventDefault();if(!e.repeat||+k||k==='su'||k==='giu')comando(k)}});
@@ -394,7 +397,7 @@ const tieni=()=>{if(P?.on)P.tieni=Date.now()+3000}; // passando a schermo intero
 const esciFs=()=>{tieni();if(inFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else pieno(false)};
 const intero=()=>{tieni();if(C.classList.contains('pieno'))return esciFs();const E=document.documentElement,q=E.requestFullscreen||E.webkitRequestFullscreen;if(!q)return pieno(true);try{q.call(E)?.catch?.(()=>pieno(true))}catch(e){pieno(true)}};
 ['fullscreenchange','webkitfullscreenchange'].forEach(x=>document.addEventListener(x,()=>{tieni();pieno(!!inFs())}));
-C.addEventListener('pointerdown',e=>{dito=e.pointerType==='touch';scopri=C.classList.contains('fermo')},true);
+C.addEventListener('pointerdown',e=>{C.classList.remove('tab');dito=e.pointerType==='touch';scopri=C.classList.contains('fermo')},true);
 pieno(false);
 ['pointermove','pointerdown','focusin'].forEach(x=>C.addEventListener(x,muovi));
 let apro=false;

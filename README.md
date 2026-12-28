@@ -15,7 +15,7 @@ Il repository è pubblico: niente password, chiavi segrete o dati personali.
 
 ## vod-sc2
 
-- `tornei.json`: i dati, un torneo per riga. Gli `id` di tornei e partite non si cambiano, perché i link aperti sono legati a quelli.
+- `tornei.json`: i dati, un torneo per riga. Gli `id` di tornei e partite non si cambiano, perché i link aperti sono legati a quelli. `luogo` e `cast` sono facoltativi; `cast` si può mettere anche su una giornata o una partita. `?ospite` nell'indirizzo entra senza profilo, per le prove.
 - `index.html`: la pagina.
 - Profili, link aperti e posizione nei video stanno su Supabase, nelle tabelle `vod_profili` e `vod_aperti`. La chiave nella pagina è quella pubblica.
 - Niente risultati, punteggi o nomi dopo il primo turno in file, messaggi di commit e testi.
