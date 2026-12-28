@@ -73,7 +73,7 @@ dialog{position:fixed;inset:0;z-index:10;width:100%;height:100dvh;max-width:none
 #cine input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border:0;border-radius:50%;background:var(--hot)}
 #cine input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--hot)}
 #bar:hover::-webkit-slider-runnable-track{height:6px}#bar:hover::-webkit-slider-thumb{margin-top:-4px}
-#menu{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:84px;width:264px;max-width:calc(100% - 24px);max-height:calc(100% - 96px);overflow:auto;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 12px 32px #0009;transform-origin:calc(100% - 110px) 100%;animation:menu .14s ease-out}
+#menu{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:84px;width:264px;max-width:calc(100% - 24px);max-height:calc(100% - 96px);overflow:auto;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);transform-origin:calc(100% - 110px) 100%;animation:menu .14s ease-out}
 @keyframes menu{from{opacity:0;transform:translateY(8px) scale(.97)}}
 #menu button,#menu a{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--ink);font-size:15px;text-align:left;text-decoration:none;cursor:pointer}#menu button:hover,#menu a:hover{background:color-mix(in srgb,var(--line) 60%,transparent)}
 #menu svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#menu svg .f{fill:var(--soft);stroke:none}#menu em{margin-left:auto;font-style:normal;color:var(--soft)}
@@ -143,7 +143,7 @@ footer p+p{margin-top:10px}
 footer{background:var(--deep);color:var(--soft);padding-block:28px}
 </style>
 <main class="in" id="list"><p class="note" style="padding-block:28px">Carico i tornei…</p></main>
-<footer><div class="in"><p>I video si aprono qui senza mostrare durata e tempo rimanente. Se passi a YouTube, Twitch o sc2links, evita commenti, titoli e video consigliati: possono anticipare l’esito.</p><p>Il livello dei tornei è quello di Liquipedia: S è il massimo, poi A, B e C.</p><p id="sync">I tuoi link aperti sono salvati in questo browser.</p></div></footer>
+<footer><div class="in"><p>I video si aprono qui senza mostrare durata e tempo rimanente. Se passi a YouTube o Twitch, evita commenti, titoli e video consigliati: possono anticipare l’esito.</p><p>Il livello dei tornei è quello di Liquipedia: S è il massimo, poi A, B e C.</p><p id="sync">I tuoi link aperti sono salvati in questo browser.</p></div></footer>
 </div>
 <dialog id="play" aria-labelledby="pn"><div id="cine">
 <div id="stage"><div id="vid"></div><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Riproduci</button></div></div>
@@ -295,11 +295,11 @@ const nomeQ=x=>x.group==='auto'?'Automatica':x.name.replace('(Source)','(origina
 // Twitch si ferma se il menu gli passa sopra: il video si fa da parte quanto basta, dal lato che lo rimpicciolisce meno.
 const scansa=()=>{const m=$('menu'),a=!m.hidden;St.style.margin='';if(!a)return;m.style.bottom=C.querySelector('.pc').offsetHeight+10+'px';const W=St.clientWidth,H=St.clientHeight,w=m.offsetWidth+24,h=Math.max(0,m.offsetHeight+22),f=(x,y)=>Math.min(x,y*16/9);
  if(f(W-w,H)>=f(W,H-h))St.style.marginRight=w+'px';else St.style.marginBottom=h+'px'};
-const menu=(su,vista)=>{const m=$('menu');m.hidden=!su;$('ing').setAttribute('aria-expanded',!!su);if(!su){scansa();return muovi()}const l=P.ql||[],q=l.find(x=>x.group===P.qc);m.dataset.vista=vista||'';
+const menu=(su,vista)=>{const m=$('menu');if(su||!m.hidden)tieni();m.hidden=!su;$('ing').setAttribute('aria-expanded',!!su);if(!su){scansa();return muovi()}const l=P.ql||[],q=l.find(x=>x.group===P.qc);m.dataset.vista=vista||'';
  m.innerHTML=vista==='q'?`<button type="button" class="testa" data-v="">${svg('indietro')}Qualità</button>`+l.map(x=>`<button type="button" role="menuitemradio" data-q="${esc(x.group)}" aria-checked="${x.group===P.qc}">${svg('ok')}${esc(nomeQ(x))}</button>`).join('')
  :`<button type="button" role="menuitem"${l.length?' data-v="q"':' disabled'}>${svg('qualita')}Qualità<em>${esc(q?nomeQ(q):'Automatica')}${l.length?' ›':''}</em></button><button type="button" role="menuitem" data-k="ini">${svg('inizio')}Ricomincia dall’inizio</button><button type="button" role="menuitem" data-k="nat">${svg('orologio')}Comandi con durata</button><a role="menuitem" href="${safe(P.v.u)}" ${ext}>${svg('fuori')}Apri su ${P.v.y?'YouTube':'Twitch'}</a>`;
  scansa();muovi()};
-addEventListener('resize',()=>{if(D.open)scansa()});
+addEventListener('resize',()=>{if(D.open){tieni();scansa()}});
 $('ing').onclick=()=>menu($('menu').hidden);
 $('menu').onclick=e=>{const b=e.target.closest('button,a');if(!b)return;const q=b.dataset.q;if('v' in b.dataset)return menu(true,b.dataset.v);menu(false);if(b.tagName==='A')return chiudi();if(q){store.set('vod-qualita',q);P.qc=q;P.setQ?.(q)}};
 $('bar').oninput=e=>{if(!P)return;const n=+e.target.value,x=P;x.trascina=true;orologio(n);e.target.style.setProperty('--p',n/e.target.max*100+'%')};
@@ -332,7 +332,7 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
    w.addEventListener(Twitch.Player.PLAYING,()=>{partito();me.leggiQ()});w.addEventListener(Twitch.Player.PAUSE,fermo);w.addEventListener(Twitch.Player.ENDED,finito);
    if(Twitch.Player.PLAYBACK_BLOCKED)w.addEventListener(Twitch.Player.PLAYBACK_BLOCKED,()=>{if(!qui()||nat)return;if(IOS)return tocca(me);if(me.visto&&!me.bloccato){me.bloccato=true;return}me.forzato=true;w.setMuted(true);audio(true);w.play()});
    Object.assign(me,{leggiQ:()=>{if(qui()&&!me.q&&w.getQualities?.().length){me.q=true;qualita(w)}},play:()=>{if(IOS&&!me.toccato&&!nat)return tocca(me);const id=me.prova=(me.prova||0)+1;me.ferma=false;let i=0;
-     const va=()=>{if(!qui()||me.prova!==id||me.gira||me.ferma)return;if(i++<4){w.play();setTimeout(va,900)}};va()},pause:()=>w.pause(),ora:()=>me.da?w.getCurrentTime():da,vai:n=>w.seek(n),zitto:m=>w.setMuted(m),volume:n=>w.setVolume(n/100),setQ:q=>w.setQuality(q),sentoMuto:()=>w.getMuted?.()});if(IOS&&!nat)tocca(me)}
+     const va=()=>{if(!qui()||me.prova!==id||me.gira||me.ferma)return;const f=Date.now()<(me.tieni||0);if(f||i++<4){w.play();setTimeout(va,f?250:900)}};va()},pause:()=>w.pause(),ora:()=>me.da?w.getCurrentTime():da,vai:n=>w.seek(n),zitto:m=>w.setMuted(m),volume:n=>w.setVolume(n/100),setQ:q=>w.setQuality(q),sentoMuto:()=>w.getMuted?.()});if(IOS&&!nat)tocca(me)}
  }catch(e){if(qui())velo('Non riesco a caricare il lettore. Aprilo dal menu delle impostazioni.')}}
 const apri=(u,n,t,m)=>{const v={...dove(u),t,m},x=seen[t]?.[m];if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);$('pn').textContent=n;v.u=u;$('app').inert=true;D.show();document.activeElement?.blur();avvia(v,false)};
 const comando=k=>{if(!P)return;
@@ -369,7 +369,7 @@ document.addEventListener('keyup',e=>{if(D.open&&e.key===' ')e.preventDefault()}
 let quieto,scopri=false;const muovi=()=>{const pc=C.querySelector('.pc');C.classList.remove('fermo');C.classList.toggle('posto',innerHeight-innerWidth*9/16>=pc.offsetHeight);clearTimeout(quieto);quieto=setTimeout(()=>{if(P?.on&&!P.nat&&!P.trascina&&$('menu').hidden)C.classList.add('fermo')},3000)};
 const inFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const pieno=on=>{C.classList.toggle('pieno',on);const l=on?'Esci dallo schermo intero':'Schermo intero';metti('[data-k=fs]',on?'esci':'pieno',l,l+' (F)');muovi()};
-const tieni=()=>{if(P?.on)P.tieni=Date.now()+3000}; // passando a schermo intero il video non deve fermarsi
+const tieni=()=>{if(P?.on)P.tieni=Date.now()+4000}; // passando a schermo intero il video non deve fermarsi
 const esciFs=()=>{tieni();if(inFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else pieno(false)};
 const intero=()=>{tieni();if(C.classList.contains('pieno'))return esciFs();const E=document.documentElement,q=E.requestFullscreen||E.webkitRequestFullscreen;if(!q)return pieno(true);try{q.call(E)?.catch?.(()=>pieno(true))}catch(e){pieno(true)}};
 ['fullscreenchange','webkitfullscreenchange'].forEach(x=>document.addEventListener(x,()=>{tieni();pieno(!!inFs())}));
