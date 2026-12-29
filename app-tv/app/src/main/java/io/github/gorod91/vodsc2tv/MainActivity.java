@@ -1,7 +1,10 @@
 package io.github.gorod91.vodsc2tv;
 
 import android.app.Activity;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.KeyEvent;
@@ -24,6 +27,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Locale;
 
 /** Una finestra a tutto schermo sulla versione TV del sito: quello che si vede sta tutto online. */
 public class MainActivity extends Activity {
@@ -59,6 +63,8 @@ public class MainActivity extends Activity {
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             WebViewCompat.addDocumentStartJavaScript(web, leggi("audio.js"), new HashSet<>(Arrays.asList(
                     "https://player.twitch.tv", "https://www.youtube-nocookie.com", "https://www.youtube.com")));
+            WebViewCompat.addDocumentStartJavaScript(web, leggi("youtube.js").replaceFirst("= SENZA_CHIP;", "= " + senzaChip() + ";"),
+                    new HashSet<>(Arrays.asList("https://www.youtube-nocookie.com", "https://www.youtube.com")));
         }
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -169,6 +175,30 @@ public class MainActivity extends Activity {
         else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
 
+    /** I formati che questa TV legge solo col processore, a scatti: elenco per youtube.js. L'H.264 resta sempre. */
+    private static String senzaChip() {
+        StringBuilder b = new StringBuilder("[");
+        if (!conChip("video/av01")) b.append("'av01',");
+        if (!conChip("video/x-vnd.on2.vp9")) b.append("'vp9',");
+        return b.append("]").toString();
+    }
+
+    private static boolean conChip(String tipo) {
+        for (MediaCodecInfo c : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
+            if (c.isEncoder()) continue;
+            String n = c.getName().toLowerCase(Locale.ROOT);
+            boolean chip = Build.VERSION.SDK_INT >= 29 ? c.isHardwareAccelerated()
+                    : !n.startsWith("omx.google.") && !n.startsWith("c2.android.");
+            if (!chip) continue;
+            for (String t : c.getSupportedTypes()) {
+                if (!t.equalsIgnoreCase(tipo)) continue;
+                MediaCodecInfo.VideoCapabilities v = c.getCapabilitiesForType(t).getVideoCapabilities();
+                if (v != null && v.areSizeAndRateSupported(1920, 1080, 60)) return true;
+            }
+        }
+        return false;
+    }
+
     private String leggi(String nome) {
         try (InputStream i = getAssets().open(nome); ByteArrayOutputStream o = new ByteArrayOutputStream()) {
             byte[] b = new byte[4096];
@@ -180,6 +210,12 @@ public class MainActivity extends Activity {
     }
 
     private class Ponte {
+        /** Dalla 2 c'e' youtube.js: qualita' vera e formati leggeri. */
+        @JavascriptInterface
+        public int versione() {
+            return 2;
+        }
+
         /** La pagina dice se un video sta andando: solo allora la TV non deve spegnersi. */
         @JavascriptInterface
         public void acceso(boolean si) {
