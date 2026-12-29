@@ -293,7 +293,12 @@ const avviso=x=>{P.avviso=!!x;$('pn').textContent=x||P.nome;$('pn').classList.to
 let tl;const lampo=x=>{$('lampo').textContent=x;clearTimeout(tl);tl=setTimeout(()=>$('lampo').textContent='',1500)};
 // YouTube: la qualita' si sceglie davvero solo dentro l'app (youtube.js), che ogni secondo manda qui elenco, qualita' in corso e fotogrammi persi.
 // Finche' non si sceglie nulla, se la TV ne perde piu' di uno su dieci per 10 secondi si scende a 720p e ci si resta.
-const qualitaYT=(me,d)=>{if(!me.ql?.length){if(!d.lista?.length)return;const q=store.get('vod-qualita-yt');me.ql=[{group:'auto',name:'Auto'},...d.lista.map(x=>({group:x.q,name:x.nome}))];me.qk='vod-qualita-yt';
+// Sul Chromecast di Francesco il 1080p perde l'80% dei fotogrammi: si chiede solo l'H.264, lo stesso formato di Twitch, che YouTube ha fino a 1080p60.
+// Il riquadro legge la scelta solo all'avvio: la prima volta si riapre il video, una volta sola, e si dimentica il 720p scelto prima.
+const SOLO_H264=['av01','vp9'];
+const qualitaYT=(me,d)=>{if(Array.isArray(d.no)&&!SOLO_H264.every(x=>d.no.includes(x))&&!me.v.rif){me.v.rif=true;const v={...me.v,da:Math.max(0,Math.floor(me.ora()))};if(!store.get('vod-yt-h264')){store.set('vod-yt-h264',1);store.del('vod-qualita-yt')}
+  $('vid').querySelector('iframe')?.contentWindow.postMessage({vodtv:'formati',no:SOLO_H264},'https://www.youtube-nocookie.com');setTimeout(()=>{if(P===me)avvia(v,me.nome)},400);return}
+ if(!me.ql?.length){if(!d.lista?.length)return;const q=store.get('vod-qualita-yt');me.ql=[{group:'auto',name:'Auto'},...d.lista.map(x=>({group:x.q,name:x.nome}))];me.qk='vod-qualita-yt';
   me.setQ=q=>$('vid').querySelector('iframe')?.contentWindow.postMessage({vodtv:'scegli',q},'https://www.youtube-nocookie.com');me.qc=q&&me.ql.some(x=>x.group===q)?q:'auto';if(d.scelta!==me.qc)me.setQ(me.qc);tasti()}
  const f=me.fot??={p:d.persi,t:d.tot,n:0,ok:Date.now()+8000},t=d.tot-f.t,p=d.persi-f.p,ora=me.ql.find(x=>x.group===d.ora)?.name||d.ora;
  if(t<0||p<0||me.attesa||salto(me)||Date.now()<f.ok)Object.assign(f,{p:d.persi,t:d.tot});
