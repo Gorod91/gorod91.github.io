@@ -156,6 +156,24 @@ li{grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"s f b" "g 
 .t .pr,.pr{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:var(--moon)}.head{display:grid;gap:8px;padding:4px 0 18px}.det{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 22px;color:var(--ink)}.t .det span{color:var(--ink)}.det i{margin-right:4px;font-style:normal;color:var(--soft)}
 .pips{display:inline-flex;gap:7px;padding:0 3px}.pips i{width:10px;height:10px;transform:rotate(45deg);border:1.5px solid var(--moon);opacity:.45}.pips .on{background:var(--moon);opacity:1}
 .top-s{padding:28px 24px 26px;border:2px solid var(--moon);background:color-mix(in srgb,var(--card) 55%,var(--line))}.top-s h2{font-size:clamp(28px,4.4vw,36px)}.top-s>span{color:var(--ink)}.top-s .pr{font-weight:600;font-size:18px;color:var(--moon)}.top-s .pips i{width:13px;height:13px}.top-s .pips{gap:9px}.top-s .bar{height:7px;background:color-mix(in srgb,var(--moon) 30%,var(--deep))}.top-s:hover{border-color:var(--hot);background:color-mix(in srgb,var(--card) 40%,var(--line))}
+/* Bracket compatto sopra l'elenco */
+.cb{margin:4px 0 10px;padding:0 0 22px}.cb summary{display:flex;align-items:center;gap:10px;min-height:44px;width:max-content;cursor:pointer;font:600 23px "Chakra Petch",Figtree,sans-serif;list-style:none}.cb summary::-webkit-details-marker{display:none}.cb summary::before{content:"";width:8px;height:8px;border:solid var(--hot);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);transition:transform .12s}.cb[open] summary::before{transform:rotate(45deg)}.cb summary:hover{color:var(--hot)}
+.bh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:4px 0 14px;color:var(--soft);font-size:15px}.bh .b{width:190px;min-height:38px;font-size:15px}
+.cc{display:flex;flex-wrap:wrap;gap:22px 38px}.cp1{max-width:100%}.cp1 h3{margin:0 0 6px;font:600 17px Figtree,system-ui,sans-serif}
+.cs{max-width:100%;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:2px}
+.ck{position:relative}.ck h4{position:absolute;top:0;margin:0;width:108px;color:var(--soft);font:400 13px Figtree,system-ui,sans-serif;white-space:nowrap}.ck>svg{position:absolute;inset:0;fill:none;stroke:var(--line);stroke-width:1.5;pointer-events:none}
+.cx{position:absolute;display:grid;grid-template-columns:20px minmax(0,1fr);width:108px;height:50px;border:1px solid var(--line);border-radius:7px;background:var(--card);overflow:hidden}.cx:not([data-m]){border-style:dashed}
+.cx button,.cx .ne{padding:0;border:0;background:none;color:inherit;text-align:left}.cx button{cursor:pointer}.cx :focus-visible{outline-offset:-2px}
+.cx .le{display:grid;align-content:center;justify-items:center;background:color-mix(in srgb,var(--line) 50%,transparent);color:var(--ink);font-size:13px;font-weight:600;line-height:1.1}.cx button.le:hover{background:var(--hot);color:var(--on)}
+.cx.vi .le{color:var(--soft)}.cx.vi .le::after{content:"";width:4px;height:8px;margin-top:3px;border:solid var(--hot);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cx .no{display:grid;grid-template-rows:24px 24px;padding-left:5px;font-size:13px}.cx button.no:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}
+.cx .no>span{display:flex;align-items:center;white-space:nowrap;overflow:hidden}.cx .no>span+span{border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent)}.cx .da{color:var(--soft)}
+.cx .pl{color:var(--moon)}.cx .pl b{gap:4px}.cx .pl .ba{display:none}.cx .pl img{width:14px;height:14px}
+.cx.pross{border-color:var(--hot)}.cx.fonte{border-color:var(--moon)}.cx.qui,.cx.arriva{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#avv{position:fixed;z-index:8;width:220px;padding:12px 14px;border:1px solid var(--moon);border-radius:10px;background:var(--deep);box-shadow:0 12px 30px #0009;font-size:15px;line-height:1.35}#avv button{display:block;min-height:36px;padding:4px 0 0;border:0;background:none;color:var(--hot);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lt{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:9px;padding:0;border:0;border-radius:5px;background:color-mix(in srgb,var(--line) 60%,transparent);color:var(--ink);font-size:13px;font-weight:600;vertical-align:1px;cursor:pointer}.lt:hover{background:var(--hot);color:var(--on)}
+li.qui,li.qui:hover,li.arriva{background:color-mix(in srgb,var(--card) 85%,var(--line))}
+@media(max-width:1370px){.cc{column-gap:14px}}
 .year{padding:30px 0 2px;font-size:22px;color:var(--moon)}
 footer p+p{margin-top:10px}
 footer{background:var(--deep);color:var(--soft);padding-block:28px}
@@ -263,9 +281,54 @@ const formato=m=>{const n=/^Al meglio di (\d+)/.exec(m.info)?.[1],x=m.info.split
 const riga=(t,m)=>{const f=formato(m),nota=[m.chi?f.x:'',m.cast?'Cast: '+m.cast:''].filter(Boolean).join(' · ');
  return`<li><label title="Segna come vista"><input type="checkbox" id="v-${esc(m.id)}" data-m="${esc(m.id)}" aria-label="Vista: ${esc(m.fase)}"></label><div class="fa"><b>${esc(m.fase)}</b>${nota?`<small>${esc(nota)}</small>`:''}</div>${f.bo}${m.chi?`<button type="button" class="gi" data-c="${esc(m.chi)}" aria-expanded="false"><span class="cop">${OC}Mostra giocatori</span></button>`:`<span class="intera">${esc(f.x)}</span>`}<span class="prog"></span><a class="go" href="${safe(m.url)}" ${ext} title="${sito(m.url)&&`Su ${sito(m.url)}`}" aria-label="Guarda${sito(m.url)&&` su ${sito(m.url)}`}: ${esc(m.fase)}"></a></li>`};
 function one(t){
- box.innerHTML=t.giorni.map((g,i)=>`<section><div class="gg"><h2>${esc(g.titolo)}</h2><p>${esc(cap(day(g.data,{weekday:'long',day:'numeric',month:'long'})))}${g.cast?`<br>Cast: ${esc(g.cast)}`:''}</p><div class="az">${g.coppie?.length?`<div class="nota"><button type="button" aria-expanded="false">Accoppiamenti iniziali</button><div class="cp" hidden>${g.coppie.map(x=>sfida(x,' – ','vs')).join('')}</div></div>`:''}${g.nota?`<div class="nota"><button type="button" aria-expanded="false">Note sui video</button><div hidden>${esc(g.nota)}</div></div>`:''}${g.completo?`<div><a class="tutto" data-m="${intera(g,i)}" href="${safe(g.completo.url)}" title="${esc(g.completo.testo)}" ${ext}>${logo(g.completo.url)}Giornata intera</a><span class="prog"></span></div>`:''}</div></div><ol>${g.partite.map(m=>riga(t,m)).join('')}</ol></section>`).join('');
- refresh();
+ box.innerHTML=sopra(t)+t.giorni.map((g,i)=>`<section><div class="gg"><h2>${esc(g.titolo)}</h2><p>${esc(cap(day(g.data,{weekday:'long',day:'numeric',month:'long'})))}${g.cast?`<br>Cast: ${esc(g.cast)}`:''}</p><div class="az">${g.coppie?.length?`<div class="nota"><button type="button" aria-expanded="false">Accoppiamenti iniziali</button><div class="cp" hidden>${g.coppie.map(x=>sfida(x,' – ','vs')).join('')}</div></div>`:''}${g.nota?`<div class="nota"><button type="button" aria-expanded="false">Note sui video</button><div hidden>${esc(g.nota)}</div></div>`:''}${g.completo?`<div><a class="tutto" data-m="${intera(g,i)}" href="${safe(g.completo.url)}" title="${esc(g.completo.testo)}" ${ext}>${logo(g.completo.url)}Giornata intera</a><span class="prog"></span></div>`:''}</div></div><ol>${g.partite.map(m=>riga(t,m)).join('')}</ol></section>`).join('');
+ lettere(t);refresh();
 }
+// Bracket senza spoiler. Si vedono subito solo i giocatori che entrano da fuori; ogni altra casella dice da quale partita arriva.
+// I nomi si scoprono una partita per volta. Mai vincitori, punteggi o numero di mappe.
+const sco={},ent={}; // caselle scoperte e partecipanti mostrati, per torneo
+const tutteB=t=>t.bracket.parti.flatMap(p=>p.c.flatMap(c=>c.p)),trovaB=(t,k)=>tutteB(t).find(x=>x.k===k);
+const fonti=x=>[x.a,x.b].map(s=>s.v||s.p).filter(Boolean);
+// Partite precedenti con un video non ancora visto: scoprire questa casella ne anticipa l'esito.
+const anticipa=(t,k,s=new Set())=>{for(const f of fonti(trovaB(t,k)))if(!s.has(f)){s.add(f);anticipa(t,f,s)}return s};
+const nonViste=(t,k)=>[...anticipa(t,k)].map(f=>trovaB(t,f)).filter(x=>x.m&&!is(t.id,x.m));
+const vis=t=>!t.bracket.coperto||ent[t.id];
+// Bracket compatto sopra l'elenco: ogni casella ha una lettera, la stessa della riga del video.
+const CW=108,CG=12,CP=58,CH=50,CT=22;let telo=!matchMedia('(max-width:700px)').matches;
+const dentroC=(t,x)=>{const L=k=>trovaB(t,k).l,su=sco[t.id]?.has(x.k),n=names(x.chi).split(' vs '),noti=x.a.n&&x.b.n&&vis(t),
+ r=[x.a,x.b].map((s,i)=>`<span>${su?pl(n[i]):s.n?vis(t)?pl(names(s.n)):'<span class="da">Partecipante</span>':`<span class="da">${s.v?'Vincente':'Perdente'} ${L(s.v||s.p)}</span>`}</span>`).join('');
+ return noti?`<div class="no">${r}</div>`:`<button type="button" class="no" data-k="${x.k}" aria-expanded="${!!su}" aria-label="Partita ${x.l}: ${su?'copri':'mostra'} i giocatori">${r}</button>`};
+function parteC(t,p){const pos={};let alto=0,fili='',h='';
+ p.c.forEach((c,i)=>{const x=i*(CW+CG);h+=`<h4 style="left:${x}px">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const da=[m.a.v,m.b.v].filter(k=>k&&pos[k]),y=da.length?da.reduce((n,k)=>n+pos[k].y,0)/da.length:CT+j*CP;pos[m.k]={x,y};alto=Math.max(alto,y+CH);
+  da.forEach(k=>{const o=pos[k];fili+=`<path d="M${o.x+CW} ${o.y+CH/2}H${x-CG/2}V${y+CH/2}H${x}"/>`});
+  h+=`<div class="cx" data-x="${m.k}"${m.m?` data-m="${esc(m.m)}"`:' title="Senza video"'} style="left:${x}px;top:${y}px">${m.m?`<button type="button" class="le" title="Vai al video" aria-label="Vai alla riga della partita ${m.l}">${m.l}</button>`:`<span class="le">${m.l}</span>`}<div class="in-c" style="display:grid">${dentroC(t,m)}</div></div>`})});
+ const w=p.c.length*(CW+CG)-CG;return`<div class="cp1">${p.t?`<h3>${esc(p.t)}</h3>`:''}<div class="cs"><div class="ck" style="width:${w}px;height:${alto}px"><svg width="${w}" height="${alto}" aria-hidden="true">${fili}</svg>${h}</div></div></div>`}
+const testaC=t=>{const c=t.bracket.coperto;return`<div class="bh">${c?`<button type="button" class="b" data-e="1">${vis(t)?'Copri':'Mostra'} i partecipanti</button>`:''}<p>${c&&!vis(t)?esc(c):'Premi una casella per scoprire i nomi, la lettera per andare al video.'}</p></div>`};
+const sopra=t=>t.bracket?`<details class="cb"${telo?' open':''}><summary>Bracket</summary>${testaC(t)}<div class="cc">${t.bracket.parti.map(p=>parteC(t,p)).join('')}</div></details>`:'';
+const rigaDi=m=>[...box.querySelectorAll('li input')].find(i=>i.dataset.m===m)?.closest('li');
+const lettere=t=>{if(t.bracket)tutteB(t).filter(x=>x.m).forEach(x=>rigaDi(x.m)?.querySelector('.fa b').insertAdjacentHTML('afterbegin',`<button type="button" class="lt" data-x="${x.k}" title="Vedi nel bracket" aria-label="Vedi la partita ${x.l} nel bracket">${x.l}</button>`))};
+const disegnaC=t=>{box.querySelector('.bh').outerHTML=testaC(t);tutteB(t).forEach(x=>box.querySelector(`.cx[data-x="${x.k}"] .in-c`).innerHTML=dentroC(t,x))};
+const segnaC=(m,v,n)=>{const c=box.querySelector(`.cx[data-m="${m}"]`);c?.classList.toggle('vi',v);c?.classList.toggle('pross',n)};
+const liscio=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',lampeggia=x=>{box.querySelectorAll('.arriva').forEach(y=>y.classList.remove('arriva'));x.classList.add('arriva');setTimeout(()=>x.classList.remove('arriva'),2500)};
+const via=()=>document.getElementById('avv')?.remove();
+// Scoprire qui o nella riga e' la stessa cosa: le due viste restano uguali.
+const scopriB=(t,k,on)=>{const s=sco[t.id]??=new Set();on?s.add(k):s.delete(k);disegnaC(t);const m=trovaB(t,k).m,b=m&&rigaDi(m)?.querySelector('.gi');if(b&&(b.getAttribute('aria-expanded')==='true')!==on)b.click()};
+document.addEventListener('click',e=>{if(!e.target.closest('#avv'))via()},true);addEventListener('scroll',via,{passive:true,capture:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')via()});
+box.addEventListener('click',e=>{const t=cur();if(!t?.bracket)return;
+ const gi=e.target.closest('.gi');if(gi){setTimeout(()=>{const m=gi.closest('li')?.querySelector('input')?.dataset.m,x=tutteB(t).find(y=>y.m===m),on=gi.getAttribute('aria-expanded')==='true';if(x&&!!sco[t.id]?.has(x.k)!==on)scopriB(t,x.k,on)});return}
+ if(e.target.closest('[data-e]')){ent[t.id]=!ent[t.id];disegnaC(t);box.querySelector('[data-e]').focus();return}
+ const l=e.target.closest('.lt');if(l){const d=box.querySelector('.cb');telo=d.open=true;const c=d.querySelector(`.cx[data-x="${l.dataset.x}"]`);c.scrollIntoView({block:'center',inline:'center',behavior:liscio()});lampeggia(c);c.querySelector('.le').focus({preventScroll:true});return}
+ const c=e.target.closest('.cx');if(!c)return;const k=c.dataset.x;
+ if(e.target.closest('button.le')){const li=rigaDi(c.dataset.m);li.scrollIntoView({block:'center',behavior:liscio()});lampeggia(li);li.querySelector('.go').focus({preventScroll:true});return}
+ if(!e.target.closest('button.no'))return;const on=!sco[t.id]?.has(k),q=on?nonViste(t,k).length:0;
+ const fai=()=>{scopriB(t,k,on);box.querySelector(`.cx[data-x="${k}"] button.no`)?.focus({preventScroll:true})};
+ if(!q)return fai();
+ const r=c.getBoundingClientRect(),d=document.createElement('div');d.id='avv';d.innerHTML=`Anticipa ${q===1?'una partita che non hai visto':q+' partite che non hai visto'}.<button type="button">Mostra lo stesso</button>`;document.body.append(d);
+ d.style.left=Math.max(8,Math.min(r.left,innerWidth-228))+'px';d.style.top=(r.bottom+d.offsetHeight+90>innerHeight?r.top-d.offsetHeight-6:r.bottom+6)+'px';d.querySelector('button').focus({preventScroll:true});d.querySelector('button').onclick=()=>{via();fai()}});
+box.addEventListener('toggle',e=>{if(e.target.matches('.cb'))telo=e.target.open},true);
+// Passando su una riga si accende la sua casella, e viceversa; in giallo le partite da cui arrivano i giocatori.
+box.addEventListener('mouseover',e=>{const t=cur();if(!t?.bracket)return;const c=e.target.closest('.cx'),li=e.target.closest('li'),m=li?.querySelector('input')?.dataset.m,x=c?trovaB(t,c.dataset.x):m&&tutteB(t).find(y=>y.m===m),f=x?fonti(x):[];
+ box.querySelectorAll('.cx').forEach(y=>{y.classList.toggle('qui',!!x&&y.dataset.x===x.k);y.classList.toggle('fonte',f.includes(y.dataset.x))});if(c)box.querySelectorAll('li').forEach(l=>l.classList.toggle('qui',!!x.m&&l.querySelector('input').dataset.m===x.m))});
 const cur=()=>{const h=location.hash.slice(1);return list.find(t=>t.id===h||t.ex?.includes(h))};
 function show(top){
  const t=cur();$('back').hidden=!t;if(!t)$('su').hidden=true;$('su-t').textContent=t?t.nome:'';$('app').classList.toggle('torneo',!!t);$('fatti').innerHTML=t?dettagli(t)+prestige(t):'';
@@ -296,7 +359,7 @@ const refresh=()=>{const t=cur();if(!t)return home();const g=seen[t.id]||{},p=t.
  const next=ult&&tasto(t.id,ult.id,ult.url)==='Riprendi'?ult:p.find(m=>!is(t.id,m.id));
  box.querySelectorAll('.go,.tutto').forEach(a=>{const li=a.closest('li'),i=li?.querySelector('input'),m=a.dataset.m||i.dataset.m,v=visto(t.id,m,a.href),q=a.parentElement.querySelector('.prog'),iniz=/^Visti /.test(v);
   q.textContent=iniz?v:v||li&&is(t.id,m)?'Vista':'';q.classList.toggle('iniz',iniz);if(!li)return;
-  i.checked=is(t.id,m);li.classList.toggle('seen',i.checked);li.classList.toggle('next',m===next?.id);a.innerHTML=logo(a.href)+tasto(t.id,m,a.href)})};
+  i.checked=is(t.id,m);li.classList.toggle('seen',i.checked);li.classList.toggle('next',m===next?.id);segnaC(m,i.checked,m===next?.id);a.innerHTML=logo(a.href)+tasto(t.id,m,a.href)})};
 
 const ready=Promise.all([fetch('tornei.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('giocatori.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,g])=>{list=j;gio=g;riunisci(seen);if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
 $('io').onclick=()=>{store.del('vod-profilo');scegli()};
