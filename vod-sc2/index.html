@@ -309,7 +309,7 @@ const rigaDi=m=>[...box.querySelectorAll('li input')].find(i=>i.dataset.m===m)?.
 const lettere=t=>{if(t.bracket)tutteB(t).filter(x=>x.m).forEach(x=>rigaDi(x.m)?.querySelector('.fa b').insertAdjacentHTML('afterbegin',`<button type="button" class="lt" data-x="${x.k}" title="Vedi nel bracket" aria-label="Vedi la partita ${x.l} nel bracket">${x.l}</button>`))};
 const disegnaC=t=>{box.querySelector('.bh').outerHTML=testaC(t);tutteB(t).forEach(x=>box.querySelector(`.cx[data-x="${x.k}"] .in-c`).innerHTML=dentroC(t,x))};
 const segnaC=(m,v,n)=>{const c=box.querySelector(`.cx[data-m="${m}"]`);c?.classList.toggle('vi',v);c?.classList.toggle('pross',n)};
-const liscio=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',lampeggia=x=>{box.querySelectorAll('.arriva').forEach(y=>y.classList.remove('arriva'));x.classList.add('arriva');setTimeout(()=>x.classList.remove('arriva'),2500)};
+const liscio=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',lampeggia=x=>{box.querySelectorAll('.arriva,.qui,.fonte').forEach(y=>y.classList.remove('arriva','qui','fonte'));x.classList.add('arriva');setTimeout(()=>x.classList.remove('arriva'),2500)};
 const via=()=>document.getElementById('avv')?.remove();
 // Scoprire qui o nella riga e' la stessa cosa: le due viste restano uguali.
 const scopriB=(t,k,on)=>{const s=sco[t.id]??=new Set();on?s.add(k):s.delete(k);disegnaC(t);const m=trovaB(t,k).m,b=m&&rigaDi(m)?.querySelector('.gi');if(b&&(b.getAttribute('aria-expanded')==='true')!==on)b.click()};
@@ -327,7 +327,7 @@ box.addEventListener('click',e=>{const t=cur();if(!t?.bracket)return;
  d.style.left=Math.max(8,Math.min(r.left,innerWidth-228))+'px';d.style.top=(r.bottom+d.offsetHeight+90>innerHeight?r.top-d.offsetHeight-6:r.bottom+6)+'px';d.querySelector('button').focus({preventScroll:true});d.querySelector('button').onclick=()=>{via();fai()}});
 box.addEventListener('toggle',e=>{if(e.target.matches('.cb'))telo=e.target.open},true);
 // Passando su una riga si accende la sua casella, e viceversa; in giallo le partite da cui arrivano i giocatori.
-box.addEventListener('mouseover',e=>{const t=cur();if(!t?.bracket)return;const c=e.target.closest('.cx'),li=e.target.closest('li'),m=li?.querySelector('input')?.dataset.m,x=c?trovaB(t,c.dataset.x):m&&tutteB(t).find(y=>y.m===m),f=x?fonti(x):[];
+box.addEventListener('mouseover',e=>{const t=cur();if(!t?.bracket||box.querySelector('.arriva'))return;const c=e.target.closest('.cx'),li=e.target.closest('li'),m=li?.querySelector('input')?.dataset.m,x=c?trovaB(t,c.dataset.x):m&&tutteB(t).find(y=>y.m===m),f=x?fonti(x):[];
  box.querySelectorAll('.cx').forEach(y=>{y.classList.toggle('qui',!!x&&y.dataset.x===x.k);y.classList.toggle('fonte',f.includes(y.dataset.x))});if(c)box.querySelectorAll('li').forEach(l=>l.classList.toggle('qui',!!x.m&&l.querySelector('input').dataset.m===x.m))});
 const cur=()=>{const h=location.hash.slice(1);return list.find(t=>t.id===h||t.ex?.includes(h))};
 function show(top){
