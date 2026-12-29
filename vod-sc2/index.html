@@ -488,7 +488,7 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
      const va=()=>{if(!qui()||me.prova!==id||me.gira||me.ferma)return;const f=Date.now()<(me.tieni||0);if(f||i++<4){w.play();setTimeout(va,f?250:900)}};va()},pause:()=>w.pause(),ora:()=>me.da?w.getCurrentTime():da,vai:n=>w.seek(n),zitto:m=>w.setMuted(m),volume:n=>w.setVolume(n/100),setQ:q=>w.setQuality(q),sentoMuto:()=>w.getMuted?.()});if(IOS&&!nat)tocca(me)}
  }catch(e){if(qui())velo('Non riesco a caricare il lettore. Aprilo dal menu delle impostazioni.')}}
 const apri=(u,n,t,m)=>{const v={...dove(u),t,m},x=seen[t]?.[m];if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);$('pn').textContent=n;v.u=u;$('app').inert=true;D.show();document.activeElement?.blur();media(true);avvia(v,false)};
-// Timer come ShuttiePy: parte da 8 minuti, ogni pressione ne aggiunge 2, arrivato a 20 si toglie. Continua anche passando a un altro video.
+// Timer come ShuttiePy: parte da 8 minuti, ogni pressione ne aggiunge 2, senza limite. Continua anche passando a un altro video.
 // Una pagina non puo' mandare in standby il computer: alla fine toglie il video e l'audio muto, che lo tengono sveglio, e lo standby lo decide il sistema.
 let scade=0,battito=null,resta=0;
 // Fase finale: ultimi 20 secondi, piu' 3 dopo ogni aggiunta, cosi' chi preme Spazio due volte aggiunge ancora e non mette in pausa.
@@ -501,8 +501,8 @@ const disegnaT=()=>{const b=$('tm'),n=Math.max(0,Math.ceil((scade-Date.now())/10
  $('fin').hidden=!fin;if(fin){const di=Date.now()<resta;$('fin-t').textContent=di?'+2 min. Il video si ferma tra':'Il video si ferma tra';$('fin-n').textContent=(n/60|0)+':'+String(n%60).padStart(2,'0');$('fin').firstChild.style.transform=`scaleX(${Math.min(1,(scade-Date.now())/2e4)})`;if(!$('menu').hidden)menu(false);muovi()}};
 const fermaT=()=>{clearInterval(battito);scade=resta=0;disegnaT()};
 const annulla=()=>{fermaT();lampo('Tolto','tl');muovi()};
-const timer=()=>{const f=finale();if(f)resta=Date.now()+3000;if(!scade){scade=Date.now()+minTimer()*6e4;battito=setInterval(()=>{if(Date.now()>=scade){fermaT();spegni()}else disegnaT()},250);lampo(minTimer()+' min','tl')}
- else{scade+=12e4;if(!f&&scade-Date.now()>=12e5){fermaT();lampo('Tolto','tl')}else lampo('+2 min','tl')}disegnaT();muovi()};
+const timer=()=>{if(finale())resta=Date.now()+3000;if(!scade){scade=Date.now()+minTimer()*6e4;battito=setInterval(()=>{if(Date.now()>=scade){fermaT();spegni()}else disegnaT()},250);lampo(minTimer()+' min','tl')}
+ else{scade+=12e4;lampo('+2 min','tl')}disegnaT();muovi()};
 const spegni=()=>{const me=P;if(!me)return;if(!me.finito)segna(me);salva();menu(false);giro++;clearTimeout(me.att);clearTimeout(me.muta);clearInterval(me.giro);St.classList.remove('tocca');me.ferma=true;try{me.pause?.()}catch(e){}
  // Prima il nero sale sul video fermo, poi il video si toglie del tutto.
  const g=giro;setTimeout(()=>{if(P!==me||giro!==g)return;me.fine?.();me.fine=no;$('vid').innerHTML='';St.classList.remove('ferma')},1600);
