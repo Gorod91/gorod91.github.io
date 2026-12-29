@@ -91,7 +91,7 @@ main{overflow:hidden}
 </style></head><body>
 <div id="chi" hidden></div>
 <div id="app" hidden>
-<header><button type="button" class="b" data-f id="su" hidden></button><div class="t"><h1 id="ttl"></h1><p id="sub"></p></div><button type="button" class="b" data-f id="io" aria-label="Cambia profilo"></button></header>
+<header><button type="button" class="b" data-f id="su" hidden></button><div class="t"><h1 id="ttl"></h1><p id="sub"></p></div><button type="button" class="b" data-f id="app-get" hidden>Installa l’app</button><button type="button" class="b" data-f id="io" aria-label="Cambia profilo"></button></header>
 <main id="list"><p class="scorre">Carico i tornei…</p></main>
 <p id="guida"></p>
 </div>
@@ -109,6 +109,8 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const day=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('it-IT',o);
 const full={day:'numeric',month:'long',year:'numeric'},periodo=t=>t.inizio===t.fine?day(t.fine,full):t.inizio.slice(0,4)!==t.fine.slice(0,4)?day(t.inizio,full)+' – '+day(t.fine,full):t.inizio.slice(0,7)===t.fine.slice(0,7)?day(t.inizio,{day:'numeric'})+'–'+day(t.fine,full):day(t.inizio,{day:'numeric',month:'long'})+' – '+day(t.fine,full);
 let list=[],gio={};
+// Dentro l'app per Google TV (cartella app-tv del repository) c'e' VodTV: li' l'audio lo riaccende l'app e dice qui se si sente davvero.
+const APP=window.VodTV,acceso=on=>{try{APP?.acceso(!!on)}catch(e){}};
 
 // ---- Parti uguali al sito (../index.html): giocatori, video, profili, segni. Se cambiano la', vanno cambiate anche qui.
 const BZ='https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/',RZ={T:['Terran','blt5f3c3757deac7e1a/696462e26da5301f6a07b56e/terran_icon_active.webp'],Z:['Zerg','blt8b941c0b5f41c114/6964630e9380ae7d643b2f87/zerg_icon_active.webp'],P:['Protoss','bltaa4525d455260a07/6964625bb39c9bc201dbf6bd/protoss_icon_active.webp']};
@@ -153,7 +155,7 @@ addEventListener('popstate',e=>{const s=e.state||{v:'home'};if(P)chiudi();
  if(s.v==='play'){history.back();return}
  if(s.v===dovesono.v&&s.id===dovesono.id)return aggiorna();mostra(s)});
 const indietro=()=>history.back();
-function mostra(s){dovesono=s;if(!list.length||!io)return;const t=s.v==='t'&&torneo();$('su').hidden=!t;$('su').innerHTML=ic('indietro')+'Tornei';
+function mostra(s){dovesono=s;if(!list.length||!io)return;const t=s.v==='t'&&torneo();$('su').hidden=!t;$('app-get').hidden=!!t||!!APP||!/Android/.test(navigator.userAgent);$('su').innerHTML=ic('indietro')+'Tornei';
  $('ttl').textContent=t?t.nome:'VOD SC2 senza spoiler';$('sub').textContent=t?periodo(t):'Scegli un torneo. I giocatori restano nascosti finché non li riveli tu.';
  if(t){ultimoTorneo=t.id;giorno=prossimo(t).g;disegnaT(t);metti(box.querySelector('.next .pa')||box.querySelector('.pa'))}
  else{disegnaH();metti([...box.querySelectorAll('.to')].find(b=>b.dataset.t===ultimoTorneo&&!b.dataset.m)||box.querySelector('.to'))}}
@@ -185,7 +187,7 @@ box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)
  if(d.c)return guarda(t,{id:chiave(g,giorno),url:g.completo.url,fase:g.titolo+', giornata intera'},true);
  if(d.n||d.v){const k=d.n?'_n'+d.n:d.v;segno(t.id,k,!is(t.id,k));return aggiorna()}
  if(d.x){const x=$('ex'),apri=x.dataset.x!==d.x||x.hidden;x.hidden=!apri;x.dataset.x=d.x;if(apri){x.innerHTML=d.x==='nota'?esc(g.nota):`<div class="cp">${g.coppie.map(y=>sfida(y,' – ')).join('')}</div>`;x.scrollIntoView({block:'nearest'})}}});
-$('su').onclick=indietro;$('io').onclick=()=>{store.del('vod-profilo');scegli()};
+$('su').onclick=indietro;$('app-get').onclick=()=>{location.href='app.apk'};$('io').onclick=()=>{store.del('vod-profilo');scegli()};
 async function scegli(){$('app').hidden=true;io=null;const c=$('chi');c.hidden=false;c.innerHTML='<p>Carico i profili…</p>';let ps;
  try{ps=await rest('vod_profili?select=id,nome,razza,immagine&order=creato')}catch(e){c.innerHTML='<h1>Profili non raggiungibili</h1><div class="riga"><button type="button" class="b" data-f data-a="r">Riprova</button><button type="button" class="b" data-f data-a="s">Continua senza profilo</button></div>';c.onclick=e=>{const a=e.target.dataset.a;a==='r'?scegli():a&&entra(LOCALE)};return metti(c.querySelector('[data-f]'))}
  c.innerHTML=`<h1>Chi sta guardando?</h1><div class="ps">${ps.map((p,i)=>`<button type="button" data-f data-i="${i}">${av(chi(p))}<span>${esc(p.nome)}</span></button>`).join('')}</div>${ps.length?'':'<p>Crea prima un profilo dal sito.</p>'}<p id="guida2"></p>`;suggerisci();
@@ -210,14 +212,18 @@ function muoviF(d){const a=document.activeElement,tutti=visibili();if(!tutti.len
  if(!best){if(!oriz)a.closest('.scorre')?.scrollBy(0,seg*200);return}
  if(d==='Up'&&best.closest('header')&&!a.closest('header')&&!$('su').hidden)best=$('su');
  if(best.dataset.g&&a.dataset.g)cambiaG(+best.dataset.g);metti(best)}
+// Indietro: chiude il pannello, poi il video, poi il torneo. Risponde no quando non c'e' piu' dove tornare, e l'app si chiude.
+window.tvIndietro=()=>{if(P&&pannello){pannello=false;tasti();$('tasti').children[0]?.focus();comandi(true);return true}if(P||!$('app').hidden&&dovesono.v!=='home'){indietro();return true}return false};
+window.tvPausa=()=>{if(P?.on)comando('pp');salva()};
+addEventListener('message',e=>{if(e.data?.vodtv==='audio'&&/^https:\/\/(player\.twitch\.tv|www\.youtube(-nocookie)?\.com)$/.test(e.origin)&&P)P.mutoVero=!!e.data.muto});
 let conTasti=false,conCursore=false;
-const suggerisci=()=>{const s=conCursore&&!conTasti?'Per usare le frecce in TV Bro: tieni premuto OK, poi premi freccia giù (navigazione diretta).':'Frecce per spostarti, OK per scegliere.';$('guida').textContent=s;if($('guida2'))$('guida2').textContent=s};
+const suggerisci=()=>{const s=conCursore&&!conTasti&&!APP?'Per usare le frecce in TV Bro: tieni premuto OK, poi premi freccia giù (navigazione diretta).':'Frecce per spostarti, OK per scegliere.';$('guida').textContent=s;if($('guida2'))$('guida2').textContent=s};
 addEventListener('pointermove',e=>{if(!e.movementX&&!e.movementY)return;if(!conCursore){conCursore=true;suggerisci()}if(P)comandi(true)});
 const TASTI={37:'Left',38:'Up',39:'Right',40:'Down',ArrowLeft:'Left',ArrowUp:'Up',ArrowRight:'Right',ArrowDown:'Down'};
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
  const d=TASTI[e.key]||TASTI[e.keyCode],ok=e.key==='Enter'||e.key==='Select'||e.key==='Accept'||e.keyCode===13||e.keyCode===23;
  if(d||ok){if(!conTasti){conTasti=true;suggerisci()}e.preventDefault()}
- if(['Escape','Backspace','GoBack','BrowserBack'].includes(e.key)||e.keyCode===10009||e.keyCode===461){e.preventDefault();if(P&&pannello){pannello=false;tasti();return comandi(true)}if(P||dovesono.v!=='home')indietro();return}
+ if(['Escape','Backspace','GoBack','BrowserBack'].includes(e.key)||e.keyCode===10009||e.keyCode===461){e.preventDefault();tvIndietro();return}
  if(P)return tastoVideo(e,d,ok);
  if(d)return muoviF(d);
  if(ok&&!e.repeat){const a=document.activeElement;a?.dataset&&'f'in a.dataset?a.click():muoviF('Down')}});
@@ -234,7 +240,7 @@ let tl;const lampo=x=>{$('lampo').textContent=x;clearTimeout(tl);tl=setTimeout((
 const nomeQ=x=>x.group==='auto'?'Automatica':x.name.replace('(Source)','(originale)');
 function tasti(){if(!P)return;const k=document.activeElement?.dataset?.k,n=Math.max(0,Math.ceil((scade-Date.now())/6e4));
  const T=pannello?[['chiudi','Indietro'],...(P.ql||[]).map(x=>['q:'+x.group,nomeQ(x)+(x.group===P.qc?' ✓':'')])]
- :[...(P.muto?[['mu','Attiva audio']]:[]),['pp',P.on?'Pausa':'Riproduci'],['-60','−1 min'],['60','+1 min'],['ini','Ricomincia'],['tm',scade?`Sleep: ${n} min`:'Sleep'],...(P.ql?.length?[['qual','Qualità']]:[]),['esci','Torna all’elenco']];
+ :[...(P.muto?[['mu','Attiva audio']]:[]),['pp',P.on?'Pausa':'Riproduci'],['-60','−1 min'],['60','+1 min'],['ini','Ricomincia'],['tm',scade?`Sleep: ${n} min`:'Sleep'],...(scade?[['tmx','Togli Sleep']]:[]),...(P.ql?.length?[['qual','Qualità']]:[]),['esci','Torna all’elenco']];
  const h=T.map(([a,b])=>`<button type="button" class="b" data-f data-k="${esc(a)}">${esc(b)}</button>`).join(''),el=$('tasti');if(el.ultimo===h)return;el.ultimo=h;el.innerHTML=h;
  if(k)([...el.children].find(b=>b.dataset.k===k)||el.children[0]).focus({preventScroll:true})}
 $('tasti').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;b.focus({preventScroll:true});comando(b.dataset.k);if(P)comandi(true)};
@@ -249,7 +255,7 @@ const salva=solo=>{const me=P;if(!me?.v.m||me.pos==null||!io)return;const{t,m}=m
  if(x&&x.s===s&&!!x.fine===!!me.finito&&solo)return;if(me.inviato===s+'|'+!!me.finito)return;
  g[m]={v:x?.v??true,t:adesso(x),s,fine:!!me.finito};keep();if(!solo){me.inviato=s+'|'+!!me.finito;push([[t,m,g[m]]])}};
 const segna=me=>{if(me!==P)return;const a=document.activeElement;if(a?.tagName==='IFRAME'&&!St.classList.contains('tocca'))$('linea').focus();
- if(!me.ora||!me.da||Date.now()-me.da<3000)return;me.leggiQ?.();if(me.on&&Date.now()-(me.tmuto||0)>2500){const m=me.sentoMuto?.();if(typeof m==='boolean'&&m!==me.muto){me.muto=m;tasti();if(m)comandi(true)}}
+ if(!me.ora||!me.da||Date.now()-me.da<3000)return;me.leggiQ?.();if(me.on&&Date.now()-(me.tmuto||0)>2500){const m=APP?me.mutoVero:me.sentoMuto?.();if(typeof m==='boolean'&&m!==me.muto){me.muto=m;tasti();if(m)comandi(true)}}
  if(me.attesa||salto(me))return;const n=me.ora();if(!(n>=0))return;me.pos=n;orologio(n-me.v.s);if(me.on){me.n=(me.n||0)+1;if(me.n%20===0)salva();else if(me.n%5===0)salva(true)}};
 const hms=n=>`${n/3600|0}h${n%3600/60|0}m${n%60|0}s`;
 async function guarda(t,m,intera){const u=m.url;if(P||guarda.apro)return;guarda.apro=true;
@@ -259,31 +265,31 @@ async function guarda(t,m,intera){const u=m.url;if(P||guarda.apro)return;guarda.
 async function avvia(v,nome){const g=++giro,qui=()=>g===giro&&P;clearInterval(P?.giro);clearTimeout(P?.att);P?.fine?.();
  const me=P={v,nome,on:false,pos:null,da:0,max:0},da=v.da??v.s;pannello=false;$('tasti').ultimo=null;
  $('vid').innerHTML='<div id="slot"></div>';St.classList.remove('ferma','tocca');C.classList.remove('notte');avviso('');velo(v.y?'Avvio il video…':'');tasti();orologio(da-v.s);$('linea').focus();comandi(false);me.giro=setInterval(()=>segna(me),1000);
- const stato=on=>{me.on=on;tasti();comandi(!C.classList.contains('riga1')&&!C.classList.contains('fermo'))};
- const partito=()=>{if(!qui())return;St.classList.remove('ferma','tocca');me.finito=false;me.ferma=false;me.fermoV=false;me.da||=Date.now();clearTimeout(me.att);if(me.avviso)avviso('');stato(true);if(me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
+ const stato=on=>{me.on=on;acceso(on);tasti();comandi(!C.classList.contains('riga1')&&!C.classList.contains('fermo'))};
+ const partito=()=>{if(!qui())return;St.classList.remove('ferma','tocca');me.finito=false;me.ferma=false;me.fermoV=false;me.da||=Date.now();clearTimeout(me.att);if(me.avviso)avviso('');stato(true);if(!me.volumeOk){me.volumeOk=true;me.volume?.(100)}if(me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
  const fermo=()=>{if(!qui())return;if(!me.ferma&&(me.attesa||salto(me))){setTimeout(()=>{if(qui()&&me.fermoV&&!me.ferma)fermo()},2500);me.fermoV=true;return}stato(false);salva();if(v.y){velo('');St.classList.add('ferma')}};
  const finito=()=>{if(!qui())return;stato(false);me.finito=true;salva();velo('Il video è finito.','Torna all’elenco',indietro)};
  // Se dopo un po' non e' partito, di solito e' il browser della TV che vuole un clic vero sul riquadro.
- me.att=setTimeout(()=>{if(!qui()||me.on||me.visto)return;velo('');St.classList.add('tocca');if(v.y)St.classList.add('ferma');avviso('Il video non parte da solo. Premi Indietro per avere il cursore, portalo sul video e premi OK. Per evitarlo: impostazioni di TV Bro, Siti, Riproduzione automatica.')},12000);
+ me.att=setTimeout(()=>{if(!qui()||me.on||me.visto)return;velo('');St.classList.add('tocca');if(v.y&&!APP)St.classList.add('ferma');avviso(APP?'Il video non parte. Torna all’elenco e riprova; se non cambia, controlla la connessione.':'Il video non parte da solo. Premi Indietro per avere il cursore, portalo sul video e premi OK. Per evitarlo: impostazioni di TV Bro, Siti, Riproduzione automatica.')},12000);
  try{if(v.y){if(!self.YT?.Player)await load('https://www.youtube.com/iframe_api');while(!self.YT?.Player){await new Promise(k=>setTimeout(k,60));if(!qui())return}if(!qui())return;
    const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:da,controls:0,disablekb:1,fs:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>{if(!qui())return;clearTimeout(me.att);velo('YouTube non permette di vedere qui questo video.','Torna all’elenco',indietro)}}});
-   Object.assign(me,{play:()=>{me.ferma=false;if(!me.visto)velo('Avvio il video…');y.playVideo()},pause:()=>y.pauseVideo(),ora:()=>me.da?y.getCurrentTime():da,vai:n=>y.seekTo(n,true),zitto:m=>m?y.mute():y.unMute(),sentoMuto:()=>y.isMuted?.(),fine:()=>{try{y.destroy()}catch(e){}}});
+   Object.assign(me,{play:()=>{me.ferma=false;if(!me.visto)velo('Avvio il video…');y.playVideo()},pause:()=>y.pauseVideo(),ora:()=>me.da?y.getCurrentTime():da,vai:n=>y.seekTo(n,true),volume:n=>y.setVolume(n),zitto:m=>m?y.mute():y.unMute(),sentoMuto:()=>y.isMuted?.(),fine:()=>{try{y.destroy()}catch(e){}}});
   }else{if(!self.Twitch?.Player)await load('https://player.twitch.tv/js/embed/v1.js');if(!qui())return;
    const w=new Twitch.Player('slot',{width:'100%',height:'100%',video:v.w,time:hms(Math.max(1,da)),controls:false,autoplay:true,muted:false,parent:[location.hostname]});
    w.addEventListener(Twitch.Player.PLAYING,partito);w.addEventListener(Twitch.Player.PAUSE,fermo);w.addEventListener(Twitch.Player.ENDED,finito);
-   if(Twitch.Player.PLAYBACK_BLOCKED)w.addEventListener(Twitch.Player.PLAYBACK_BLOCKED,()=>{if(!qui()||me.bloccato)return;me.bloccato=true;w.setMuted(true);me.muto=true;tasti();comandi(true);w.play()});
+   if(Twitch.Player.PLAYBACK_BLOCKED)w.addEventListener(Twitch.Player.PLAYBACK_BLOCKED,()=>{if(!qui()||me.bloccato)return;me.bloccato=true;if(APP)return w.play();w.setMuted(true);me.muto=true;tasti();comandi(true);w.play()});
    Object.assign(me,{leggiQ:()=>{if(me.ql?.length)return;const l=w.getQualities?.()||[];if(!l.length)return;me.ql=l;const q=store.get('vod-qualita-tv'),c=q&&l.some(x=>x.group===q)?q:w.getQuality()||'auto';if(q===c&&w.getQuality()!==c)w.setQuality(c);me.qc=c;tasti()},
-    play:()=>{const id=me.prova=(me.prova||0)+1;me.ferma=false;let i=0;const va=()=>{if(!qui()||me.prova!==id||me.on||me.ferma||i++>3)return;w.play();setTimeout(va,900)};va()},pause:()=>w.pause(),ora:()=>me.da?w.getCurrentTime():da,vai:n=>w.seek(n),zitto:m=>w.setMuted(m),setQ:q=>w.setQuality(q),sentoMuto:()=>w.getMuted?.(),fine:()=>{try{w.destroy?.()}catch(e){}}})}
+    play:()=>{const id=me.prova=(me.prova||0)+1;me.ferma=false;let i=0;const va=()=>{if(!qui()||me.prova!==id||me.on||me.ferma||i++>3)return;w.play();setTimeout(va,900)};va()},pause:()=>w.pause(),ora:()=>me.da?w.getCurrentTime():da,vai:n=>w.seek(n),volume:n=>w.setVolume(n/100),zitto:m=>w.setMuted(m),setQ:q=>w.setQuality(q),sentoMuto:()=>w.getMuted?.(),fine:()=>{try{w.destroy?.()}catch(e){}}})}
   $('vid').querySelectorAll('iframe').forEach(f=>f.tabIndex=-1);
  }catch(e){if(qui()){clearTimeout(me.att);velo('Non riesco a caricare il lettore.','Torna all’elenco',indietro)}}}
 function comando(k){const me=P;if(!me)return;
  if(k==='esci')return indietro();
- if(k==='tm')return timer();
+ if(k==='tm')return timer();if(k==='tmx')return timer(true);
  if(k==='qual'||k==='chiudi'){pannello=k==='qual';tasti();return $('tasti').children[0]?.focus()}
  if(k.startsWith('q:')){const q=k.slice(2);store.set('vod-qualita-tv',q);me.qc=q;me.setQ?.(q);pannello=false;tasti();return $('tasti').children[0].focus()}
  if(!me.play)return;
  if(k==='pp'){if(!me.on)return me.play();me.ferma=true;return me.pause()}
- if(k==='mu'){me.tmuto=Date.now();me.muto=!me.muto;me.zitto(me.muto);return tasti()}
+ if(k==='mu'){me.tmuto=Date.now();me.muto=!me.muto;me.zitto(me.muto);if(!me.muto)me.volume?.(100);return tasti()}
  if(k==='ini'){if(!me.vai)return;me.meta={n:me.v.s,t:Date.now()};me.pos=me.v.s;orologio(0);return me.vai(me.v.s)}
  salta(+k)}
 function tastoVideo(e,d,ok){const fermi=C.classList.contains('fermo'),a=document.activeElement,linea=!a||a===$('linea')||!C.contains(a);
@@ -299,11 +305,12 @@ function tastoVideo(e,d,ok){const fermi=C.classList.contains('fermo'),a=document
  if(d)return muoviF(d);if(!e.repeat)a.click()}
 St.onclick=e=>{if(e.target.closest('#velo')||!P)return;comando('pp');comandi(true)};
 $('linea').onclick=()=>comando('pp');
-function chiudi(){const me=P;if(!me)return;if(!me.finito&&!me.attesa)segna(me);salva();giro++;clearTimeout(me.att);clearTimeout(me.attesa);clearInterval(me.giro);me.fine?.();P=null;clearTimeout(quieto);if(!scade)clearInterval(battito);$('vid').innerHTML='';C.hidden=true;$('app').inert=false;
+function chiudi(){const me=P;if(!me)return;acceso(false);if(!me.finito&&!me.attesa)segna(me);salva();giro++;clearTimeout(me.att);clearTimeout(me.attesa);clearInterval(me.giro);me.fine?.();P=null;clearTimeout(quieto);if(!scade)clearInterval(battito);$('vid').innerHTML='';C.hidden=true;$('app').inert=false;
  const k=dovesono.v==='t'?'p'+me.v.m:'continua';aggiorna();metti(perId(k)||perId('c')||box.querySelector('[data-f]'))}
-// Timer come sul sito: parte dai minuti scelti la', ogni pressione ne aggiunge 2, a 20 si toglie. Alla fine toglie il video, cosi' la TV puo' andare in standby.
-function timer(){const min=store.get('vod-timer')||8;if(!scade)scade=Date.now()+min*6e4;else{scade+=12e4;if(scade-Date.now()>=12e5)scade=0}clearInterval(battito);if(scade)battito=setInterval(()=>{if(Date.now()<scade)return tasti();scade=0;clearInterval(battito);if(P)spegni()},1000);tasti()}
-function spegni(){const me=P;if(!me.finito)segna(me);salva();giro++;clearTimeout(me.att);clearTimeout(me.attesa);clearInterval(me.giro);me.ferma=true;try{me.pause?.()}catch(e){}me.fine?.();$('vid').innerHTML='';St.classList.remove('ferma','tocca');
+// Sleep come sul sito: parte dai minuti scelti la', ogni pressione ne aggiunge 2. Alla fine toglie il video, cosi' la TV puo' andare in standby.
+const minTimer=()=>seen._sito?._sleep?.s||8;
+function timer(togli){clearInterval(battito);scade=togli?0:scade?scade+12e4:Date.now()+minTimer()*6e4;if(scade)battito=setInterval(()=>{if(Date.now()<scade)return tasti();scade=0;clearInterval(battito);if(P)spegni()},1000);tasti()}
+function spegni(){const me=P;acceso(false);if(!me.finito)segna(me);salva();giro++;clearTimeout(me.att);clearTimeout(me.attesa);clearInterval(me.giro);me.ferma=true;try{me.pause?.()}catch(e){}me.fine?.();$('vid').innerHTML='';St.classList.remove('ferma','tocca');
  const v={...me.v,da:Math.max(0,Math.floor(me.pos??me.v.da??me.v.s))},no=()=>{};Object.assign(me,{on:false,notte:true,play:()=>avvia(v,me.nome),pause:no,ora:()=>v.da,vai:null,zitto:no,setQ:no,sentoMuto:null,fine:no,attesa:0});C.classList.add('notte');tasti();velo('Sleep: il video è fermo e la TV può andare in standby.','Riprendi');comandi(false)}
 addEventListener('blur',()=>setTimeout(()=>{if(P&&document.activeElement?.tagName==='IFRAME'&&!St.classList.contains('tocca'))$('linea').focus()},0));
 addEventListener('pagehide',()=>{if(P&&!P.finito)segna(P);salva()});

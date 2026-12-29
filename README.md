@@ -20,3 +20,8 @@ Il repository è pubblico: niente password, chiavi segrete o dati personali.
 - `index.html`: la pagina.
 - Profili, link aperti e posizione nei video stanno su Supabase, nelle tabelle `vod_profili` e `vod_aperti`. La chiave nella pagina è quella pubblica.
 - Niente risultati, punteggi o nomi dopo il primo turno in file, messaggi di commit e testi.
+- `tv/`: versione per la TV, con il telecomando. Legge gli stessi `tornei.json` e `giocatori.json`; profili, segni e lettore sono copiati da `index.html`: se cambiano lì vanno cambiati anche in `tv/index.html`. `tv/app.apk` è l'app per Google TV già firmata.
+
+## app-tv
+
+L'app per Google TV: una finestra a tutto schermo su `vod-sc2/tv/`, quindi le modifiche al sito arrivano da sole. Riaccende l'audio nei riquadri di Twitch e YouTube (`assets/audio.js`) e passa il tasto Indietro alla pagina. Quando cambia questa cartella, GitHub Actions la costruisce senza firma sul ramo `app-tv-build`; per pubblicarla si alza `versionCode`, si firma sempre con la stessa chiave (che non sta qui) e si sostituisce `vod-sc2/tv/app.apk`.
