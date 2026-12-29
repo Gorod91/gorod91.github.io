@@ -3,11 +3,12 @@
 O=/tmp/o/android-$1; mkdir -p $O; P=io.github.gorod91.vodsc2tv.uhd
 foto() { adb exec-out screencap -p > $O/$1.png; }
 adb install -r apk/*.apk
-# Il Play Store del simulatore aggiorna la WebView appena acceso, e l'aggiornamento chiude le app che la usano.
 adb shell pm disable-user --user 0 com.android.vending >/dev/null
 adb shell dumpsys webviewupdate | head -20 > $O/webview.txt
 adb logcat -G 8M; adb logcat -c
 adb shell am start -W -n $P/io.github.gorod91.vodsc2tv.MainActivity
+# Appena acceso il simulatore i servizi di Google si aggiornano e il sistema chiude le app che li usano: si aspetta e si riapre.
+sleep 45; adb shell am start -W -n $P/io.github.gorod91.vodsc2tv.MainActivity
 sleep 25; foto 1-avvio
 adb shell input keyevent DPAD_CENTER; sleep 6; foto 2-ok
 adb shell input keyevent DPAD_DOWN; sleep 2; adb shell input keyevent DPAD_DOWN; sleep 2; foto 3-giu

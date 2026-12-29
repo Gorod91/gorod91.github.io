@@ -110,7 +110,7 @@ main{overflow:hidden}
 </style></head><body>
 <div id="chi" hidden></div>
 <div id="app" hidden>
-<header><button type="button" class="b" data-f id="su" hidden></button><div class="t"><h1 id="ttl"></h1><p id="sub"></p></div><button type="button" class="b" data-f id="app-get" hidden>Installa l’app</button><button type="button" class="b" data-f id="io" aria-label="Cambia profilo"></button></header>
+<header><button type="button" class="b" data-f id="su" hidden></button><div class="t"><h1 id="ttl"></h1><p id="sub"></p></div><button type="button" class="b" data-f id="app-get" hidden>Installa l’app</button><button type="button" class="b" data-f id="app-4k" hidden>Installa l’app 4K</button><button type="button" class="b" data-f id="io" aria-label="Cambia profilo"></button></header>
 <main id="list"><p class="scorre">Carico i tornei…</p></main>
 <p id="guida"></p>
 </div>
@@ -129,7 +129,7 @@ const day=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('it-IT',o);
 const full={day:'numeric',month:'long',year:'numeric'},periodo=t=>t.inizio===t.fine?day(t.fine,full):t.inizio.slice(0,4)!==t.fine.slice(0,4)?day(t.inizio,full)+' – '+day(t.fine,full):t.inizio.slice(0,7)===t.fine.slice(0,7)?day(t.inizio,{day:'numeric'})+'–'+day(t.fine,full):day(t.inizio,{day:'numeric',month:'long'})+' – '+day(t.fine,full);
 let list=[],gio={};
 // Dentro l'app per Google TV (cartella app-tv del repository) c'e' VodTV: li' l'audio lo riaccende l'app e dice qui se si sente davvero.
-const APP=window.VodTV,acceso=on=>{try{APP?.acceso(!!on)}catch(e){}};
+const APP=window.VodTV,K4=!!APP?.quattroK?.(),acceso=on=>{try{APP?.acceso(!!on)}catch(e){}};
 
 // ---- Parti uguali al sito (../index.html): giocatori, video, profili, segni. Se cambiano la', vanno cambiate anche qui.
 const BZ='https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/',RZ={T:['Terran','blt5f3c3757deac7e1a/696462e26da5301f6a07b56e/terran_icon_active.webp'],Z:['Zerg','blt8b941c0b5f41c114/6964630e9380ae7d643b2f87/zerg_icon_active.webp'],P:['Protoss','bltaa4525d455260a07/6964625bb39c9bc201dbf6bd/protoss_icon_active.webp']};
@@ -200,7 +200,7 @@ addEventListener('popstate',e=>{const s=e.state||{v:'home'};if(P)chiudi();
  if(s.v==='play'){history.back();return}
  if(s.v===dovesono.v&&s.id===dovesono.id)return aggiorna();mostra(s)});
 const indietro=()=>history.back();
-function mostra(s){dovesono=s;if(!list.length||!io)return;const t=s.v!=='home'&&torneo();$('su').hidden=!t;$('app-get').hidden=!!t||!!APP||!/Android/.test(navigator.userAgent);$('su').innerHTML=ic('indietro')+(s.v==='b'?'Partite':'Tornei');$('guida').hidden=s.v==='b';
+function mostra(s){dovesono=s;if(!list.length||!io)return;const t=s.v!=='home'&&torneo();$('su').hidden=!t;$('app-4k').hidden=$('app-get').hidden=!!t||!!APP||!/Android/.test(navigator.userAgent);$('su').innerHTML=ic('indietro')+(s.v==='b'?'Partite':'Tornei');$('guida').hidden=s.v==='b';
  $('ttl').textContent=t?t.nome+(s.v==='b'?' · Bracket':''):'VOD SC2 senza spoiler';$('sub').textContent=t?periodo(t):'Scegli un torneo. I giocatori restano nascosti finché non li riveli tu.';
  if(t&&s.v==='b'){if(!casella||!trovaB(t,casella)){const n=prossimo(t).m;casella=(tutteB(t).find(x=>x.m===n?.id)||tutteB(t)[0]).k}disegnaB(t);return metti(perId('x'+casella))}
  if(t){const daB=box.querySelector('.bk')&&ultimoTorneo===t.id;if(!daB)casella=null;ultimoTorneo=t.id;giorno=prossimo(t).g;disegnaT(t);metti(daB&&perId('br')||perId('continua')||box.querySelector('.next .pa')||box.querySelector('.pa'))}
@@ -217,7 +217,7 @@ const carta=(t,c,sotto)=>`<button type="button" data-f class="to cont" data-id="
 const prossimo=t=>{return daRipr(t)||partite(t).find(x=>!is(t.id,x.m.id))||{g:0}};
 function disegnaH(){const oggi=new Date().toLocaleDateString('sv-SE');
  const c=list.flatMap(t=>partite(t).map(x=>({t,m:x.m,x:ameta(t.id,x.m)})).filter(y=>y.x)).sort((a,b)=>b.x.o-a.x.o)[0];
- box.innerHTML=`<div class="scorre"><div class="gr">${APP?.versione?'<button type="button" data-f class="to cont" data-id="prova4k">'+ic('play')+'<div><h2>Prova 4K</h2><span class="s">Un vecchio video di Lowko, per vedere se il 4K è fluido</span></div></button>':''}${c?carta(c.t,c,c.t.nome):''}${[...list].sort((a,b)=>b.fine.localeCompare(a.fine)).map(t=>{const p=partite(t),n=p.filter(x=>is(t.id,x.m.id)).length;
+ box.innerHTML=`<div class="scorre"><div class="gr">${K4?[['prova4k','Prova 4K','Un vecchio video di Lowko in 4K'],['righe4k','Controllo 4K','Righe sottili: dicono se la TV mostra davvero il 4K']].map(([a,b,x])=>`<button type="button" data-f class="to" data-id="${a}"><h2>${b}</h2><span class="s d">${x}</span></button>`).join(''):''}${c?carta(c.t,c,c.t.nome):''}${[...list].sort((a,b)=>b.fine.localeCompare(a.fine)).map(t=>{const p=partite(t),n=p.filter(x=>is(t.id,x.m.id)).length;
  return`<button type="button" data-f class="to${t.livello==='S'?' top':''}" data-id="${esc(t.id)}" data-t="${esc(t.id)}"><h2>${esc(t.nome)}</h2><span class="s">${n} di ${p.length} viste</span><span class="s d">${t.fine>=oggi?'In corso · ':''}${esc(periodo(t))}</span><span class="pr">${[t.tipo,LV[t.livello]?'Livello '+t.livello:'',t.premio?'Montepremi '+t.premio:''].filter(Boolean).map(esc).join(' · ')||'&nbsp;'}</span><div class="bar"><i style="width:${p.length?n/p.length*100:0}%"></i></div></button>`}).join('')}</div></div>`}
 const chiave=(g,i)=>'_c'+(g.c??i);
 // Togliendo una spunta "Riprendi" sparisce ma tiene il posto: niente si deve spostare.
@@ -261,7 +261,7 @@ function lato(t,k,d){const parte=t.bracket.parti.find(q=>q.c.some(c=>c.p.some(x=
  const y=d==='Right'?c.p.find(z=>[z.a.v,z.b.v].includes(k)):c.p.find(z=>z.k===x.a.v)||c.p.find(z=>z.k===x.b.v);
  if(y)return perId('x'+y.k);const r=perId('x'+k).getBoundingClientRect().top;return c.p.map(z=>perId('x'+z.k)).sort((a,b)=>Math.abs(a.getBoundingClientRect().top-r)-Math.abs(b.getBoundingClientRect().top-r))[0]}
 const cambiaG=i=>{if(i===giorno)return;giorno=i;box.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-current',+b.dataset.g===i));disegnaG(torneo());$('partite').scrollTop=0};
-box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.id==='prova4k')return apriProva();
+box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.id==='prova4k')return apriProva();if(d.id==='righe4k')return apriRighe();
  if(dovesono.v==='home'){if(d.m){const t=list.find(x=>x.id===d.t),x=partite(t).find(x=>x.m.id===d.m);vaiPag({v:'t',id:t.id});cambiaG(x.g);metti(perId('p'+d.m));return guarda(t,x.m,false,d.k)}return vaiPag({v:'t',id:d.t})}
  const t=torneo();if(!t)return;const g=t.giorni[giorno];
  if(d.b)return vaiPag({v:'b',id:t.id});
@@ -275,7 +275,7 @@ box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)
  if(d.c)return guarda(t,{id:chiave(g,giorno),url:g.completo.url,fase:g.titolo+', giornata intera'},true);
  if(d.n||d.v){const k=d.n?'_n'+d.n:d.v;segno(t.id,k,!is(t.id,k));posto=true;aggiorna();posto=false;return}
  if(d.x){const x=$('ex'),apri=x.dataset.x!==d.x||x.hidden;x.hidden=!apri;x.dataset.x=d.x;if(apri){x.innerHTML=d.x==='nota'?esc(g.nota):`<div class="cp">${g.coppie.map(y=>sfida(y,' – ')).join('')}</div>`;x.scrollIntoView({block:'nearest'})}}});
-$('su').onclick=indietro;$('app-get').onclick=()=>{location.href='app.apk'};$('io').onclick=()=>{store.del('vod-profilo');scegli()};
+$('su').onclick=indietro;$('app-get').onclick=()=>{location.href='app.apk'};$('app-4k').onclick=()=>{location.href='app-4k.apk'};$('io').onclick=()=>{store.del('vod-profilo');scegli()};
 async function scegli(){$('app').hidden=true;io=null;const c=$('chi');c.hidden=false;c.innerHTML='<p>Carico i profili…</p>';let ps;
  try{ps=await rest('vod_profili?select=id,nome,razza,immagine&order=creato')}catch(e){c.innerHTML='<h1>Profili non raggiungibili</h1><div class="riga"><button type="button" class="b" data-f data-a="r">Riprova</button><button type="button" class="b" data-f data-a="s">Continua senza profilo</button></div>';c.onclick=e=>{const a=e.target.dataset.a;a==='r'?scegli():a&&entra(LOCALE)};return metti(c.querySelector('[data-f]'))}
  c.innerHTML=`<h1>Chi sta guardando?</h1><div class="ps">${ps.map((p,i)=>`<button type="button" data-f data-i="${i}">${av(chi(p))}<span>${esc(p.nome)}</span></button>`).join('')}</div>${ps.length?'':'<p>Crea prima un profilo dal sito.</p>'}<p id="guida2"></p>`;suggerisci();
@@ -304,7 +304,7 @@ function muoviF(d){const a=document.activeElement,tutti=visibili();if(!tutti.len
  if(d==='Up'&&best.closest('header')&&!a.closest('header')&&!$('su').hidden)best=$('su');
  if(best.dataset.g&&a.dataset.g)cambiaG(+best.dataset.g);metti(best)}
 // Indietro: chiude il pannello, poi il video, poi il torneo. Risponde no quando non c'e' piu' dove tornare, e l'app si chiude.
-window.tvIndietro=()=>{if(P&&pannello){pannello=false;tasti();$('tasti').children[0]?.focus();comandi(true);return true}if(!P&&document.activeElement?.dataset.az){metti(perId('x'+casella));return true}if(P||!$('app').hidden&&dovesono.v!=='home'){indietro();return true}return false};
+window.tvIndietro=()=>{if($('righe')){$('righe').remove();return true}if(P&&pannello){pannello=false;tasti();$('tasti').children[0]?.focus();comandi(true);return true}if(!P&&document.activeElement?.dataset.az){metti(perId('x'+casella));return true}if(P||!$('app').hidden&&dovesono.v!=='home'){indietro();return true}return false};
 window.tvPausa=()=>{if(P?.on)comando('pp');salva()};
 addEventListener('message',e=>{if(e.data?.vodtv==='audio'&&/^https:\/\/(player\.twitch\.tv|www\.youtube(-nocookie)?\.com)$/.test(e.origin)&&P)P.mutoVero=!!e.data.muto;
  if(e.data?.vodtv==='qualita'&&/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)&&P?.v.y&&P.da)qualitaYT(P,e.data)});
@@ -335,17 +335,18 @@ let tl;const lampo=x=>{$('lampo').textContent=x;clearTimeout(tl);tl=setTimeout((
 // Sul Chromecast di Francesco il 1080p perde l'80% dei fotogrammi: si chiede solo l'H.264, lo stesso formato di Twitch, che YouTube ha fino a 1080p60.
 // Il riquadro legge la scelta solo all'avvio: la prima volta si riapre il video, una volta sola, e si dimentica il 720p scelto prima.
 const SOLO_H264=['av01','vp9'];
-// Prova 4K (chiesta da Francesco, da togliere quando si e' deciso): un vecchio video di Lowko a 2160p60, in VP9 perche' l'H.264 di YouTube si ferma a 1080p.
-const PROVA={y:'UkudNItNpMM',s:60,prova:true},apriProva=()=>{if(P)return;history.pushState({v:'play'},'');$('app').inert=true;C.hidden=false;avvia({...PROVA},'Video di prova in 4K')};
-const qualitaYT=(me,d)=>{const vuole=me.v.prova?['av01']:SOLO_H264;if(Array.isArray(d.no)&&[...d.no].sort().join()!==vuole.join()&&!me.v.rif){me.v.rif=true;const v={...me.v,da:Math.max(0,Math.floor(me.ora()))};if(!me.v.prova&&!store.get('vod-yt-h264')){store.set('vod-yt-h264',1);store.del('vod-qualita-yt')}
+// App "VOD SC2 4K": pagina disegnata a 3840x2160. Li' si chiede il VP9, perche' l'H.264 di YouTube si ferma a 1080p, e in cima
+// ci sono un vecchio video di Lowko a 2160p60 e un'immagine a righe per capire se i punti arrivano davvero tutti alla TV.
+const PROVA={y:'UkudNItNpMM',s:60,prova:true},apriRighe=()=>{if($('righe'))return;const c=document.createElement('canvas'),w=c.width=Math.round(innerWidth*devicePixelRatio),h=c.height=Math.round(innerHeight*devicePixelRatio),x=c.getContext('2d'),g=t=>x.fillText(t,w/4,h-h/22);c.id='righe';c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:9';x.fillStyle='#000';x.fillRect(0,0,w,h);x.fillStyle='#fff';for(let i=0;i<w/2-20;i+=2)x.fillRect(i,h*.14|0,1,h*.7|0);for(let i=(w/2|0)+20;i<w;i+=4)x.fillRect(i,h*.14|0,2,h*.7|0);x.textAlign='center';x.font=h/30+'px sans-serif';x.fillText('A sinistra: righe fitte (4K)',w/4,h*.09);x.fillText('A destra: righe più larghe (Full HD)',w*3/4,h*.09);x.fillText('Avvicinati allo schermo: se a sinistra vedi un grigio uniforme invece delle righe, non è 4K vero.',w/2,h*.9);x.font=h/45+'px sans-serif';x.fillText('Pagina '+w+'×'+h+', '+(APP.schermo?.()||''),w/2,h*.955);document.body.append(c)},apriProva=()=>{if(P)return;history.pushState({v:'play'},'');$('app').inert=true;C.hidden=false;avvia({...PROVA},'Video di prova in 4K')};
+const qualitaYT=(me,d)=>{const vuole=K4?['av01']:SOLO_H264;if(Array.isArray(d.no)&&[...d.no].sort().join()!==vuole.join()&&!me.v.rif){me.v.rif=true;const v={...me.v,da:Math.max(0,Math.floor(me.ora()))};if(!K4&&!store.get('vod-yt-h264')){store.set('vod-yt-h264',1);store.del('vod-qualita-yt')}
   $('vid').querySelector('iframe')?.contentWindow.postMessage({vodtv:'formati',no:vuole},'https://www.youtube-nocookie.com');setTimeout(()=>{if(P===me)avvia(v,me.nome)},400);return}
  if(!me.ql?.length){if(!d.lista?.length)return;const q=me.v.prova?'hd2160':store.get('vod-qualita-yt');me.ql=[{group:'auto',name:'Auto'},...d.lista.map(x=>({group:x.q,name:x.nome}))];me.qk=me.v.prova?'vod-qualita-prova':'vod-qualita-yt';
   me.setQ=q=>$('vid').querySelector('iframe')?.contentWindow.postMessage({vodtv:'scegli',q},'https://www.youtube-nocookie.com');me.qc=q&&me.ql.some(x=>x.group===q)?q:'auto';if(d.scelta!==me.qc)me.setQ(me.qc);tasti()}
  const f=me.fot??={p:d.persi,t:d.tot,n:0,ok:Date.now()+8000},t=d.tot-f.t,p=d.persi-f.p,ora=me.ql.find(x=>x.group===d.ora)?.name||d.ora;
  if(t<0||p<0||me.attesa||salto(me)||Date.now()<f.ok)Object.assign(f,{p:d.persi,t:d.tot});
  else if(t>=150){f.pct=Math.round(p/t*100);f.n=p/t>.1?f.n+1:0;f.p=d.persi;f.t=d.tot;
-  if(f.n>1&&!me.v.prova&&!store.get('vod-qualita-yt')&&/^hd(1080|1440|2160)|^highres/.test(d.ora)&&me.ql.some(x=>x.group==='hd720')){store.set('vod-qualita-yt',me.qc='hd720');me.setQ('hd720');me.fot=null;lampo('Passo a 720p');tasti()}}
- me.info=`Ora: ${ora}, formato ${/av01/.test(d.codec)?'AV1':/vp0?9/.test(d.codec)?'VP9':/avc1/.test(d.codec)?'H.264':'sconosciuto'}${f.pct==null?'':`, fotogrammi persi ${f.pct}%`}${me.v.prova?`, schermo dell’app ${Math.round(innerWidth*devicePixelRatio)}×${Math.round(innerHeight*devicePixelRatio)}`:''}`;if(pannello)info()};
+  if(f.n>1&&!me.v.prova&&(me.giu||!store.get('vod-qualita-yt'))){const giu=(/^hd(1440|2160)|^highres/.test(d.ora)?['hd1080','hd720']:d.ora==='hd1080'?['hd720']:[]).find(q=>me.ql.some(x=>x.group===q));if(giu){me.giu=true;store.set('vod-qualita-yt',me.qc=giu);me.setQ(giu);me.fot=null;lampo(giu==='hd1080'?'Passo a 1080p':'Passo a 720p');tasti()}}}
+ me.info=`Ora: ${ora}, formato ${/av01/.test(d.codec)?'AV1':/vp0?9/.test(d.codec)?'VP9':/avc1/.test(d.codec)?'H.264':'sconosciuto'}${f.pct==null?'':`, fotogrammi persi ${f.pct}%`}${K4?`, schermo dell’app ${Math.round(innerWidth*devicePixelRatio)}×${Math.round(innerHeight*devicePixelRatio)}`:''}`;if(pannello)info()};
 const info=()=>{if(P&&!P.avviso)$('pn').textContent=pannello&&P.info||P.nome};
 const nomeQ=x=>x.group==='auto'?'Automatica':x.name.replace('(Source)','(originale)');
 function tasti(){if(!P)return;info();const k=document.activeElement?.dataset?.k,n=Math.max(0,Math.ceil((scade-Date.now())/6e4));
