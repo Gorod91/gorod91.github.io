@@ -122,7 +122,7 @@ h2{font-size:30px}.top span{color:var(--soft)}
 .note{color:var(--soft);max-width:66ch;margin-top:8px}
 ol{list-style:none;margin:20px 0 0;padding:0}
 li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-li>.inf{flex:1 1 200px}li .go{min-width:104px;justify-content:center}.riv{display:grid;justify-items:center;gap:6px;width:196px}.who{max-width:100%;color:var(--moon);font-size:20px;line-height:1.25;font-weight:600;text-align:center;overflow-wrap:anywhere}.who:empty{display:none}.pl{display:block}.pl b{font-weight:600}.pl i{font-style:normal;position:relative;cursor:default}.pl i:hover::after{content:attr(data-t);position:absolute;left:0;bottom:calc(100% + 4px);z-index:2;padding:4px 9px;border-radius:6px;background:var(--ink);color:var(--deep);font-size:14px;line-height:1.3;font-weight:500;white-space:nowrap;pointer-events:none}.pl small{display:block;font-size:14px;line-height:1.35;font-weight:400;color:var(--soft)}.vs{display:block;margin:2px 0;font-size:14px;font-weight:400;color:var(--soft)}.pairs .vs{display:none}.pairs div{display:grid;gap:4px;padding-left:12px;border-left:2px solid var(--line)}
+li>.inf{flex:1 1 200px}li .go{min-width:104px;justify-content:center}.riv{display:grid;justify-items:center;gap:6px;width:196px}.who{max-width:100%;color:var(--moon);font-size:20px;line-height:1.25;font-weight:600;text-align:center;overflow-wrap:anywhere}.who:empty{display:none}.pl{display:block}.pl b{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-align:left}.pl img{display:block;width:28px;height:28px;object-fit:contain}.rz{font-size:14px;font-weight:400}.pl i{font-style:normal;position:relative;cursor:default}.pl i:hover::after{content:attr(data-t);position:absolute;left:0;bottom:calc(100% + 4px);z-index:2;padding:4px 9px;border-radius:6px;background:var(--ink);color:var(--deep);font-size:14px;line-height:1.3;font-weight:500;white-space:nowrap;pointer-events:none}.vs{display:block;margin:2px 0;font-size:14px;font-weight:400;color:var(--soft)}.pairs .vs{display:none}.pairs div{display:grid;gap:4px;padding-left:12px;border-left:2px solid var(--line)}
 .rev{min-height:44px;width:172px;background:none;border:1px solid var(--soft);border-radius:var(--r);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}.rev:hover{border-color:var(--hot);color:var(--hot)}
 li b{display:block;font-weight:600}li small{font-size:15px;color:var(--soft)}
 .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--hot);color:var(--on);font-weight:600;text-decoration:none;border-radius:var(--r)}
@@ -133,7 +133,7 @@ li.seen b,li.seen small{opacity:.55}.prog{color:var(--hot);font-weight:600;font-
 #pe{font-variant-numeric:tabular-nums;color:var(--soft)}
 .pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px 20px;margin:18px 0 0;padding:16px 18px;background:var(--deep)}
 .pairs strong{grid-column:1/-1}
-@media(max-width:600px){li>.inf{flex-basis:100%}.riv{width:156px}.rev{width:156px;font-size:15px}.go{padding:0 14px}}
+@media(max-width:600px){.who{font-size:17px}.who .pl b{gap:4px}.who .pl img{width:24px;height:24px}li>.inf{flex-basis:100%}.riv{width:156px}.rev{width:156px;font-size:15px}.go{padding:0 14px}}
 .t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:20px 24px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--rc);color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
 .t:hover{border-color:var(--hot);background:color-mix(in srgb,var(--card) 84%,var(--hot))}.t h2{font-size:26px}.t:hover h2{color:var(--hot)}.t span{color:var(--soft)}.t .n{text-align:right}
 .bar{grid-column:1/-1;height:5px;overflow:hidden;border-radius:var(--r);background:var(--line);margin-top:8px}.bar i{display:block;height:100%;background:var(--hot)}
@@ -145,7 +145,7 @@ footer p+p{margin-top:10px}
 footer{background:var(--deep);color:var(--soft);padding-block:28px}
 </style>
 <main class="in" id="list"><p class="note" style="padding-block:28px">Carico i tornei…</p></main>
-<footer><div class="in"><p>I video si aprono qui senza mostrare durata e tempo rimanente. Se passi a YouTube o Twitch, evita commenti, titoli e video consigliati: possono anticipare l’esito.</p><p>Il livello dei tornei è quello di Liquipedia: S è il massimo, poi A, B e C.</p><p id="sync">I tuoi link aperti sono salvati in questo browser.</p></div></footer>
+<footer><div class="in"><p>I video si aprono qui senza mostrare durata e tempo rimanente. Se passi a YouTube o Twitch, evita commenti, titoli e video consigliati: possono anticipare l’esito.</p><p>Il livello dei tornei è quello di Liquipedia: S è il massimo, poi A, B e C.</p><p>I simboli di Terran, Zerg e Protoss sono di Blizzard Entertainment, Inc. StarCraft® è un marchio registrato di Blizzard Entertainment, Inc. negli Stati Uniti e/o in altri paesi. Questo è un sito amatoriale, non affiliato a Blizzard.</p><p id="sync">I tuoi link aperti sono salvati in questo browser.</p></div></footer>
 </div>
 <dialog id="play" aria-labelledby="pn"><div id="cine">
 <div id="stage"><div id="vid"></div><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Riproduci</button></div></div>
@@ -166,8 +166,9 @@ const range=t=>t.inizio===t.fine?day(t.fine,full):t.inizio.slice(0,4)!==t.fine.s
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 let list=[],gio={};
 // Razza e paese vengono da giocatori.json; chi non c'e' resta con il solo nome.
-const RZ={T:'Terran',Z:'Zerg',P:'Protoss'},paese=c=>{try{return new Intl.DisplayNames('it',{type:'region'}).of(c)}catch(e){return c}};
-const pl=n=>{const g=gio[n];return`<span class="pl"><b>${g?`<i role="img" aria-label="${esc(paese(g[1]))}" data-t="${esc(paese(g[1]))}">${String.fromCodePoint(...[...g[1]].map(x=>127397+x.charCodeAt(0)))}</i> `:''}${esc(n)}</b>${g?`<small>${RZ[g[0]]}</small>`:''}</span>`};
+// Simboli ufficiali, presi com'e' il file dal sito di Blizzard (starcraft2.blizzard.com, sezione Races). Se uno non si carica compare la razza scritta.
+const BZ='https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/',RZ={T:['Terran','blt5f3c3757deac7e1a/696462e26da5301f6a07b56e/terran_icon_active.webp'],Z:['Zerg','blt8b941c0b5f41c114/6964630e9380ae7d643b2f87/zerg_icon_active.webp'],P:['Protoss','bltaa4525d455260a07/6964625bb39c9bc201dbf6bd/protoss_icon_active.webp']},paese=c=>{try{return new Intl.DisplayNames('it',{type:'region'}).of(c)}catch(e){return c}};
+const pl=n=>{const g=gio[n];return`<span class="pl"><b>${g?`<i role="img" aria-label="${esc(paese(g[1]))}" data-t="${esc(paese(g[1]))}">${String.fromCodePoint(...[...g[1]].map(x=>127397+x.charCodeAt(0)))}</i><i class="rz" data-t="${RZ[g[0]][0]}"><img src="${BZ+RZ[g[0]][1]}" alt="${RZ[g[0]][0]}" width="28" height="28" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(this.alt)"></i>`:''}<span>${esc(n)}</span></b></span>`};
 const sfida=(x,s,v)=>{const p=x.split(s);return p.length===2?p.map(n=>pl(n.trim())).join(`<span class="vs">${v}</span>`):esc(x)};
 // Riconosce i video incorporabili: {w:id Twitch | y:id YouTube, s:secondi}.
 const dove=u=>{try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,''),q=x.searchParams.get('t')||'',c=/^\d+s?$/.test(q)?parseInt(q):[['h',3600],['m',60],['s',1]].reduce((n,[k,z])=>n+z*(+(q.match(new RegExp('(\\d+)'+k))||[])[1]||0),0);

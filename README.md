@@ -16,7 +16,7 @@ Il repository è pubblico: niente password, chiavi segrete o dati personali.
 ## vod-sc2
 
 - `tornei.json`: i dati, un torneo per riga. Gli `id` di tornei e partite non si cambiano, perché i link aperti sono legati a quelli. `luogo` e `cast` sono facoltativi; `cast` si può mettere anche su una giornata o una partita. Fasi dello stesso evento (qualificazioni comprese) stanno in un torneo solo: `ex` elenca gli `id` dei tornei riuniti, così i segni restano, e `c` su una giornata fissa la chiave del segno di `completo`. I link portano sempre a Twitch o YouTube, mai a sc2links. `?ospite` nell'indirizzo entra senza profilo, per le prove.
-- `giocatori.json`: razza (`T`, `Z`, `P`) e paese (codice ISO di due lettere) di ogni giocatore, una riga per nome in ordine alfabetico, con lo stesso nome usato in `tornei.json`. Chi manca compare con il solo nome.
+- `giocatori.json`: razza (`T`, `Z`, `P`) e paese (codice ISO di due lettere) di ogni giocatore, una riga per nome in ordine alfabetico, con lo stesso nome usato in `tornei.json`. Chi manca compare con il solo nome. I simboli delle razze si caricano dal sito di Blizzard, senza modificarli: la riga dei crediti in fondo alla pagina deve restare.
 - `index.html`: la pagina.
 - Profili, link aperti e posizione nei video stanno su Supabase, nelle tabelle `vod_profili` e `vod_aperti`. La chiave nella pagina è quella pubblica.
 - Niente risultati, punteggi o nomi dopo il primo turno in file, messaggi di commit e testi.
