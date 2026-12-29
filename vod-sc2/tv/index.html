@@ -96,7 +96,7 @@ main{overflow:hidden}
 #stage.ferma.tocca #vid::before,#stage.ferma.tocca #vid::after{content:"";position:absolute;inset:0 0 auto;height:15%;background:#000;z-index:1}#stage.ferma.tocca #vid::after{inset:auto 0 0;height:32%}
 .pc{flex:none;padding:.7rem 5rem 1.6rem;background:var(--deep)}
 .fila{display:flex;align-items:center;gap:1.4rem}
-#linea{flex:1;padding:.7rem .6rem}#linea i{display:block;height:.6rem;border-radius:.3rem;background:linear-gradient(90deg,var(--hot) var(--p,100%),color-mix(in srgb,var(--ink) 30%,transparent) 0)}
+#linea{flex:1;padding:.7rem .6rem}#linea i{display:block;height:.6rem;border-radius:.3rem;background:linear-gradient(90deg,var(--hot) var(--p,0%),color-mix(in srgb,var(--ink) 38%,transparent) 0 var(--m,0%),color-mix(in srgb,var(--ink) 16%,transparent) 0)}
 #pe{min-width:6.5rem;font-variant-numeric:tabular-nums;font-weight:600}#lampo{min-width:6.5rem;text-align:right;color:var(--hot);font-weight:600}
 #aiuto{color:var(--soft);font-size:1.3rem;white-space:nowrap}
 #sotto{margin-top:.5rem}#tasti{display:flex;flex-wrap:wrap;gap:.7rem}#tasti .b{min-height:3.4rem;padding:0 .95rem;font-size:1.4rem}#pn{margin-bottom:.6rem;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pn.avviso{color:var(--moon);white-space:normal}
@@ -297,9 +297,10 @@ function tasti(){if(!P)return;const k=document.activeElement?.dataset?.k,n=Math.
  const h=T.map(([a,b,no])=>`<button type="button" class="b" data-f data-k="${esc(a)}"${no?' disabled':''}${IK[a]?` aria-label="${esc(b)}">${ic(a)}`:'>'+esc(b)}</button>`).join(''),el=$('tasti');if(el.ultimo===h)return;el.ultimo=h;el.innerHTML=h;
  if(k)([...el.children].find(b=>b.dataset.k===k)||el.children[0]).focus({preventScroll:true})}
 $('tasti').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;b.focus({preventScroll:true});comando(b.dataset.k);if(P)comandi(true)};
+const scala=m=>Math.ceil((m+300)/1800)*1800;
 const orologio=n=>{n=Math.max(0,Math.floor(n));$('pe').textContent=[n/3600|0,n%3600/60|0,n%60].map(x=>String(x).padStart(2,'0')).join(':').replace(/^00:/,'');
- // Il bordo destro e' il punto piu' avanti raggiunto, mai la fine del video.
- P.max=Math.max(P.max||0,n);$('linea').firstChild.style.setProperty('--p',(P.max?n/P.max*100:100)+'%')};
+ // Scala che non dipende dalla durata: mezz'ora, poi un'ora... La parte piu' chiara arriva al punto raggiunto. Mai la fine del video.
+ P.max=Math.max(P.max||0,n);const w=scala(P.max),l=$('linea').firstChild.style;l.setProperty('--p',n/w*100+'%');l.setProperty('--m',P.max/w*100+'%')};
 const salto=me=>me.meta&&Date.now()-me.meta.t<1500;
 // Le pressioni ravvicinate si sommano e il video salta una volta sola: il Chromecast fatica con tanti salti di fila.
 const salta=k=>{const me=P;if(!me.vai)return;const da=me.meta&&(me.attesa||salto(me))?me.meta.n:me.ora(),n=Math.max(0,da+k);me.somma=(me.attesa?me.somma:0)+k;me.meta={n,t:Date.now()};me.pos=n;me.finito=false;orologio(n-me.v.s);
