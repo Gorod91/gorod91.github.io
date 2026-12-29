@@ -29,8 +29,9 @@ class Grande {
     private SurfaceControlViewHost ospite;
 
     Grande(Activity a, WebView web, UnaryOperator<KeyEvent> tasto) {
-        uscita4k(a);
         cornice = new Cornice(a, tasto);
+        // Senza questo la TV disegna il video in una corsia sua, che non segue la misura della superficie: finiva mezzo fuori schermo.
+        web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         cornice.addView(web, new FrameLayout.LayoutParams(L, A));
         vista = new SurfaceView(a);
         vista.setZOrderOnTop(true);
@@ -72,17 +73,27 @@ class Grande {
         cornice.removeAllViews();
     }
 
-    /** Se la TV sta uscendo a meno di 4K ma puo' farlo a 60 Hz, lo si chiede. */
-    private static void uscita4k(Activity a) {
+    static boolean uscita4k(Activity a) {
         Display d = a.getDisplay();
-        if (d == null || d.getMode().getPhysicalWidth() >= L) return;
+        return d != null && d.getMode().getPhysicalWidth() >= L;
+    }
+
+    static boolean finestra4k(Activity a) {
+        return a.getWindowManager().getCurrentWindowMetrics().getBounds().width() >= L;
+    }
+
+    /** Se la TV sta uscendo a meno di 4K ma puo' farlo a 60 Hz, lo si chiede. Vero se il cambio e' in arrivo. */
+    static boolean chiedi4k(Activity a) {
+        Display d = a.getDisplay();
+        if (d == null || uscita4k(a)) return false;
         for (Display.Mode m : d.getSupportedModes()) {
             if (m.getPhysicalWidth() != L || m.getRefreshRate() < 59) continue;
             WindowManager.LayoutParams p = a.getWindow().getAttributes();
             p.preferredDisplayModeId = m.getModeId();
             a.getWindow().setAttributes(p);
-            return;
+            return true;
         }
+        return false;
     }
 
     /** I tasti possono arrivare qui o alla finestra principale, secondo la versione di Android: la regola e' la stessa. */

@@ -1,0 +1,4 @@
+<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Solo nelle versioni di prova: stessa impaginazione del lettore, con un video nostro (bordo rosso tutto intorno). -->
+<body style="margin:0;background:#000;overflow:hidden"><div style="position:fixed;inset:0;display:grid;grid-template-rows:1fr 12vh"><div style="position:relative;margin:auto;height:88vh;aspect-ratio:16/9;overflow:hidden"><iframe src="riquadro.html" style="position:absolute;left:0;top:-100%;width:100%;height:300%;border:0"></iframe></div><p id="t" style="color:#fff;font:4vh sans-serif;margin:3vh"></p></div>
+<script>setInterval(()=>t.textContent=innerWidth+'×'+innerHeight+' ×'+devicePixelRatio+' '+(window.VodTV?.schermo?.()||''),1000)</script>
