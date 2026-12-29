@@ -503,15 +503,17 @@ const WK=/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Android/.tes
 const tocca=me=>{St.classList.add('tocca');if(me.v.y)St.classList.add('ferma');velo('');$('suona').textContent='Tocca il video';$('suona').hidden=false;muovi()};
 const hms=n=>`${n/3600|0}h${n%3600/60|0}m${n%60|0}s`;
 async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();salva();clearInterval(P?.giro);P={v,nat,on:false,pos:null,da:0};const me=P,da=v.da??v.s;
- $('vid').innerHTML='<div id="slot"></div>';St.classList.toggle('mio',!nat);St.classList.remove('ferma','tocca');C.classList.toggle('nat',!!nat);C.classList.remove('notte');menu(false);audio(false);stato(false);velo(nat||v.w?'':'Avvio il video…');
+ $('vid').innerHTML='<div id="slot"></div>';St.classList.toggle('mio',!nat);St.classList.remove('ferma','tocca');C.classList.toggle('nat',!!nat);C.classList.remove('notte');menu(false);audio(!!v.zitto);stato(false);velo(nat||v.w?'':'Avvio il video…');
  me.giro=setInterval(()=>segna(me),1000);me.max=0;orologio(da-v.s);
- const partito=()=>{if(!qui())return;me.gira=true;if(St.classList.contains('tocca')){St.classList.remove('tocca');me.toccato=true;me.forzato=false;me.tmuto=Date.now();audio(false)}stato(true);if(!me.da&&!IOS)me.volume?.(volume());St.classList.remove('ferma');me.finito=false;me.ferma=false;me.da||=Date.now();clearTimeout(me.att);clearTimeout(me.muta);if(nat||me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
+ const partito=()=>{if(!qui())return;me.gira=true;me.sosp=false;if(St.classList.contains('tocca')){St.classList.remove('tocca');me.toccato=true;me.forzato=false;me.tmuto=Date.now();audio(false)}stato(true);if(!me.da&&!IOS)me.volume?.(volume());St.classList.remove('ferma');me.finito=false;me.ferma=false;me.da||=Date.now();clearTimeout(me.att);clearTimeout(me.muta);if(nat||me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
  const fermo=()=>{if(!qui())return;me.gira=false;
   // Pause non chieste: durante un salto si ignorano, al cambio di schermo intero si riparte.
   if(!me.ferma&&salto(me)){setTimeout(()=>{if(qui()&&!me.gira&&!me.ferma&&!salto(me))fermo()},2500);return}
   if(!me.ferma&&me.on&&Date.now()<(me.tieni||0)){setTimeout(()=>{if(qui()&&!me.gira&&!me.ferma)me.play()},0);setTimeout(()=>{if(qui()&&!me.gira&&!me.ferma)fermo()},Math.max(300,me.tieni-Date.now()+300));return}
+  // Fermato da Twitch perche' la pagina non si vede: al ritorno riparte da solo (vedi riprendi).
+  if(!me.ferma&&!IOS&&(document.hidden||!document.hasFocus()||!nat&&Date.now()-tornato<3000)){me.sosp=true;if(!document.hidden&&document.hasFocus())setTimeout(riprendi,0)}
   stato(false);salva();if(!nat&&v.y){velo('');St.classList.add('ferma')}};
- const finito=()=>{if(!qui())return;stato(false);me.finito=true;salva();velo('Il video è finito.','')};
+ const finito=()=>{if(!qui())return;stato(false);me.finito=true;me.sosp=false;salva();velo('Il video è finito.','')};
  if(!nat&&WK&&!(IOS&&v.w))me.muta=setTimeout(()=>{if(qui()&&!me.on&&me.play){me.forzato=true;me.zitto(true);audio(true);me.play()}},IOS?1500:5000);
  if(!nat&&v.y)me.att=setTimeout(()=>qui()&&!me.on&&velo('Il video è pronto.','Riproduci'),8500);
  try{
@@ -519,12 +521,24 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
    const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:da,controls:nat?1:0,disablekb:nat?0:1,fs:nat?1:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>{clearTimeout(me.att);clearTimeout(me.muta);qui()&&velo('YouTube non permette di vedere qui questo video. Aprilo dal menu delle impostazioni.')}}});
    Object.assign(me,{play:()=>y.playVideo(),pause:()=>y.pauseVideo(),ora:()=>me.da?y.getCurrentTime():da,vai:n=>y.seekTo(n,true),zitto:m=>m?y.mute():y.unMute(),volume:n=>y.setVolume(n),fine:()=>{try{y.destroy()}catch(e){}}});
   }else{await load('https://player.twitch.tv/js/embed/v1.js');if(!qui())return;
-   const w=new Twitch.Player('slot',{width:'100%',height:'100%',video:v.w,time:hms(Math.max(1,da)),controls:!!nat,autoplay:nat||!IOS,muted:false,parent:[location.hostname]});
+   const w=new Twitch.Player('slot',{width:'100%',height:'100%',video:v.w,time:hms(Math.max(1,da)),controls:!!nat,autoplay:nat||!IOS,muted:!!v.zitto,parent:[location.hostname]});
    w.addEventListener(Twitch.Player.PLAYING,()=>{partito();me.leggiQ()});w.addEventListener(Twitch.Player.PAUSE,fermo);w.addEventListener(Twitch.Player.ENDED,finito);
    if(Twitch.Player.PLAYBACK_BLOCKED)w.addEventListener(Twitch.Player.PLAYBACK_BLOCKED,()=>{if(!qui()||nat)return;if(IOS)return tocca(me);if(me.visto&&!me.bloccato){me.bloccato=true;return}me.forzato=true;w.setMuted(true);audio(true);w.play()});
    Object.assign(me,{leggiQ:()=>{if(qui()&&!me.q&&w.getQualities?.().length){me.q=true;qualita(w)}},play:()=>{if(IOS&&!me.toccato&&!nat)return tocca(me);const id=me.prova=(me.prova||0)+1;me.ferma=false;let i=0;
-     const va=()=>{if(!qui()||me.prova!==id||me.gira||me.ferma)return;const f=Date.now()<(me.tieni||0);if(f||i++<4){w.play();setTimeout(va,f?250:900)}};va()},pause:()=>w.pause(),ora:()=>me.da?w.getCurrentTime():da,vai:n=>w.seek(n),zitto:m=>w.setMuted(m),volume:n=>w.setVolume(n/100),setQ:q=>w.setQuality(q),sentoMuto:()=>w.getMuted?.()});if(IOS&&!nat)tocca(me)}
+     const va=()=>{if(!qui()||me.prova!==id||me.gira||me.ferma)return;const f=Date.now()<(me.tieni||0);
+      if(f||i++<(w.isPaused?.()===false?11:4)){w.play();return setTimeout(va,f?250:900)}
+      if(document.hidden)me.sosp=true;else if(me.visto&&!IOS)rifai(me)};va()},bloccato:()=>w.isPaused?.()===true,pause:()=>w.pause(),ora:()=>me.da?w.getCurrentTime():da,vai:n=>w.seek(n),zitto:m=>w.setMuted(m),volume:n=>w.setVolume(n/100),setQ:q=>w.setQuality(q),sentoMuto:()=>w.getMuted?.()});if(IOS&&!nat)tocca(me)}
  }catch(e){if(qui())velo('Non riesco a caricare il lettore. Aprilo dal menu delle impostazioni.')}}
+// Twitch si ferma quando la pagina non si vede (altra scrivania o app a schermo intero) e a volte poi ignora play.
+// Al ritorno si riprova; se non risponde si ricarica il lettore dallo stesso punto. Una pausa chiesta resta una pausa.
+let tornato=0;
+const rifai=me=>{if(me!==P)return;const x=me.max||0;avvia({...me.v,da:Math.max(0,Math.floor(me.pos??me.v.da??me.v.s)),zitto:me.muto&&!me.forzato},me.nat);P.max=Math.max(P.max||0,x)};
+const riprendi=()=>{const me=P;if(IOS||!me?.play||document.hidden||me.ferma||me.finito||me.notte||!me.visto)return;
+ if(me.sosp){me.sosp=false;return me.play()}
+ // Il lettore si dice in riproduzione: si controlla che lo sia davvero.
+ if(!me.gira||!me.v.w)return;const n=me.ora(),ok=()=>me===P&&me.gira&&!me.ferma&&!me.finito&&!document.hidden,su=()=>{me.gira=false;me.play()};clearTimeout(me.c1);clearTimeout(me.c2);
+ me.c1=setTimeout(()=>{if(ok()&&me.bloccato())su()},1500);me.c2=setTimeout(()=>{if(ok()&&me.ora()===n)su()},6000)};
+addEventListener('visibilitychange',()=>{if(!document.hidden){tornato=Date.now();riprendi()}});addEventListener('focus',riprendi);
 const prepara=(u,n,t,m)=>{const v={...dove(u),t,m,u},x=seen[t]?.[m];if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);$('pn').textContent=n;media(true);return v};
 const apri=(u,n,t,m)=>{const v=prepara(u,n,t,m);$('app').inert=true;D.show();disegnaT();document.activeElement?.blur();avvia(v,false);disegnaV()};
 // Video precedente e successivo: l'ordine e' quello dell'elenco, anche da una giornata all'altra. Da una giornata intera si passa alle altre giornate intere.
@@ -561,7 +575,7 @@ const comando=k=>{if(!P)return;
  if(k==='prec'||k==='succ')return passa(k==='succ'?1:-1);
  if(!P.play)return;
  if(k==='nat'){const v={...P.v,da:Math.max(0,Math.floor(P.ora()))};return avvia(v,!P.nat)}
- if(k==='pp'){if(!P.on)return vai();P.ferma=true;return P.pause()}
+ if(k==='pp'){if(P.on&&P.gira&&P.bloccato?.()&&!salto(P)){P.gira=false;return vai()}if(!P.on)return vai();P.ferma=true;return P.pause()}
  if(k==='mu'){P.tmuto=Date.now();if(P.muto&&IOS&&!P.toccato){P.zitto(false);P.ferma=true;P.pause();return tocca(P)}P.forzato=false;P.zitto(!P.muto);return audio(!P.muto)}
  if(k==='su'||k==='giu'){const n=Math.min(100,Math.max(0,(P.muto?0:volume())+(k==='su'?5:-5)));metteVol(n);muovi();const vo=C.querySelector('.vo');vo.classList.add('apri');clearTimeout(vo.t);vo.t=setTimeout(()=>vo.classList.remove('apri'),1500);return lampo('Vol. '+n+'%')}
  if(k==='ini')return vaiA(P.v.s);
