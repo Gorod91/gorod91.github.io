@@ -41,6 +41,8 @@ button{font:inherit}
 #nuovo fieldset label{display:grid;justify-items:center;gap:6px;padding:12px 4px;font-weight:400;border:1px solid var(--line);border-radius:var(--r);cursor:pointer}
 #nuovo fieldset label:has(:checked){border-color:var(--hot);background:var(--card)}#nuovo fieldset .av{width:52px;height:52px}
 #nuovo fieldset input{position:absolute;opacity:0;width:1px;height:1px}#nuovo fieldset label:has(:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
+#nuovo .im label{padding:6px}#nuovo .im .av{width:100%;height:auto;aspect-ratio:1}
+#chi.mod .ps button:not([data-i=n]) .av{border-color:var(--hot);border-style:dashed}
 .riga{display:flex;flex-wrap:wrap;gap:10px}#err{color:var(--moon);min-height:1.5em}
 .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;margin-bottom:12px}
 #io{margin-left:auto;padding:4px 14px 4px 5px;background:color-mix(in srgb,var(--card) 88%,transparent)}#io .av{width:34px;height:34px;border-radius:6px}
@@ -168,7 +170,7 @@ const dove=u=>{try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,''),q=x.
  if(h==='twitch.tv'){const i=x.pathname.match(/^\/videos\/(\d+)/);return i&&{w:i[1],s:c}}
  if(h==='youtube.com'||h==='youtu.be'){const i=h==='youtu.be'?x.pathname.slice(1):x.searchParams.get('v');return i&&{y:i,s:c}}}catch(e){}return null};
 const root=document.documentElement,paint=()=>document.querySelectorAll('.race button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===root.dataset.race));
-paint();document.querySelector('.race').addEventListener('click',e=>{const x=e.target.dataset.r;if(!x)return;razza(x);if(!io)return;io.razza=x;$('io').querySelector('.av').outerHTML=av(x);if(io.id){store.set('vod-profilo',io);rest('vod_profili?id=eq.'+io.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({razza:x})}).catch(()=>{})}});
+paint();document.querySelector('.race').addEventListener('click',e=>{const x=e.target.dataset.r;if(!x)return;razza(x);if(!io)return;io.razza=x;$('io').querySelector('.av').outerHTML=av(chi(io));if(io.id){store.set('vod-profilo',io);rest('vod_profili?id=eq.'+io.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({razza:x})}).catch(()=>{})}});
 
 // Segni: {torneo:{partita:{v:aperto,t:ms,s:secondo del video,fine:bool}}}, per profilo. Copia nel browser, originale su Supabase.
 // La chiave e' pubblica per natura: cosa puo' fare lo decidono le regole del database.
@@ -179,33 +181,41 @@ let fresco=0,io=null,seen={},queue=Promise.resolve();
 const LOCALE={id:'',nome:'Senza profilo',razza:'protoss'};
 const adesso=x=>Math.max(Date.now(),(x?.t||0)+1); // regge anche se l'orologio di un altro dispositivo e' avanti
 const keep=()=>{const k='vod-visti-'+(io?.id||'locale'),o=store.get(k)||{};for(const t in o)for(const m in o[t]){const a=seen[t]??={};if(!a[m]||a[m].t<o[t][m].t)a[m]=o[t][m]}store.set(k,seen)};
+// Tornei riuniti: "ex" elenca gli id di prima, i loro segni valgono per il torneo nuovo.
+const riunisci=o=>{for(const t of list)for(const v of t.ex||[])for(const m in o[v]||{}){const a=o[t.id]??={};if(!a[m]||a[m].t<o[v][m].t)a[m]={...o[v][m]}}return o};
 const is=(t,m)=>!!seen[t]?.[m]?.v;
 const status=x=>$('sync').textContent=x;
 const solo='I tuoi link aperti per ora sono salvati solo in questo browser.';
 const push=rows=>{const p=io;if(!p?.id||!rows.length)return;queue=queue.then(()=>rest('vod_aperti?on_conflict=profilo,torneo,partita',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},keepalive:rows.length<50,body:JSON.stringify(rows.map(([torneo,partita,x])=>({profilo:p.id,torneo,partita,v:x.v,t:x.t,s:x.s??null,fine:!!x.fine})))})).then(()=>io===p&&status('I link aperti e il tema seguono il profilo '+p.nome+' su ogni dispositivo.')).catch(()=>io===p&&status(solo))};
 async function sync(){const p=io;if(!p?.id){status('Senza profilo, i link aperti restano solo in questo browser.');return}
  try{const srv={};for(let n=0;;n+=1000){const q=await rest('vod_aperti?select=torneo,partita,v,t,s,fine&profilo=eq.'+p.id+'&order=torneo,partita&limit=1000&offset='+n);q.forEach(x=>(srv[x.torneo]??={})[x.partita]={v:x.v,t:+x.t,s:x.s,fine:x.fine});if(q.length<1000)break}
-  if(io!==p)return;const mancano=[];
+  if(io!==p)return;await ready;if(io!==p)return;riunisci(srv);riunisci(seen);const mancano=[];
   for(const t in seen)for(const m in seen[t]){const o=srv[t]?.[m];if(!o||o.t<seen[t][m].t)mancano.push([t,m,seen[t][m]])}
   for(const t in srv)for(const m in srv[t]){const a=seen[t]??={};if(!a[m]||a[m].t<srv[t][m].t)a[m]=srv[t][m];else if(a[m].s==null){a[m].s=srv[t][m].s;a[m].fine=srv[t][m].fine}}
   fresco=Date.now();
   keep();if(list.length)refresh();status('I link aperti e il tema seguono il profilo '+p.nome+' su ogni dispositivo.');push(mancano)}catch(e){if(io===p)status(solo)}}
 
-// Icone originali dei profili, una per razza.
+// Immagini profilo: si scelgono a parte dalla razza. Senza scelta vale quella della razza.
 const IC={terran:1,zerg:1,protoss:1};
-const av=z=>`<img class="av" src="icona-${IC[z]?z:'protoss'}.webp" width="128" height="128" alt="">`;
+const AV=[['terran','Nucleo d’acciaio'],['zerg','Spirale organica'],['protoss','Cristalli']];
+const chi=p=>AV.some(a=>a[0]===p.immagine)?p.immagine:IC[p.razza]?p.razza:'protoss';
+const av=k=>`<img class="av" src="icona-${k}.webp" width="128" height="128" alt="">`;
+const griglia=k=>`<fieldset class="im"><legend>Immagine</legend>${AV.map(a=>`<label title="${a[1]}"><input type="radio" name="im" value="${a[0]}" aria-label="${a[1]}"${a[0]===k?' checked':''}>${av(a[0])}</label>`).join('')}</fieldset>`;
 const razza=z=>{if(!IC[z])return;root.dataset.race=z;paint();store.set('sc2-razza-ultima',z)};
-function entra(p){io=p;fresco=0;if(p.id)store.set('vod-profilo',p);seen=store.get('vod-visti-'+(p.id||'locale'))||{};razza(p.razza);$('io').innerHTML=av(p.razza)+'<span>'+esc(p.nome)+'</span>';$('chi').hidden=true;$('app').hidden=false;if(list.length)show();sync()}
+function entra(p){io=p;fresco=0;if(p.id)store.set('vod-profilo',p);seen=store.get('vod-visti-'+(p.id||'locale'))||{};riunisci(seen);razza(p.razza);$('io').innerHTML=av(chi(p))+'<span>'+esc(p.nome)+'</span>';$('chi').hidden=true;$('app').hidden=false;scrollTo(0,0);if(list.length)show();sync()}
 async function scegli(){$('app').hidden=true;const c=$('chi');c.hidden=false;c.innerHTML='<p>Carico i profili…</p>';
- let ps;try{ps=await rest('vod_profili?select=id,nome,razza&order=creato')}catch(e){c.innerHTML='<h1>Profili non raggiungibili</h1><p>Riprova tra poco. Puoi comunque guardare i video senza profilo.</p><div class="riga"><button type="button" class="b main" data-a="riprova">Riprova</button><button type="button" class="b" data-a="senza">Continua senza profilo</button></div>';c.onclick=e=>{const a=e.target.dataset.a;a==='riprova'?scegli():a==='senza'&&entra(LOCALE)};return}
- c.innerHTML=`<h1>Chi sta guardando?</h1><div class="ps">${ps.map((p,i)=>`<button type="button" data-i="${i}">${av(p.razza)}<span>${esc(p.nome)}</span></button>`).join('')}<button type="button" data-i="n"><b class="piu" aria-hidden="true">+</b><span>Nuovo profilo</span></button></div>`;
- c.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;b.dataset.i==='n'?nuovo(ps):entra(ps[b.dataset.i])}}
-function nuovo(ps){const c=$('chi');c.onclick=null;
- c.innerHTML=`<h1>Nuovo profilo</h1><form id="nuovo"><label>Nome<input type="text" id="nome" maxlength="16" autocomplete="off" autocapitalize="none" required></label><fieldset><legend>Razza</legend>${['terran','zerg','protoss'].map(z=>`<label><input type="radio" name="z" value="${z}"${z==='protoss'?' checked':''}>${av(z)}${cap(z)}</label>`).join('')}</fieldset><p id="err" role="alert"></p><div class="riga"><button class="b main">Crea profilo</button><button type="button" class="b" id="ann">Annulla</button></div></form>`;
+ let ps;try{ps=await rest('vod_profili?select=id,nome,razza,immagine&order=creato')}catch(e){c.innerHTML='<h1>Profili non raggiungibili</h1><p>Riprova tra poco. Puoi comunque guardare i video senza profilo.</p><div class="riga"><button type="button" class="b main" data-a="riprova">Riprova</button><button type="button" class="b" data-a="senza">Continua senza profilo</button></div>';c.onclick=e=>{const a=e.target.dataset.a;a==='riprova'?scegli():a==='senza'&&entra(LOCALE)};return}
+ c.innerHTML=`<h1>Chi sta guardando?</h1><div class="ps">${ps.map((p,i)=>`<button type="button" data-i="${i}">${av(chi(p))}<span>${esc(p.nome)}</span></button>`).join('')}<button type="button" data-i="n"><b class="piu" aria-hidden="true">+</b><span>Nuovo profilo</span></button></div>${ps.length?'<button type="button" class="b" data-i="m" aria-pressed="false">Cambia immagini</button>':''}`;let mod=false;c.classList.remove('mod');
+ c.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(b.dataset.i==='m'){mod=!mod;b.setAttribute('aria-pressed',mod);b.textContent=mod?'Fine':'Cambia immagini';c.querySelector('h1').textContent=mod?'Quale profilo vuoi cambiare?':'Chi sta guardando?';c.classList.toggle('mod',mod);return}if(mod&&b.dataset.i!=='n')return immagine(ps[b.dataset.i]);b.dataset.i==='n'?nuovo(ps):entra(ps[b.dataset.i])}}
+function immagine(p){const c=$('chi');c.onclick=null;c.classList.remove('mod');
+ c.innerHTML=`<h1>Immagine di ${esc(p.nome)}</h1><form id="nuovo">${griglia(chi(p))}<p id="err" role="alert"></p><div class="riga"><button class="b main">Salva</button><button type="button" class="b" id="ann">Annulla</button></div></form>`;
+ $('ann').onclick=scegli;$('nuovo').onsubmit=async e=>{e.preventDefault();try{await rest('vod_profili?id=eq.'+p.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({immagine:e.target.elements.im.value})});scegli()}catch(x){$('err').textContent='Non riesco a salvare. Riprova tra poco.'}}}
+function nuovo(ps){const c=$('chi');c.onclick=null;c.classList.remove('mod');
+ c.innerHTML=`<h1>Nuovo profilo</h1><form id="nuovo"><label>Nome<input type="text" id="nome" maxlength="16" autocomplete="off" autocapitalize="none" required></label><fieldset><legend>Razza</legend>${['terran','zerg','protoss'].map(z=>`<label><input type="radio" name="z" value="${z}"${z==='protoss'?' checked':''}>${cap(z)}</label>`).join('')}</fieldset>${griglia('protoss')}<p id="err" role="alert"></p><div class="riga"><button class="b main">Crea profilo</button><button type="button" class="b" id="ann">Annulla</button></div></form>`;
  $('nome').focus();$('ann').onclick=scegli;
  $('nuovo').onsubmit=async e=>{e.preventDefault();const nome=$('nome').value.trim(),z=e.target.elements.z.value,er=x=>$('err').textContent=x,b=e.submitter||e.target.querySelector('.main');
   if(!nome)return er('Scrivi un nome.');if(ps.some(p=>p.nome.toLowerCase()===nome.toLowerCase()))return er('Questo profilo esiste già: torna indietro e sceglilo.');
-  b.disabled=true;try{const[p]=await rest('vod_profili?select=id,nome,razza',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({nome,razza:z})});entra(p)}
+  b.disabled=true;try{const[p]=await rest('vod_profili?select=id,nome,razza,immagine',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({nome,razza:z,immagine:e.target.elements.im.value})});entra(p)}
   catch(x){b.disabled=false;er(x.stato===409?'Questo profilo esiste già: torna indietro e sceglilo.':'Non riesco a creare il profilo. Riprova tra poco.')}}}
 
 const LV={S:4,A:3,B:2,C:1};
@@ -213,7 +223,7 @@ const prestige=t=>{const n=LV[t.livello]||0,x=[t.tipo,n?'Livello '+t.livello:'',
 // Quanto si e' visto dall'inizio della partita. Mai la durata: direbbe quanto manca.
 const durata=n=>{const h=n/3600|0,m=n%3600/60|0;return [h&&h+' h',(m||!h)&&m+' min'].filter(Boolean).join(' ')};
 const visto=(t,m,u)=>{const x=seen[t]?.[m],d=dove(u);if(!x||!d)return'';if(x.fine)return'Visto fino alla fine';return x.s-d.s>=60?'Visti '+durata(x.s-d.s):''};
-const tasto=(t,m,u)=>!dove(u)?'Su sc2links':/^Visti /.test(visto(t,m,u))?'Riprendi':'Guarda';
+const tasto=(t,m,u)=>!dove(u)?'Apri':/^Visti /.test(visto(t,m,u))?'Riprendi':'Guarda';
 const dettagli=t=>{const x=[t.luogo&&`<span><i>Luogo</i> ${esc(t.luogo)}</span>`,t.cast&&`<span><i>Cast</i> ${esc(t.cast)}</span>`].filter(Boolean).join('');return x&&`<div class="det">${x}</div>`};
 const count=t=>{const p=t.giorni.flatMap(g=>g.partite);return[p.filter(m=>is(t.id,m.id)).length,p.length]};
 const ext='target="_blank" rel="noopener noreferrer"';
@@ -222,13 +232,14 @@ function home(){
  box.innerHTML=[...list].sort((a,b)=>b.fine.localeCompare(a.fine)).map(t=>{const[n,k]=count(t),yy=t.fine>=now?'In corso':cap(day(t.fine,{month:'long',year:'numeric'})),h=yy!==y?`<h2 class="year">${esc(y=yy)}</h2>`:'';
  return h+`<a class="t${t.livello==='S'?' top-s':''}" href="#${esc(t.id)}"><h2>${esc(t.nome)}</h2><span class="n">${n} di ${k} aperti</span><span>${esc(range(t))}</span>${dettagli(t)}${prestige(t)}<div class="bar"><i style="width:${k?n/k*100:0}%"></i></div></a>`}).join('')||'<p class="note" style="padding-block:28px">Ancora nessun torneo.</p>';
 }
+const intera=(g,i)=>'_c'+(g.c??i);
 function one(t){
  box.innerHTML=`<div class="head">${dettagli(t)}${prestige(t)}</div>`+t.giorni.map((g,i)=>`<section><div class="top"><h2>${esc(g.titolo)}</h2><span>${esc(cap(day(g.data,{weekday:'long',day:'numeric',month:'long'})))}</span></div>${g.cast?`<p class="note">Cast: ${esc(g.cast)}</p>`:''}${g.nota?`<p class="note">${esc(g.nota)}</p>`:''}
 ${g.coppie?.length?`<div class="pairs"><strong>Accoppiamenti iniziali</strong>${g.coppie.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
 <ol>${g.partite.map(m=>`<li class="${is(t.id,m.id)?'seen':''}"><div class="inf"><b>${esc(m.fase)}</b><small>${esc(m.info)}${m.cast?' · Cast: '+esc(m.cast):''}</small><span class="prog">${visto(t.id,m.id,m.url)}</span></div>${m.chi?`<div class="riv"><button type="button" class="rev" data-id="${esc(m.id)}" data-c="${esc(m.chi)}" aria-expanded="false" aria-controls="w-${esc(m.id)}">Mostra giocatori</button><span class="who" id="w-${esc(m.id)}" aria-live="polite"></span></div>`:''}<a class="go" href="${safe(m.url)}" ${ext} aria-label="Guarda: ${esc(m.fase)}">${tasto(t.id,m.id,m.url)}</a><label><input type="checkbox" id="v-${esc(m.id)}" data-m="${esc(m.id)}" ${is(t.id,m.id)?'checked':''}>Aperto</label></li>`).join('')}</ol>
-${g.completo?`<p class="note"><a class="tutto" data-m="_c${i}" href="${safe(g.completo.url)}" ${ext}>${esc(g.completo.testo)}</a> <span class="prog">${visto(t.id,'_c'+i,g.completo.url)}</span></p>`:''}</section>`).join('');
+${g.completo?`<p class="note"><a class="tutto" data-m="${intera(g,i)}" href="${safe(g.completo.url)}" ${ext}>${esc(g.completo.testo)}</a> <span class="prog">${visto(t.id,intera(g,i),g.completo.url)}</span></p>`:''}</section>`).join('');
 }
-const cur=()=>list.find(t=>t.id===location.hash.slice(1));
+const cur=()=>{const h=location.hash.slice(1);return list.find(t=>t.id===h||t.ex?.includes(h))};
 function show(top){
  const t=cur();$('back').hidden=!t;
  $('ttl').textContent=t?t.nome:'VOD SC2 senza spoiler';
@@ -249,10 +260,10 @@ box.addEventListener('change',e=>{const t=cur(),m=e.target.dataset.m;if(!t||!m)r
 const refresh=()=>{const t=cur();if(!t)return home();box.querySelectorAll('input[data-m]').forEach(i=>{i.checked=is(t.id,i.dataset.m);i.closest('li').classList.toggle('seen',i.checked)});
  box.querySelectorAll('.go,.tutto').forEach(a=>{const m=a.dataset.m||a.closest('li').querySelector('input').dataset.m;a.parentElement.querySelector('.prog').textContent=visto(t.id,m,a.href);if(!a.dataset.m)a.textContent=tasto(t.id,m,a.href)})};
 
-const ready=fetch('tornei.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{list=j;if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
+const ready=fetch('tornei.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{list=j;riunisci(seen);if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
 $('io').onclick=()=>{store.del('vod-profilo');scegli()};
 {const p=store.get('vod-profilo');if(/[?&]ospite\b/.test(location.search))entra(LOCALE);else if(p?.id&&p.nome){entra(p);
- rest('vod_profili?select=id,nome,razza&id=eq.'+p.id).then(q=>{if(io!==p)return;if(!q.length){store.del('vod-profilo');return scegli()}if(q[0].razza!==p.razza||q[0].nome!==p.nome){Object.assign(p,q[0]);store.set('vod-profilo',p);razza(p.razza);$('io').innerHTML=av(p.razza)+'<span>'+esc(p.nome)+'</span>'}}).catch(()=>{})}else scegli()}
+ rest('vod_profili?select=id,nome,razza,immagine&id=eq.'+p.id).then(q=>{if(io!==p)return;if(!q.length){store.del('vod-profilo');return scegli()}if(q[0].razza!==p.razza||q[0].nome!==p.nome||q[0].immagine!==(p.immagine??null)){Object.assign(p,q[0]);store.set('vod-profilo',p);razza(p.razza);$('io').innerHTML=av(chi(p))+'<span>'+esc(p.nome)+'</span>'}}).catch(()=>{})}else scegli()}
 addEventListener('visibilitychange',()=>{if(document.hidden)salva();else if(io)sync()});
 
 // Lettore: usa le API di Twitch e YouTube senza i loro comandi, che mostrerebbero la durata.
@@ -262,8 +273,8 @@ const D=$('play'),St=$('stage'),C=$('cine');let P=null,giro=0;
 const velo=(x,b)=>{$('velo').hidden=!x;$('vt').textContent=x||'';$('vb').hidden=!b;$('vb').textContent=b||''};
 // Icone disegnate qui, stesso tratto per tutte.
 const giroIc=x=>`<g${x?' transform="matrix(-1 0 0 1 24 0)"':''}><path d="M12 4.5a8 8 0 1 1-7.6 5.5"/><path class="f" d="M12.5 1v7L8 4.5z"/></g><text x="12" y="15.4" text-anchor="middle">10</text>`;
-// Un minuto: doppia freccia, con "1 min" sotto; si distingue a colpo d'occhio dai 10 secondi.
-const minuto=x=>`<g${x?' transform="matrix(-1 0 0 1 24 0)"':''}><path class="f" d="M12 2.5v11L4.5 8zM20 2.5v11L12.5 8z"/></g><text x="12" y="22" text-anchor="middle">1 min</text>`;
+// Un minuto: come i 10 secondi, ma con la punta doppia.
+const minuto=x=>giroIc(x).replace('M12 4.5a8 8 0 1 1-7.6 5.5','M16.8 6.1a8 8 0 1 1-12.4 3.9').replace('M12.5 1v7L8 4.5z','M10.6 1.2v6.6L6.4 4.5zM16 2.1l-1 6.6-4.2-4.2z').replace('>10<','>60<');
 const IK={play:'<path class="f" d="M7 4.5v15l12.5-7.5z"/>',pausa:'<path class="f" d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/>',indietro:'<path d="M15 5l-7 7 7 7"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',qualita:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',inizio:'<path d="M6 5v14"/><path class="f" d="M19 5v14L8.5 12z"/>',orologio:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',fuori:'<path d="M13 4h7v7M20 4l-9 9M18 14v6H4V6h6"/>',chiudi:'<path d="M6 6l12 12M18 6L6 18"/>',m10:giroIc(0),p10:giroIc(1),m60:minuto(0),p60:minuto(1),suono:'<path class="f" d="M3 9v6h4l5 4.5v-15L7 9z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.3a8 8 0 0 1 0 11.4"/>',muto:'<path class="f" d="M3 9v6h4l5 4.5v-15L7 9z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',ruota:'<circle cx="12" cy="12" r="8" stroke-width="3.4" stroke-linecap="butt" stroke-dasharray="3.2 3.083"/><circle cx="12" cy="12" r="5" stroke-width="3.6"/>',pieno:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',esci:'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>'};
 const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`;
 const metti=(q,n,l,t)=>D.querySelectorAll(q).forEach(b=>{b.innerHTML=svg(n);b.setAttribute('aria-label',l);b.title=t||l});
