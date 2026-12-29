@@ -43,6 +43,8 @@ button{font:inherit}
 #nuovo fieldset input{position:absolute;opacity:0;width:1px;height:1px}#nuovo fieldset label:has(:focus-visible){outline:3px solid var(--hot);outline-offset:3px}
 #nuovo .im label{padding:6px}#nuovo .im .av{width:100%;height:auto;aspect-ratio:1}
 #chi.mod .ps button:not([data-i=n]) .av{border-color:var(--hot);border-style:dashed}
+.via{display:grid;gap:12px;width:min(480px,90vw);margin:0;padding:0;list-style:none;text-align:left}.via li{display:flex;align-items:center;gap:14px}.via .av{width:56px;height:56px}.via span{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--soft);font-size:15px}.via b{display:block;color:var(--ink);font-size:18px}
+#chi .riga{justify-content:center}#nuovo .riga{justify-content:flex-start}#nuovo #eli{margin-left:auto}#nuovo p{margin:0}
 .riga{display:flex;flex-wrap:wrap;gap:10px}#err{color:var(--moon);min-height:1.5em}
 .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;margin-bottom:12px}
 #io{margin-left:auto;padding:4px 14px 4px 5px;background:color-mix(in srgb,var(--card) 88%,transparent)}#io .av{width:34px;height:34px;border-radius:6px}
@@ -273,16 +275,36 @@ const av=k=>`<img class="av" src="icona-${k}.webp" width="128" height="128" alt=
 const griglia=k=>`<fieldset class="im"><legend>Immagine</legend>${AV.map(a=>`<label title="${a[1]}"><input type="radio" name="im" value="${a[0]}" aria-label="${a[1]}"${a[0]===k?' checked':''}>${av(a[0])}</label>`).join('')}</fieldset>`;
 const razza=z=>{if(!IC[z])return;root.dataset.race=z;paint();store.set('sc2-razza-ultima',z)};
 function entra(p){io=p;fresco=0;if(p.id)store.set('vod-profilo',p);seen=store.get('vod-visti-'+(p.id||'locale'))||{};riunisci(seen);razza(p.razza);$('io').innerHTML=av(chi(p))+'<span>'+esc(p.nome)+'</span>';$('chi').hidden=true;$('app').hidden=false;scrollTo(0,0);if(list.length)show();sync()}
-async function scegli(){$('app').hidden=true;const c=$('chi');c.hidden=false;c.innerHTML='<p>Carico i profili…</p>';
- let ps;try{ps=await rest('vod_profili?select=id,nome,razza,immagine&order=creato')}catch(e){c.innerHTML='<h1>Profili non raggiungibili</h1><p>Riprova tra poco. Puoi comunque guardare i video senza profilo.</p><div class="riga"><button type="button" class="b main" data-a="riprova">Riprova</button><button type="button" class="b" data-a="senza">Continua senza profilo</button></div>';c.onclick=e=>{const a=e.target.dataset.a;a==='riprova'?scegli():a==='senza'&&entra(LOCALE)};return}
- c.innerHTML=`<h1>Chi sta guardando?</h1><div class="ps">${ps.map((p,i)=>`<button type="button" data-i="${i}">${av(chi(p))}<span>${esc(p.nome)}</span></button>`).join('')}<button type="button" data-i="n"><b class="piu" aria-hidden="true">+</b><span>Nuovo profilo</span></button></div>${ps.length?'<button type="button" class="b" data-i="m" aria-pressed="false">Cambia immagini</button>':''}`;let mod=false;c.classList.remove('mod');
- c.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(b.dataset.i==='m'){mod=!mod;b.setAttribute('aria-pressed',mod);b.textContent=mod?'Fine':'Cambia immagini';c.querySelector('h1').textContent=mod?'Quale profilo vuoi cambiare?':'Chi sta guardando?';c.classList.toggle('mod',mod);return}if(mod&&b.dataset.i!=='n')return immagine(ps[b.dataset.i]);b.dataset.i==='n'?nuovo(ps):entra(ps[b.dataset.i])}}
-function immagine(p){const c=$('chi');c.onclick=null;c.classList.remove('mod');
- c.innerHTML=`<h1>Immagine di ${esc(p.nome)}</h1><form id="nuovo">${griglia(chi(p))}<p id="err" role="alert"></p><div class="riga"><button class="b main">Salva</button><button type="button" class="b" id="ann">Annulla</button></div></form>`;
- $('ann').onclick=scegli;$('nuovo').onsubmit=async e=>{e.preventDefault();try{await rest('vod_profili?id=eq.'+p.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({immagine:e.target.elements.im.value})});scegli()}catch(x){$('err').textContent='Non riesco a salvare. Riprova tra poco.'}}}
+async function scegli(mod=false){$('app').hidden=true;const c=$('chi');c.hidden=false;c.innerHTML='<p>Carico i profili…</p>';
+ let ps,via;try{[ps,via]=await Promise.all([rest('vod_profili?select=id,nome,razza,immagine&order=creato'),rest('rpc/vod_eliminati',{method:'POST',body:'{}'}).catch(()=>[])])}catch(e){c.innerHTML='<h1>Profili non raggiungibili</h1><p>Riprova tra poco. Puoi comunque guardare i video senza profilo.</p><div class="riga"><button type="button" class="b main" data-a="riprova">Riprova</button><button type="button" class="b" data-a="senza">Continua senza profilo</button></div>';c.onclick=e=>{const a=e.target.dataset.a;a==='riprova'?scegli():a==='senza'&&entra(LOCALE)};return}
+ c.innerHTML=`<h1></h1><div class="ps">${ps.map((p,i)=>`<button type="button" data-i="${i}">${av(chi(p))}<span>${esc(p.nome)}</span></button>`).join('')}<button type="button" data-i="n"><b class="piu" aria-hidden="true">+</b><span>Nuovo profilo</span></button></div><div class="riga">${ps.length?'<button type="button" class="b" data-i="m"></button>':''}${via.length?'<button type="button" class="b" data-i="e">Profili eliminati</button>':''}</div>`;
+ const modo=()=>{const m=c.querySelector('[data-i=m]'),e=c.querySelector('[data-i=e]');if(!m)mod=false;else m.textContent=mod?'Fine':'Modifica profili';if(e)e.hidden=!!m&&!mod;c.querySelector('h1').textContent=mod?'Quale profilo vuoi modificare?':'Chi sta guardando?';c.classList.toggle('mod',mod)};modo();
+ c.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=b.dataset.i;if(i==='m'){mod=!mod;return modo()}i==='n'?nuovo(ps):i==='e'?eliminati(via):mod?modifica(ps[i],ps):entra(ps[i])}}
+const nomeUsato='Questo nome è già di un altro profilo: scegline uno diverso.',sparito='Questo profilo non c’è più: potrebbe essere stato eliminato da un altro dispositivo.';
+function modifica(p,ps){const c=$('chi');c.onclick=null;c.classList.remove('mod');
+ c.innerHTML=`<h1>Modifica ${esc(p.nome)}</h1><form id="nuovo"><label>Nome<input type="text" id="nome" maxlength="16" autocomplete="off" autocapitalize="none" required value="${esc(p.nome)}"></label>${griglia(chi(p))}<p id="err" role="alert"></p><div class="riga"><button class="b main">Salva</button><button type="button" class="b" id="ann">Annulla</button><button type="button" class="b" id="eli">Elimina profilo</button></div></form>`;
+ $('ann').onclick=()=>scegli(true);$('eli').onclick=()=>elimina(p,ps);
+ $('nuovo').onsubmit=async e=>{e.preventDefault();const nome=$('nome').value.trim(),im=e.target.elements.im.value,er=x=>$('err').textContent=x,b=e.target.querySelector('.main');
+  if(!nome)return er('Scrivi un nome.');if(ps.some(x=>x.id!==p.id&&x.nome.toLowerCase()===nome.toLowerCase()))return er(nomeUsato);
+  const d={};if(nome!==p.nome)d.nome=nome;if(im!==chi(p))d.immagine=im;if(!Object.keys(d).length)return scegli();
+  b.disabled=true;try{const q=await rest('vod_profili?select=id&id=eq.'+p.id,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(d)});if(q.length)return scegli();er(sparito)}
+  catch(x){er(x.stato===409?nomeUsato:'Non riesco a salvare. Riprova tra poco.')}b.disabled=false}}
+// L'eliminazione nasconde il profilo ma tiene i suoi segni: per 30 giorni si puo' ripristinare, poi il database lo toglie.
+// Due conferme: nella seconda i pulsanti sono scambiati, cosi' un doppio clic non elimina nulla.
+function elimina(p,ps,sicuro=false){const c=$('chi'),si=`<button type="button" class="b${sicuro?' main':''}" id="si">${sicuro?'Sì, elimina':'Elimina profilo'}</button>`,no='<button type="button" class="b" id="ann">Annulla</button>';
+ c.innerHTML=`<h1>${sicuro?`Vuoi davvero eliminare ${esc(p.nome)}?`:`Eliminare ${esc(p.nome)}?`}</h1><div id="nuovo"><p>${sicuro?'Dopo 30 giorni non si potrà più recuperare.':'Il profilo sparisce da tutti i dispositivi, con le partite viste e i punti dei video. Puoi ripristinarlo entro 30 giorni, da “Modifica profili”.'}</p><p id="err" role="alert"></p><div class="riga">${sicuro?no+si:si+no}</div></div>`;
+ $('ann').focus();$('ann').onclick=()=>modifica(p,ps);
+ $('si').onclick=async()=>{if(!sicuro)return elimina(p,ps,true);const er=x=>$('err').textContent=x,b=$('si');
+  b.disabled=true;try{if(await rest('rpc/vod_elimina',{method:'POST',body:JSON.stringify({p_id:p.id,p_nome:p.nome})})){if(io?.id===p.id)io=null;return scegli()}er('Il profilo è cambiato nel frattempo: torna indietro e riprova.')}
+  catch(x){er('Non riesco a eliminare il profilo. Riprova tra poco.')}b.disabled=false}}
+function eliminati(via){const c=$('chi');c.classList.remove('mod');
+ c.innerHTML=`<h1>Profili eliminati</h1><ul class="via">${via.map((p,i)=>`<li>${av(chi(p))}<span><b>${esc(p.nome)}</b>Recuperabile fino al ${new Date(Date.parse(p.eliminato)+2592e6).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}</span><button type="button" class="b" data-i="${i}" aria-label="Ripristina ${esc(p.nome)}">Ripristina</button></li>`).join('')}</ul><p id="err" role="alert"></p><button type="button" class="b" data-i="x">Indietro</button>`;
+ c.onclick=async e=>{const b=e.target.closest('[data-i]');if(!b)return;if(b.dataset.i==='x')return scegli(true);b.disabled=true;
+  try{if(await rest('rpc/vod_ripristina',{method:'POST',body:JSON.stringify({p_id:via[b.dataset.i].id})}))return scegli();$('err').textContent='Questo profilo non è più recuperabile, oppure è già stato ripristinato.'}
+  catch(x){b.disabled=false;$('err').textContent=x.stato===409?'Un altro profilo usa già questo nome: cambia prima quello, poi ripristina.':'Non riesco a ripristinare il profilo. Riprova tra poco.'}}}
 function nuovo(ps){const c=$('chi');c.onclick=null;c.classList.remove('mod');
  c.innerHTML=`<h1>Nuovo profilo</h1><form id="nuovo"><label>Nome<input type="text" id="nome" maxlength="16" autocomplete="off" autocapitalize="none" required></label><fieldset><legend>Razza</legend>${['terran','zerg','protoss'].map(z=>`<label><input type="radio" name="z" value="${z}"${z==='protoss'?' checked':''}>${cap(z)}</label>`).join('')}</fieldset>${griglia('protoss')}<p id="err" role="alert"></p><div class="riga"><button class="b main">Crea profilo</button><button type="button" class="b" id="ann">Annulla</button></div></form>`;
- $('nome').focus();$('ann').onclick=scegli;
+ $('nome').focus();$('ann').onclick=()=>scegli();
  $('nuovo').onsubmit=async e=>{e.preventDefault();const nome=$('nome').value.trim(),z=e.target.elements.z.value,er=x=>$('err').textContent=x,b=e.submitter||e.target.querySelector('.main');
   if(!nome)return er('Scrivi un nome.');if(ps.some(p=>p.nome.toLowerCase()===nome.toLowerCase()))return er('Questo profilo esiste già: torna indietro e sceglilo.');
   b.disabled=true;try{const[p]=await rest('vod_profili?select=id,nome,razza,immagine',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({nome,razza:z,immagine:e.target.elements.im.value})});entra(p)}
@@ -401,9 +423,11 @@ const refresh=()=>{const t=cur();if(!t)return home();const g=seen[t.id]||{},p=t.
 
 const ready=Promise.all([fetch('tornei.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('giocatori.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,g])=>{list=j;gio=g;riunisci(seen);if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
 $('io').onclick=()=>{store.del('vod-profilo');scegli()};
+// Il profilo puo' cambiare nome o sparire da un altro dispositivo: si controlla all'avvio e quando si torna sulla pagina, mai con un video aperto.
+const verifica=()=>{const p=io;if(!p?.id||$('play').open||$('app').hidden)return;rest('vod_profili?select=id,nome,razza,immagine&id=eq.'+p.id).then(q=>{if(io!==p||$('play').open||$('app').hidden)return;if(!q.length){io=null;store.del('vod-profilo');return scegli()}if(q[0].razza!==p.razza||q[0].nome!==p.nome||q[0].immagine!==(p.immagine??null)){Object.assign(p,q[0]);store.set('vod-profilo',p);razza(p.razza);$('io').innerHTML=av(chi(p))+'<span>'+esc(p.nome)+'</span>'}}).catch(()=>{})};
 {const p=store.get('vod-profilo');if(/[?&]ospite\b/.test(location.search))entra(LOCALE);else if(p?.id&&p.nome){entra(p);
- rest('vod_profili?select=id,nome,razza,immagine&id=eq.'+p.id).then(q=>{if(io!==p)return;if(!q.length){store.del('vod-profilo');return scegli()}if(q[0].razza!==p.razza||q[0].nome!==p.nome||q[0].immagine!==(p.immagine??null)){Object.assign(p,q[0]);store.set('vod-profilo',p);razza(p.razza);$('io').innerHTML=av(chi(p))+'<span>'+esc(p.nome)+'</span>'}}).catch(()=>{})}else scegli()}
-addEventListener('visibilitychange',()=>{if(document.hidden)salva();else if(io)sync()});
+ verifica()}else scegli()}
+addEventListener('visibilitychange',()=>{if(document.hidden)salva();else if(io){sync();verifica()}});
 
 // Lettore: usa le API di Twitch e YouTube senza i loro comandi, che mostrerebbero la durata.
 const js={},load=u=>js[u]??=new Promise((ok,no)=>{const k=document.createElement('script');k.src=u;k.onload=ok;k.onerror=()=>{delete js[u];no()};document.head.append(k)});

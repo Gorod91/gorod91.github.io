@@ -373,10 +373,12 @@ function spegni(){const me=P;acceso(false);if(!me.finito)segna(me);salva();giro+
  const v={...me.v,da:Math.max(0,Math.floor(me.pos??me.v.da??me.v.s))},no=()=>{};Object.assign(me,{on:false,notte:true,play:()=>avvia(v,me.nome),pause:no,ora:()=>v.da,vai:null,zitto:no,setQ:no,sentoMuto:null,fine:no,attesa:0});C.classList.add('notte');tasti();velo('Sleep: il video è fermo e la TV può andare in standby.','Riprendi');comandi(false)}
 addEventListener('blur',()=>setTimeout(()=>{if(P&&document.activeElement?.tagName==='IFRAME'&&!St.classList.contains('tocca'))$('linea').focus()},0));
 addEventListener('pagehide',()=>{if(P&&!P.finito)segna(P);salva()});
-addEventListener('visibilitychange',()=>{if(document.hidden)salva();else if(io&&!P)sync()});
+addEventListener('visibilitychange',()=>{if(document.hidden)salva();else if(io&&!P){sync();verifica()}});
 
 const ready=Promise.all([fetch('../tornei.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('../giocatori.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,g])=>{list=j;gio=g;riunisci(seen);if(io)mostra(dovesono)}).catch(()=>{box.innerHTML='<p class="scorre">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
 history.replaceState({v:'home'},'');suggerisci();
-{const p=store.get('vod-profilo');if(/[?&]ospite\b/.test(location.search))entra(LOCALE);else if(p?.id&&p.nome){entra(p);rest('vod_profili?select=id,nome,razza,immagine&id=eq.'+p.id).then(q=>{if(io!==p)return;if(!q.length){store.del('vod-profilo');return scegli()}Object.assign(p,q[0]);store.set('vod-profilo',p);$('io').innerHTML=av(chi(p))+esc(p.nome);root.dataset.race=IC[p.razza]?p.razza:'protoss'}).catch(()=>{})}else scegli()}
+// Il profilo puo' cambiare nome o sparire dal sito: si controlla all'avvio e quando si torna sulla pagina, mai con un video aperto.
+const verifica=()=>{const p=io;if(!p?.id||P)return;rest('vod_profili?select=id,nome,razza,immagine&id=eq.'+p.id).then(q=>{if(io!==p||P)return;if(!q.length){store.del('vod-profilo');return scegli()}Object.assign(p,q[0]);store.set('vod-profilo',p);$('io').innerHTML=av(chi(p))+esc(p.nome);root.dataset.race=IC[p.razza]?p.razza:'protoss'}).catch(()=>{})};
+{const p=store.get('vod-profilo');if(/[?&]ospite\b/.test(location.search))entra(LOCALE);else if(p?.id&&p.nome){entra(p);verifica()}else scegli()}
 }
 </script></body></html>
