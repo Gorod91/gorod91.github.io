@@ -223,7 +223,7 @@ function lato(t,k,d){const parte=t.bracket.parti.find(q=>q.c.some(c=>c.p.some(x=
  if(y)return perId('x'+y.k);const r=perId('x'+k).getBoundingClientRect().top;return c.p.map(z=>perId('x'+z.k)).sort((a,b)=>Math.abs(a.getBoundingClientRect().top-r)-Math.abs(b.getBoundingClientRect().top-r))[0]}
 const cambiaG=i=>{if(i===giorno)return;giorno=i;box.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-current',+b.dataset.g===i));disegnaG(torneo());$('partite').scrollTop=0};
 box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(dovesono.v==='home'){if(d.m){ultimoTorneo=d.t;const t=list.find(x=>x.id===d.t);return guarda(t,partite(t).find(x=>x.m.id===d.m).m)}return vaiPag({v:'t',id:d.t})}
+ if(dovesono.v==='home'){if(d.m){const t=list.find(x=>x.id===d.t),x=partite(t).find(x=>x.m.id===d.m);vaiPag({v:'t',id:t.id});cambiaG(x.g);metti(perId('p'+d.m));return guarda(t,x.m)}return vaiPag({v:'t',id:d.t})}
  const t=torneo();if(!t)return;const g=t.giorni[giorno];
  if(d.b)return vaiPag({v:'b',id:t.id});
  if(d.e){segno(t.id,'_e',!is(t.id,'_e'));return aggiorna()}
@@ -357,7 +357,7 @@ function tastoVideo(e,d,ok){const fermi=C.classList.contains('fermo'),a=document
 St.onclick=e=>{if(e.target.closest('#velo')||!P)return;comando('pp');comandi(true)};
 $('linea').onclick=()=>comando('pp');
 function chiudi(){const me=P;if(!me)return;acceso(false);if(!me.finito&&!me.attesa)segna(me);salva();giro++;clearTimeout(me.att);clearTimeout(me.attesa);clearInterval(me.giro);me.fine?.();P=null;clearTimeout(quieto);if(!scade)clearInterval(battito);$('vid').innerHTML='';C.hidden=true;$('app').inert=false;
- const k=dovesono.v==='b'?'x'+casella:dovesono.v==='t'?'p'+me.v.m:'continua';aggiorna();metti(perId(k)||perId('c')||box.querySelector('[data-f]'))}
+ const k=dovesono.v==='b'?'x'+casella:'p'+me.v.m;aggiorna();metti(perId(k)||perId('c')||box.querySelector('[data-f]'))}
 // Sleep come sul sito: parte dai minuti scelti la', ogni pressione ne aggiunge 2. Alla fine toglie il video, cosi' la TV puo' andare in standby.
 const minTimer=()=>seen._sito?._sleep?.s||8;
 function timer(togli){clearInterval(battito);scade=togli?0:scade?scade+12e4:Date.now()+minTimer()*6e4;if(scade)battito=setInterval(()=>{if(Date.now()<scade)return tasti();scade=0;clearInterval(battito);if(P)spegni()},1000);tasti()}
