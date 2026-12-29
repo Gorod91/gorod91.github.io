@@ -94,6 +94,7 @@ dialog{position:fixed;inset:0;z-index:10;width:100%;height:100dvh;max-width:none
 #cine .cr .giu[data-h]::after{color:var(--hot)}
 }
 /* Timer: il conto alla rovescia sta al posto della luna, nello stesso spazio, cosi' niente si sposta */
+@media(hover:hover) and (pointer:fine){#cine #tm{width:58px}}
 #tm.va{color:var(--hot);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}#tm.quasi{background:var(--hot);color:var(--on)}#cine #tm.quasi::after{color:var(--on)}
 #menu .min{display:flex;align-items:center;gap:12px;min-height:44px;padding-left:12px;font-size:15px}#menu .min span{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}#menu .min button{width:38px;padding:0;justify-content:center;font-size:20px}
 /* Timer finito: tutto nero. Scritta e comandi spariscono dopo 3 secondi e tornano muovendo il mouse o toccando */
@@ -202,7 +203,7 @@ footer{background:var(--deep);color:var(--soft);padding-block:28px}
 <dialog id="play" aria-labelledby="pn"><div id="cine">
 <div id="stage"><div id="vid"></div><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Riproduci</button></div></div>
 <div class="pc"><input type="range" id="bar" min="0" max="60" step="1" value="0" aria-label="Posizione, fino al punto più avanti raggiunto">
-<div class="cr"><button type="button" class="i" id="pp" data-k="pp" data-h="Spazio"></button><button type="button" class="i" data-k="-60" data-h="⇧ ←" data-i="m60" aria-label="Indietro di 1 minuto" title="Indietro di 1 min (J o Maiusc ←)"></button><button type="button" class="i" data-k="-10" data-h="←" data-i="m10" aria-label="Indietro di 10 secondi" title="Indietro di 10 s (←)"></button><button type="button" class="i" data-k="10" data-h="→" data-i="p10" aria-label="Avanti di 10 secondi" title="Avanti di 10 s (→)"></button><button type="button" class="i" data-k="60" data-h="⇧ →" data-i="p60" aria-label="Avanti di 1 minuto" title="Avanti di 1 min (L o Maiusc →)"></button><span class="vo" data-h="↑ ↓"><button type="button" class="i" id="mu" data-k="mu" data-h="M"></button><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume"></span><button type="button" class="b main" id="suona" data-k="mu" hidden>Attiva audio</button><span id="pe"></span><span id="lampo" aria-hidden="true"></span><b id="pn"></b><button type="button" class="b solo" data-k="nat">Nascondi durata</button><button type="button" class="i sempre" id="tm" data-k="timer" data-h="T"></button><button type="button" class="i" id="ing" data-i="ruota" aria-label="Impostazioni" title="Impostazioni" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i sempre" data-k="fs" data-h="F"></button><button type="button" class="i sempre" id="px" data-h="Esc" data-i="chiudi" aria-label="Chiudi il video" title="Chiudi (Esc)"></button></div></div>
+<div class="cr"><button type="button" class="i" id="pp" data-k="pp" data-h="Spazio"></button><button type="button" class="i" data-k="-60" data-h="⇧ ←" data-i="m60" aria-label="Indietro di 1 minuto" title="Indietro di 1 min (J o Maiusc ←)"></button><button type="button" class="i" data-k="-10" data-h="←" data-i="m10" aria-label="Indietro di 10 secondi" title="Indietro di 10 s (←)"></button><button type="button" class="i" data-k="10" data-h="→" data-i="p10" aria-label="Avanti di 10 secondi" title="Avanti di 10 s (→)"></button><button type="button" class="i" data-k="60" data-h="⇧ →" data-i="p60" aria-label="Avanti di 1 minuto" title="Avanti di 1 min (L o Maiusc →)"></button><span class="vo" data-h="↑ ↓"><button type="button" class="i" id="mu" data-k="mu" data-h="M"></button><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume"></span><button type="button" class="b main" id="suona" data-k="mu" hidden>Attiva audio</button><span id="pe"></span><span id="lampo" aria-hidden="true"></span><b id="pn"></b><button type="button" class="b solo" data-k="nat">Nascondi durata</button><button type="button" class="i sempre" id="tm" data-k="timer" data-h="Sleep T"></button><button type="button" class="i" id="ing" data-i="ruota" aria-label="Impostazioni" title="Impostazioni" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i sempre" data-k="fs" data-h="F"></button><button type="button" class="i sempre" id="px" data-h="Esc" data-i="chiudi" aria-label="Chiudi il video" title="Chiudi (Esc)"></button></div></div>
 <div id="menu" role="menu" hidden></div>
 </div></dialog>
 
@@ -442,7 +443,7 @@ const scansa=()=>{const m=$('menu'),a=!m.hidden;St.style.margin='';if(!a)return;
  if(f(W-w,H)>=f(W,H-h))St.style.marginRight=w+'px';else St.style.marginBottom=h+'px'};
 const menu=(su,vista)=>{const m=$('menu');if(su||!m.hidden)tieni();m.hidden=!su;$('ing').setAttribute('aria-expanded',!!su);if(!su){scansa();return muovi()}const l=P.ql||[],q=l.find(x=>x.group===P.qc);m.dataset.vista=vista||'';
  m.innerHTML=vista==='q'?`<button type="button" class="testa" data-v="">${svg('indietro')}Qualità</button>`+l.map(x=>`<button type="button" role="menuitemradio" data-q="${esc(x.group)}" aria-checked="${x.group===P.qc}">${svg('ok')}${esc(nomeQ(x))}</button>`).join('')
- :`<button type="button" role="menuitem"${l.length?' data-v="q"':' disabled'}>${svg('qualita')}Qualità<em>${esc(q?nomeQ(q):'Automatica')}${l.length?' ›':''}</em></button><button type="button" role="menuitem" data-k="ini">${svg('inizio')}Ricomincia dall’inizio</button><button type="button" role="menuitem" data-k="nat">${svg('orologio')}Comandi con durata</button><div class="min" role="group" aria-label="Minuti del timer">${svg('luna')}Timer<span>${minTimer()} min</span><button type="button" data-tm="-1" aria-label="Un minuto in meno">−</button><button type="button" data-tm="1" aria-label="Un minuto in più">+</button></div>${scade?`<button type="button" role="menuitem" data-k="tstop">${svg('chiudi')}Ferma il timer</button>`:''}<a role="menuitem" href="${safe(P.v.u)}" ${ext}>${svg('fuori')}Apri su ${P.v.y?'YouTube':'Twitch'}</a>`;
+ :`<button type="button" role="menuitem"${l.length?' data-v="q"':' disabled'}>${svg('qualita')}Qualità<em>${esc(q?nomeQ(q):'Automatica')}${l.length?' ›':''}</em></button><button type="button" role="menuitem" data-k="ini">${svg('inizio')}Ricomincia dall’inizio</button><button type="button" role="menuitem" data-k="nat">${svg('orologio')}Comandi con durata</button><div class="min" role="group" aria-label="Minuti di Sleep">${svg('luna')}Sleep<span>${minTimer()} min</span><button type="button" data-tm="-1" aria-label="Un minuto in meno">−</button><button type="button" data-tm="1" aria-label="Un minuto in più">+</button></div>${scade?`<button type="button" role="menuitem" data-k="tstop">${svg('chiudi')}Togli Sleep</button>`:''}<a role="menuitem" href="${safe(P.v.u)}" ${ext}>${svg('fuori')}Apri su ${P.v.y?'YouTube':'Twitch'}</a>`;
  scansa();muovi()};
 addEventListener('resize',()=>{if(D.open){tieni();scansa()}});
 $('ing').onclick=()=>menu($('menu').hidden);
@@ -485,21 +486,21 @@ let scade=0,battito=null,titolo=null;
 const minTimer=()=>store.get('vod-timer')||8;
 const disegnaT=()=>{const b=$('tm'),n=Math.max(0,Math.ceil((scade-Date.now())/1000)),va=!!scade,quasi=va&&n<=20;b.classList.toggle('va',va);b.classList.toggle('quasi',quasi);
  if(va)b.textContent=(n/60|0)+':'+String(n%60).padStart(2,'0');else b.innerHTML=svg('luna');
- const l=va?'Aggiungi 2 minuti al timer':`Ferma il video tra ${minTimer()} minuti`;b.setAttribute('aria-label',l);b.title=va?l+' (T). Maiusc T lo ferma':l+' (T)';
+ const l=va?'Sleep: aggiungi 2 minuti':`Sleep: ferma il video tra ${minTimer()} minuti`;b.setAttribute('aria-label',l);b.title=va?l+' (T). Maiusc T lo toglie':l+' (T)';
  // Negli ultimi 20 secondi i comandi restano visibili e al posto del titolo c'e' l'avviso.
  if(quasi&&D.open){titolo??=$('pn').textContent;$('pn').textContent='Il video sta per fermarsi';muovi()}else if(titolo!==null){$('pn').textContent=titolo;titolo=null}};
 const fermaT=()=>{clearInterval(battito);scade=0;disegnaT()};
 const timer=()=>{if(!scade){scade=Date.now()+minTimer()*6e4;battito=setInterval(()=>{if(Date.now()>=scade){fermaT();spegni()}else disegnaT()},250);lampo(minTimer()+' min')}
- else{scade+=12e4;if(scade-Date.now()>=12e5){fermaT();lampo('Timer tolto')}else lampo('+2 min')}disegnaT();muovi()};
+ else{scade+=12e4;if(scade-Date.now()>=12e5){fermaT();lampo('Tolto')}else lampo('+2 min')}disegnaT();muovi()};
 const spegni=()=>{const me=P;if(!me)return;if(!me.finito)segna(me);salva();menu(false);giro++;clearTimeout(me.att);clearTimeout(me.muta);clearInterval(me.giro);St.classList.remove('tocca');me.ferma=true;try{me.pause?.()}catch(e){}
  // Prima il nero sale sul video fermo, poi il video si toglie del tutto.
  const g=giro;setTimeout(()=>{if(P!==me||giro!==g)return;me.fine?.();me.fine=no;$('vid').innerHTML='';St.classList.remove('ferma')},1600);
  const v={...me.v,da:Math.max(0,Math.floor(me.pos??me.v.da??me.v.s))},no=()=>{};
  Object.assign(me,{play:()=>avvia(v,me.nat),pause:no,ora:()=>v.da,vai:n=>{v.da=Math.floor(n)},zitto:no,volume:no,setQ:no,sentoMuto:null,notte:true,visto:true});C.classList.add('notte');
- stato(false);au?.pause();velo('Timer finito: il video è fermo e lo standby può partire.','Riprendi')};
+ stato(false);au?.pause();velo('Sleep: il video è fermo e lo standby può partire.','Riprendi')};
 const comando=k=>{if(!P)return;
  if(k==='timer')return timer();
- if(k==='tstop'){if(scade){fermaT();lampo('Timer tolto');muovi()}return}
+ if(k==='tstop'){if(scade){fermaT();lampo('Tolto');muovi()}return}
  if(k==='fs')return intero();
  if(!P.play)return;
  if(k==='nat'){const v={...P.v,da:Math.max(0,Math.floor(P.ora()))};return avvia(v,!P.nat)}
