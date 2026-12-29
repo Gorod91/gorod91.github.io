@@ -102,6 +102,9 @@ header .in{position:relative;z-index:1;padding-block:16px 84px}
 header h1{font-size:clamp(32px,5vw,46px);max-width:13ch}
 header p{max-width:30ch;margin-top:12px;color:var(--soft)}
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.back[hidden]{display:none}
+.su{position:fixed;inset:0 0 auto;z-index:5;padding-top:env(safe-area-inset-top);background:var(--deep);border-bottom:1px solid var(--line)}
+.su .in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:52px}.su a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:52px;font-weight:600}.su svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.su span{overflow:hidden;color:var(--soft);white-space:nowrap;text-overflow:ellipsis}html:has(.su:not([hidden])){scroll-padding-top:calc(64px + env(safe-area-inset-top))}
 .race{display:inline-flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;border:0}
 .race button{min-height:44px;padding:0 18px;font:600 16px Figtree,system-ui,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:var(--r);cursor:pointer}
 .race button:hover{border-color:var(--hot)}
@@ -113,6 +116,7 @@ header p{max-width:30ch;margin-top:12px;color:var(--soft)}
 <p id="sub">Scegli un torneo. Nessun risultato, e i giocatori restano nascosti finché non li riveli tu.</p>
 <fieldset class="race" aria-label="Tema"><button type="button" id="r-terran" data-r="terran">Terran</button><button type="button" id="r-zerg" data-r="zerg">Zerg</button><button type="button" id="r-protoss" data-r="protoss">Protoss</button></fieldset></div>
 </header>
+<nav class="su" id="su" aria-label="Torna ai tornei" hidden><div class="in"><a href="#tornei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tutti i tornei</a><span id="su-t" aria-hidden="true"></span></div></nav>
 
 <style>
 section{background:var(--card);border:1px solid var(--line);border-radius:var(--rc);padding:clamp(18px,3vw,30px);margin-bottom:20px}
@@ -247,12 +251,15 @@ ${g.completo?`<p class="note"><a class="tutto" data-m="${intera(g,i)}" href="${s
 }
 const cur=()=>{const h=location.hash.slice(1);return list.find(t=>t.id===h||t.ex?.includes(h))};
 function show(top){
- const t=cur();$('back').hidden=!t;
+ const t=cur();$('back').hidden=!t;if(!t)$('su').hidden=true;$('su-t').textContent=t?t.nome:'';
  $('ttl').textContent=t?t.nome:'VOD SC2 senza spoiler';
  $('sub').textContent=t?range(t)+'. Guarda le partite nell’ordine in cui le trovi.':'Scegli un torneo. Nessun risultato, e i giocatori restano nascosti finché non li riveli tu.';
  t?one(t):home();if(top)scrollTo(0,0);
 }
 addEventListener('hashchange',()=>show(true));
+// La barra in alto compare quando il link "Tutti i tornei" dell'intestazione esce dallo schermo.
+const barraSu=()=>{$('su').hidden=$('back').hidden||$('back').getBoundingClientRect().bottom>0};
+addEventListener('scroll',barraSu,{passive:true});addEventListener('resize',barraSu);
 box.addEventListener('click',e=>{const b=e.target.closest('.rev');if(!b)return;const w=$('w-'+b.dataset.id),on=!w.textContent;
  w.innerHTML=on?sfida(names(b.dataset.c),' vs ','vs'):'';b.textContent=on?'Nascondi giocatori':'Mostra giocatori';b.setAttribute('aria-expanded',on)});
 // Aprire un link lo segna come aperto; la casella resta modificabile a mano.
