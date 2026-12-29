@@ -27,7 +27,7 @@ button{font:inherit}
 .b:disabled{opacity:.5;cursor:default}
 .av{display:block;object-fit:cover;border-radius:var(--rc)}
 .av.sim{flex:none;display:block;position:relative;overflow:hidden;background:radial-gradient(circle,var(--s1),#0b0f16 110%) padding-box}.sim.terran{--s1:#23456b}.sim.zerg{--s1:#4a2367}.sim.protoss{--s1:#5a4a1c}
-.sim img{display:block;position:absolute;top:50%;left:50%;max-width:none;width:112%;height:112%;transform:translate(-50%,-50%);-webkit-mask:var(--sg) center/100% 100%;mask:var(--sg) center/100% 100%}.sim img.no{width:100%;height:100%;-webkit-mask:none;mask:none}
+.sim img{display:block;position:absolute;top:50%;left:50%;max-width:none;width:112%;height:112%;transform:translate(-50%,-50%);-webkit-mask:var(--sg) center/100% 100%;mask:var(--sg) center/100% 100%}.tag img:not(.no){height:auto;transform:none;object-fit:fill;-webkit-mask:none;mask:none}.sim img.no{width:100%;height:100%;-webkit-mask:none;mask:none}
 /* Scelta del profilo */
 #chi{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:32px;padding:32px 16px;text-align:center;background:var(--deep)}
 #chi h1{font-size:clamp(30px,6vw,46px)}
@@ -220,7 +220,7 @@ footer p+p{margin-top:10px}
 footer{background:var(--deep);color:var(--soft);padding-block:28px}
 </style>
 <main class="in" id="list"><p class="note" style="padding-block:28px">Carico i tornei…</p></main>
-<footer><div class="in"><p>I video si aprono qui senza mostrare durata e tempo rimanente. Se passi a YouTube o Twitch, evita commenti, titoli e video consigliati: possono anticipare l’esito.</p><p>Il livello dei tornei è quello di Liquipedia: S è il massimo, poi A, B e C.</p><p>I simboli di Terran, Zerg e Protoss e i personaggi nelle immagini dei profili sono di Blizzard Entertainment, Inc. StarCraft® è un marchio registrato di Blizzard Entertainment, Inc. negli Stati Uniti e/o in altri paesi. Questo è un sito amatoriale, non affiliato a Blizzard.</p><p id="sync">I tuoi link aperti sono salvati in questo browser.</p></div></footer>
+<footer><div class="in"><p>I video si aprono qui senza mostrare durata e tempo rimanente. Se passi a YouTube o Twitch, evita commenti, titoli e video consigliati: possono anticipare l’esito.</p><p>Il livello dei tornei è quello di Liquipedia: S è il massimo, poi A, B e C.</p><p>I simboli di Terran, Zerg e Protoss e le illustrazioni nelle immagini dei profili sono di Blizzard Entertainment, Inc. StarCraft® è un marchio registrato di Blizzard Entertainment, Inc. negli Stati Uniti e/o in altri paesi. Questo è un sito amatoriale, non affiliato a Blizzard.</p><p id="sync">I tuoi link aperti sono salvati in questo browser.</p></div></footer>
 </div>
 <dialog id="play" aria-labelledby="pn"><div id="cine">
 <div id="stage"><div id="vid"></div><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Riproduci</button></div></div>
@@ -284,10 +284,16 @@ const LG={raynor:['Jim Raynor','terran','blt998dd9afaacbca3f/696452deb0cf6f853c2
 const lg=k=>{const[,r,f,l,x,y]=LG[k];return`src="${BZ+f.replace('@','blt91b7ae8a446d22ed/696464eb2575e13a77416517/game_mode_coop.webp')}?crop=${l},${l},x${x},y${y}&width=256&format=webp" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='icona-${r}.webp'"`};
 // Simbolo della razza su fondo scuro, senza il cerchio (maschere sagoma-*.svg).
 const sim=k=>{const r=k.slice(8);return`<span class="av sim ${r}"><img style="--sg:url(sagoma-${r}.svg)" src="${BZ+RZ[r[0].toUpperCase()][1]}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.className='no';this.src='icona-${r}.webp'"></span>`};
+// Illustrazioni dalle notizie di Blizzard (premi dei War Chest): quel server non ritaglia, quindi lo fa la pagina. [nome, razza, file, lato, x, y, larghezza del file].
+const BN='https://bnetcmsus-a.akamaihd.net/cms/',FU='page_media/CLXSQ3ISQ6F71502862683822.jpg',CA='page_media/TAVGM43N9IBQ1565312140179.jpg';
+const AR={'fumetto-ombra':['Fumetto: volto nell’ombra','terran',FU,172,132,130,1200],'fumetto-infestato':['Fumetto: infestato','zerg',FU,172,387,130,1200],'fumetto-argento':['Fumetto: Protoss d’argento','protoss',FU,172,897,130,1200],'fumetto-oro':['Fumetto: Protoss dorato','protoss',FU,172,387,385,1200],'fumetto-fantasma':['Fumetto: agente','terran',FU,172,642,385,1200],'fumetto-zanne':['Fumetto: zanne','zerg',FU,172,897,385,1200],
+ 'carbone-bestia':['Carboncino: bestia corazzata','zerg',CA,182,70,43,787],'carbone-agente':['Carboncino: agente','terran',CA,182,303,138,787],'carbone-guerriero':['Carboncino: guerriero','protoss',CA,182,534,233,787],zelota:['Dipinto: lame verdi','protoss','blog_header/GGGC3QWU92PO1367527724569.jpg',190,190,5,600]};
+Object.assign(LG,{simmetria:['Dipinto: simmetria Protoss','protoss','blt473deae5091f7c5b/69646f14d855f057265d765a/media_gallery_5.webp',700,350,44],incendio:['Dipinto: Marine nell’incendio','terran','blt0c06ce479ab7a95b/6964695cf4fa3f2f9e01a331/media_gallery_1.webp',560,330,60]});
+const ar=k=>{const[,r,f,l,x,y,w]=AR[k],p=n=>(n/l*100).toFixed(2)+'%';return`<span class="av sim tag"><img style="width:${p(w)};left:-${p(x)};top:-${p(y)}" src="${BN+f}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.removeAttribute('style');this.className='no';this.src='icona-${r}.webp'"></span>`};
 const IC={terran:1,zerg:1,protoss:1};
-const AV=[['terran','Nucleo d’acciaio'],['zerg','Spirale organica'],['protoss','Cristalli']].flatMap(a=>[['simbolo-'+a[0],'Simbolo '+cap(a[0])],...Object.keys(LG).filter(k=>LG[k][1]===a[0]).map(k=>[k,LG[k][0]]),a]);
+const AV=[['terran','Nucleo d’acciaio'],['zerg','Spirale organica'],['protoss','Cristalli']].flatMap(a=>[['simbolo-'+a[0],'Simbolo '+cap(a[0])],...Object.keys(LG).filter(k=>LG[k][1]===a[0]&&!/^(simmetria|incendio)$/.test(k)).map(k=>[k,LG[k][0]]),a]).concat(Object.keys(AR).map(k=>[k,AR[k][0]]),['simmetria','incendio'].map(k=>[k,LG[k][0]]));
 const chi=p=>AV.some(a=>a[0]===p.immagine)?p.immagine:IC[p.razza]?p.razza:'protoss';
-const av=k=>k.startsWith('simbolo-')?sim(k):`<img class="av" ${LG[k]?lg(k):`src="icona-${k}.webp"`} width="128" height="128" alt="">`;
+const av=k=>k.startsWith('simbolo-')?sim(k):AR[k]?ar(k):`<img class="av" ${LG[k]?lg(k):`src="icona-${k}.webp"`} width="128" height="128" alt="">`;
 const griglia=k=>`<fieldset class="im"><legend>Immagine</legend>${AV.map(a=>`<label title="${a[1]}"><input type="radio" name="im" value="${a[0]}" aria-label="${a[1]}"${a[0]===k?' checked':''}>${av(a[0])}</label>`).join('')}</fieldset>`;
 const razza=z=>{if(!IC[z])return;root.dataset.race=z;paint();store.set('sc2-razza-ultima',z)};
 function entra(p){io=p;fresco=0;if(p.id)store.set('vod-profilo',p);seen=store.get('vod-visti-'+(p.id||'locale'))||{};riunisci(seen);razza(p.razza);$('io').innerHTML=av(chi(p))+'<span>'+esc(p.nome)+'</span>';$('chi').hidden=true;$('app').hidden=false;scrollTo(0,0);if(list.length)show();sync()}

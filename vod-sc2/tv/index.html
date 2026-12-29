@@ -41,7 +41,7 @@ header>*{position:relative}header .t{flex:1}
 header h1{font-size:2.9rem}header p{margin-top:.3rem;color:var(--soft)}
 .ps .sim{width:100%;aspect-ratio:1;margin-bottom:.8rem;border-radius:.5rem}#io .sim{width:2.6rem;height:2.6rem;border-radius:.4rem}
 .av.sim{flex:none;display:block;position:relative;overflow:hidden;background:radial-gradient(circle,var(--s1),#0b0f16 110%) padding-box}.sim.terran{--s1:#23456b}.sim.zerg{--s1:#4a2367}.sim.protoss{--s1:#5a4a1c}
-#app .sim img,#chi .sim img{position:absolute;top:50%;left:50%;max-width:none;width:112%;height:112%;transform:translate(-50%,-50%);aspect-ratio:auto;margin:0;border-radius:0;-webkit-mask:var(--sg) center/100% 100%;mask:var(--sg) center/100% 100%}#app .sim img.no,#chi .sim img.no{width:100%;height:100%;-webkit-mask:none;mask:none}
+#app .sim img,#chi .sim img{position:absolute;top:50%;left:50%;max-width:none;width:112%;height:112%;transform:translate(-50%,-50%);aspect-ratio:auto;margin:0;border-radius:0;-webkit-mask:var(--sg) center/100% 100%;mask:var(--sg) center/100% 100%}#app .tag img:not(.no),#chi .tag img:not(.no){height:auto;transform:none;object-fit:fill;-webkit-mask:none;mask:none}#app .sim img.no,#chi .sim img.no{width:100%;height:100%;-webkit-mask:none;mask:none}
 #io img{width:2.6rem;height:2.6rem;border-radius:.4rem;object-fit:cover}
 #io{padding:0 1.4rem 0 .6rem}
 main{overflow:hidden}
@@ -172,7 +172,13 @@ const LG={raynor:['Jim Raynor','terran','blt998dd9afaacbca3f/696452deb0cf6f853c2
 const lg=k=>{const[,r,f,l,x,y]=LG[k];return`src="${BZ+f.replace('@','blt91b7ae8a446d22ed/696464eb2575e13a77416517/game_mode_coop.webp')}?crop=${l},${l},x${x},y${y}&width=256&format=webp" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='../icona-${r}.webp'"`};
 // Simbolo della razza su fondo scuro, senza il cerchio (maschere sagoma-*.svg).
 const sim=k=>{const r=k.slice(8);return`<span class="av sim ${r}"><img style="--sg:url(../sagoma-${r}.svg)" src="${BZ+RZ[r[0].toUpperCase()][1]}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.className='no';this.src='../icona-${r}.webp'"></span>`};
-const IC={terran:1,zerg:1,protoss:1},chi=p=>IC[p.immagine]||LG[p.immagine]||/^simbolo-(terran|zerg|protoss)$/.test(p.immagine)?p.immagine:IC[p.razza]?p.razza:'protoss',av=k=>k.startsWith('simbolo-')?sim(k):LG[k]?`<img ${lg(k)} alt="">`:`<img src="../icona-${k}.webp" alt="">`;
+// Illustrazioni dalle notizie di Blizzard (premi dei War Chest): quel server non ritaglia, quindi lo fa la pagina. [nome, razza, file, lato, x, y, larghezza del file].
+const BN='https://bnetcmsus-a.akamaihd.net/cms/',FU='page_media/CLXSQ3ISQ6F71502862683822.jpg',CA='page_media/TAVGM43N9IBQ1565312140179.jpg';
+const AR={'fumetto-ombra':['Fumetto: volto nell’ombra','terran',FU,172,132,130,1200],'fumetto-infestato':['Fumetto: infestato','zerg',FU,172,387,130,1200],'fumetto-argento':['Fumetto: Protoss d’argento','protoss',FU,172,897,130,1200],'fumetto-oro':['Fumetto: Protoss dorato','protoss',FU,172,387,385,1200],'fumetto-fantasma':['Fumetto: agente','terran',FU,172,642,385,1200],'fumetto-zanne':['Fumetto: zanne','zerg',FU,172,897,385,1200],
+ 'carbone-bestia':['Carboncino: bestia corazzata','zerg',CA,182,70,43,787],'carbone-agente':['Carboncino: agente','terran',CA,182,303,138,787],'carbone-guerriero':['Carboncino: guerriero','protoss',CA,182,534,233,787],zelota:['Dipinto: lame verdi','protoss','blog_header/GGGC3QWU92PO1367527724569.jpg',190,190,5,600]};
+Object.assign(LG,{simmetria:['Dipinto: simmetria Protoss','protoss','blt473deae5091f7c5b/69646f14d855f057265d765a/media_gallery_5.webp',700,350,44],incendio:['Dipinto: Marine nell’incendio','terran','blt0c06ce479ab7a95b/6964695cf4fa3f2f9e01a331/media_gallery_1.webp',560,330,60]});
+const ar=k=>{const[,r,f,l,x,y,w]=AR[k],p=n=>(n/l*100).toFixed(2)+'%';return`<span class="av sim tag"><img style="width:${p(w)};left:-${p(x)};top:-${p(y)}" src="${BN+f}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.removeAttribute('style');this.className='no';this.src='../icona-${r}.webp'"></span>`};
+const IC={terran:1,zerg:1,protoss:1},chi=p=>IC[p.immagine]||AR[p.immagine]||LG[p.immagine]||/^simbolo-(terran|zerg|protoss)$/.test(p.immagine)?p.immagine:IC[p.razza]?p.razza:'protoss',av=k=>k.startsWith('simbolo-')?sim(k):AR[k]?ar(k):LG[k]?`<img ${lg(k)} alt="">`:`<img src="../icona-${k}.webp" alt="">`;
 
 // ---- Disegni dei tasti
 const IK={play:'<path class="f" d="M7 4.5v15l12.5-7.5z"/>',pausa:'<path class="f" d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/>',indietro:'<path d="M15 5l-7 7 7 7"/>',prec:'<path d="M6 5.5v13"/><path class="f" d="M19 5v14L8.5 12z"/>',succ:'<path d="M18 5.5v13"/><path class="f" d="M5 5v14l10.5-7z"/>'};
