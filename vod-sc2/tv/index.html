@@ -53,7 +53,8 @@ main{overflow:hidden}
 .to .bar{grid-column:1/-1;height:.45rem;margin-top:.5rem;border-radius:.3rem;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--hot)}
 .to.cont{grid-column:1/-1;grid-template-columns:auto 1fr auto;align-items:center}.to.cont svg.k{width:3rem;height:3rem;color:var(--hot)}
 
-.due-c{height:100%;display:grid;grid-template-columns:28rem 1fr}
+.tor{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}.tor>.to{margin:.6rem 5rem .4rem}
+.due-c{grid-row:2;min-height:0;height:100%;display:grid;grid-template-columns:28rem 1fr}
 #giorni{padding-right:1rem}#giorni button{display:block;width:100%;padding:.8rem 1.2rem;margin-bottom:.5rem}
 #giorni b{display:block;font-weight:600;font-size:1.5rem}#giorni small{color:var(--soft);font-size:1.3rem}
 #giorni [aria-current=true]{background:var(--card)}#giorni [aria-current=true] b{color:var(--hot)}
@@ -78,7 +79,7 @@ main{overflow:hidden}
 .bk{height:100%;display:grid;grid-template-rows:1fr auto}.bh{display:flex;align-items:center;gap:1.6rem;margin-bottom:1rem;color:var(--soft)}
 .bk h3{margin:.2rem 0 .8rem;font-size:1.9rem}.ck{position:relative;margin-bottom:2.2rem}.ck h4{position:absolute;top:0;margin:0;color:var(--soft);font-weight:400;font-size:1.35rem}.ck>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--line);stroke-width:.14}
 .cx{position:absolute;display:grid;grid-template-columns:2.7rem minmax(0,1fr);width:15.8rem;height:6.1rem;background:var(--card);overflow:hidden}.cx.cx{border-color:var(--line)}
-.cx.senza{border-style:dashed}.cx.pross{border-color:color-mix(in srgb,var(--hot) 55%,var(--card))}.cx.fonte,.cx.qui{border-color:var(--moon)}.cx.cx:focus{border-color:var(--hot);border-style:solid}
+.cx.senza{border-style:dashed}.cx.pross{border-color:color-mix(in srgb,var(--hot) 55%,var(--card))}.cx.ripr{border-color:var(--hot)}.cx.ripr .le.le{background:var(--hot);color:var(--on)}.cx.ripr .le::after{content:"";margin-top:-1rem;border:solid transparent;border-width:.55rem 0 .55rem .9rem;border-left-color:currentColor}.cx.fonte,.cx.qui{border-color:var(--moon)}.cx.cx:focus{border-color:var(--hot);border-style:solid}
 .cx .le{display:grid;place-items:center;background:color-mix(in srgb,var(--line) 50%,transparent);font-weight:600;font-size:1.5rem}.cx.vista .le{color:var(--hot)}
 .cx .no{display:grid;grid-template-rows:1fr 1fr}.cx .ri{display:flex;align-items:center;padding-left:.7rem;color:var(--soft);font-size:1.4rem;white-space:nowrap;overflow:hidden}.cx .ri+.ri{border-top:.1rem solid var(--line)}
 .cx .pl{color:var(--moon);gap:.5rem}.cx .pl>span{overflow:hidden;text-overflow:ellipsis}.cx .pl img{width:1.5rem;height:1.5rem}.cx .vince{background:color-mix(in srgb,var(--moon) 20%,transparent)}.cx .perde{opacity:.7}.cx .perde .pl{color:var(--soft)}
@@ -178,22 +179,27 @@ const indietro=()=>history.back();
 function mostra(s){dovesono=s;if(!list.length||!io)return;const t=s.v!=='home'&&torneo();$('su').hidden=!t;$('app-get').hidden=!!t||!!APP||!/Android/.test(navigator.userAgent);$('su').innerHTML=ic('indietro')+(s.v==='b'?'Partite':'Tornei');$('guida').hidden=s.v==='b';
  $('ttl').textContent=t?t.nome+(s.v==='b'?' · Bracket':''):'VOD SC2 senza spoiler';$('sub').textContent=t?periodo(t):'Scegli un torneo. I giocatori restano nascosti finché non li riveli tu.';
  if(t&&s.v==='b'){if(!casella||!trovaB(t,casella)){const n=prossimo(t).m;casella=(tutteB(t).find(x=>x.m===n?.id)||tutteB(t)[0]).k}disegnaB(t);return metti(perId('x'+casella))}
- if(t){const daB=box.querySelector('.bk')&&ultimoTorneo===t.id;if(!daB)casella=null;ultimoTorneo=t.id;giorno=prossimo(t).g;disegnaT(t);metti(daB&&perId('br')||box.querySelector('.next .pa')||box.querySelector('.pa'))}
+ if(t){const daB=box.querySelector('.bk')&&ultimoTorneo===t.id;if(!daB)casella=null;ultimoTorneo=t.id;giorno=prossimo(t).g;disegnaT(t);metti(daB&&perId('br')||perId('continua')||box.querySelector('.next .pa')||box.querySelector('.pa'))}
  else{disegnaH();metti([...box.querySelectorAll('.to')].find(b=>b.dataset.t===ultimoTorneo&&!b.dataset.m)||box.querySelector('.to'))}}
 // Ridisegna dopo una sincronizzazione o un video, tenendo il fuoco dov'era.
 function aggiorna(){if(!io||!list.length||$('app').hidden)return;const a=document.activeElement,k=a?.dataset?.id,y=[...box.querySelectorAll('.scorre')].map(e=>e.scrollTop);const t=dovesono.v!=='home'&&torneo();t?dovesono.v==='b'?disegnaB(t):disegnaT(t):disegnaH();
- box.querySelectorAll('.scorre').forEach((e,i)=>e.scrollTop=y[i]||0);if(k)metti(perId(k)||box.querySelector('[data-f]'));else if(!a||a===document.body)metti(box.querySelector('[data-f]'))}
+ box.querySelectorAll('.scorre').forEach((e,i)=>e.scrollTop=y[i]||0);if(k)metti(perId(k)||box.querySelector('.next .pa')||box.querySelector('[data-f]'));else if(!a||a===document.body)metti(box.querySelector('[data-f]'))}
 const perId=k=>[...box.querySelectorAll('[data-id]')].find(e=>e.dataset.id===k);
 const partite=t=>t.giorni.flatMap((g,i)=>g.partite.map(m=>({m,g:i})));
-// Una sola partita in evidenza: l'ultima lasciata a meta', altrimenti la prima da vedere.
-const prossimo=t=>{const p=partite(t),u=p.filter(x=>is(t.id,x.m.id)).sort((a,b)=>lasciato(t.id,b.m).o-lasciato(t.id,a.m).o)[0];return u&&ameta(t.id,u.m)?u:p.find(x=>!is(t.id,x.m.id))||{g:0}};
+// L'ultimo video guardato in questo torneo, se e' rimasto a meta'. Le spunte messe a mano e i video aperti per meno di un minuto non contano.
+const daRipr=t=>{const c=partite(t).map(x=>({...x,x:lasciato(t.id,x.m)})).filter(y=>y.x&&visto(t.id,y.x.k,y.x.url)).sort((a,b)=>b.x.o-a.x.o)[0];return c&&ameta(t.id,c.m)?c:null};
+const carta=(t,c,sotto)=>`<button type="button" data-f class="to cont" data-id="continua" data-t="${esc(t.id)}" data-m="${esc(c.m.id)}" data-k="${esc(c.x.k)}">${ic('play')}<div><h2>Riprendi: ${esc(c.m.fase)}</h2><span class="s">${esc(sotto)}${c.x.cast?' · Cast: '+esc(c.x.cast):''}</span></div><span class="s">${visto(t.id,c.x.k,c.x.url)}</span></button>`;
+// Una sola partita in evidenza (tasto in alto, riga e bracket): l'ultima guardata se e' a meta', altrimenti la prima da vedere.
+const prossimo=t=>{return daRipr(t)||partite(t).find(x=>!is(t.id,x.m.id))||{g:0}};
 function disegnaH(){const oggi=new Date().toLocaleDateString('sv-SE');
  const c=list.flatMap(t=>partite(t).map(x=>({t,m:x.m,x:ameta(t.id,x.m)})).filter(y=>y.x)).sort((a,b)=>b.x.o-a.x.o)[0];
- box.innerHTML=`<div class="scorre"><div class="gr">${APP?.versione?'<button type="button" data-f class="to cont" data-id="prova4k">'+ic('play')+'<div><h2>Prova 4K</h2><span class="s">Un vecchio video di Lowko, per vedere se il 4K è fluido</span></div></button>':''}${c?`<button type="button" data-f class="to cont" data-id="continua" data-t="${esc(c.t.id)}" data-m="${esc(c.m.id)}" data-k="${esc(c.x.k)}">${ic('play')}<div><h2>Riprendi: ${esc(c.m.fase)}</h2><span class="s">${esc(c.t.nome)}${c.x.cast?' · Cast: '+esc(c.x.cast):''}</span></div><span class="s">${visto(c.t.id,c.x.k,c.x.url)}</span></button>`:''}${[...list].sort((a,b)=>b.fine.localeCompare(a.fine)).map(t=>{const p=partite(t),n=p.filter(x=>is(t.id,x.m.id)).length;
+ box.innerHTML=`<div class="scorre"><div class="gr">${APP?.versione?'<button type="button" data-f class="to cont" data-id="prova4k">'+ic('play')+'<div><h2>Prova 4K</h2><span class="s">Un vecchio video di Lowko, per vedere se il 4K è fluido</span></div></button>':''}${c?carta(c.t,c,c.t.nome):''}${[...list].sort((a,b)=>b.fine.localeCompare(a.fine)).map(t=>{const p=partite(t),n=p.filter(x=>is(t.id,x.m.id)).length;
  return`<button type="button" data-f class="to${t.livello==='S'?' top':''}" data-id="${esc(t.id)}" data-t="${esc(t.id)}"><h2>${esc(t.nome)}</h2><span class="s">${n} di ${p.length} viste</span><span class="s d">${t.fine>=oggi?'In corso · ':''}${esc(periodo(t))}</span><span class="pr">${[t.tipo,LV[t.livello]?'Livello '+t.livello:'',t.premio?'Montepremi '+t.premio:''].filter(Boolean).map(esc).join(' · ')||'&nbsp;'}</span><div class="bar"><i style="width:${p.length?n/p.length*100:0}%"></i></div></button>`}).join('')}</div></div>`}
 const chiave=(g,i)=>'_c'+(g.c??i);
-function disegnaT(t){const nx=prossimo(t).m;
- box.innerHTML=`<div class="due-c"><div class="scorre" id="giorni">${t.bracket?'<button type="button" data-f data-id="br" data-b="1"><b>Bracket</b><small>Tutte le partite in uno schema</small></button>':''}${t.giorni.map((g,i)=>{const n=g.partite.filter(m=>is(t.id,m.id)).length;return`<button type="button" data-f data-id="g${i}" data-g="${i}" aria-current="${i===giorno}"><b>${esc(g.titolo)}</b><small>${esc(cap(day(g.data,{weekday:'short',day:'numeric',month:'long'})))} · ${n} di ${g.partite.length} viste</small></button>`}).join('')}</div><div class="scorre" id="partite"></div></div>`;disegnaG(t,nx)}
+// Togliendo una spunta "Riprendi" sparisce ma tiene il posto: niente si deve spostare.
+let posto=false;
+function disegnaT(t){const nx=prossimo(t).m,u=daRipr(t),era=posto&&box.querySelector('.tor>.to')?.innerHTML;
+ box.innerHTML=`<div class="tor">${u?carta(t,u,t.giorni[u.g].titolo):era?`<button type="button" class="to cont" disabled style="visibility:hidden;border:.2rem solid transparent">${era}</button>`:''}<div class="due-c"><div class="scorre" id="giorni">${t.bracket?'<button type="button" data-f data-id="br" data-b="1"><b>Bracket</b><small>Tutte le partite in uno schema</small></button>':''}${t.giorni.map((g,i)=>{const n=g.partite.filter(m=>is(t.id,m.id)).length;return`<button type="button" data-f data-id="g${i}" data-g="${i}" aria-current="${i===giorno}"><b>${esc(g.titolo)}</b><small>${esc(cap(day(g.data,{weekday:'short',day:'numeric',month:'long'})))} · ${n} di ${g.partite.length} viste</small></button>`}).join('')}</div><div class="scorre" id="partite"></div></div></div>`;disegnaG(t,nx)}
 function disegnaG(t,nx=prossimo(t).m){const g=t.giorni[giorno],lt={};if(t.bracket)tutteB(t).forEach(x=>{if(x.m)lt[x.m]=x.l});
  $('partite').innerHTML=g.partite.map(m=>{const bo=/^Al meglio di (\d+)/.exec(m.info)?.[1],x=bo?'':m.info.split(' · ').filter(y=>!/^(Twitch|YouTube)$/.test(y)).join(' · '),v=is(t.id,m.id),p=visto(t.id,m.id,m.url),su=is(t.id,'_n'+m.id);
   return`<div class="pt${v?' vista':''}${m===nx?' next':''}"><button type="button" data-f class="pa" data-id="p${esc(m.id)}" data-m="${esc(m.id)}">${ic('play')}<span><b>${lt[m.id]?`<i class="lt">${esc(lt[m.id])}</i>`:''}${esc(m.fase)}</b><small${/^Visti /.test(p)?' class="in"':''}>${esc([p,m.chi?x:'',m.cast?'Cast: '+m.cast:''].filter(Boolean).join(' · '))}</small></span><span class="bo">${bo?'Bo'+bo:''}</span></button>${m.chi?`<button type="button" data-f class="gi" data-id="n${esc(m.id)}" data-n="${esc(m.id)}" aria-expanded="${su}">${su?sfida(names(m.chi),' vs '):'Mostra giocatori'}</button>`:`<span class="gi">${esc(x)}</span>`}<button type="button" data-f class="vi" data-id="v${esc(m.id)}" data-v="${esc(m.id)}" aria-pressed="${v}">Vista</button>${m.alt?.length?`<div class="alt"><span>Anche con</span>${sorg(m).filter(y=>y.cast).map(y=>{const q=visto(t.id,y.k,y.url);return`<button type="button" data-f class="b${ameta(t.id,m)?.k===y.k?' qui':''}" data-id="${esc(y.k)}" data-a="${esc(m.id)}" data-k="${esc(y.k)}">${/^Visti /.test(q)?'Riprendi ':''}${esc(y.cast)}</button>`}).join('')}</div>`:''}</div>`}).join('')
@@ -213,11 +219,11 @@ const disegnaBtieni=t=>{const y=box.querySelector('.scorre').scrollTop;disegnaB(
 const nomiB=(t,x)=>{const w=vinta(t,x),su=scoB(t,x),n=names(x.chi).split(' vs ');return[x.a,x.b].map((y,i)=>{const no=su||y.n&&vis(t);return`<span class="ri${w>=0&&no?w===i?' vince':' perde':''}">${su?pl(n[i]):y.n?vis(t)?pl(names(y.n)):'Partecipante':`${y.v?'Vincente':'Perdente'} ${trovaB(t,y.v||y.p).l}`}</span>`}).join('')};
 // Misure in rem: cinque colonne riempiono la larghezza.
 const BW=15.8,BG=1.7,BP=7,BH=6.1,BT=2.4;
-function disegnaB(t){const nx=prossimo(t).m,cop=t.bracket.coperto;
+function disegnaB(t){const nx=prossimo(t).m,rip=daRipr(t)?.m.id,cop=t.bracket.coperto;
  box.innerHTML=`<div class="bk"><div class="scorre">${cop?`<div class="bh"><button type="button" class="b" data-f data-id="be" data-e="1">${vis(t)?'Copri':'Mostra'} i partecipanti</button>${vis(t)?'':`<span>${esc(cop)}</span>`}</div>`:''}${t.bracket.parti.map(q=>{const pos={};let alto=0,fili='',h='';
   q.c.forEach((c,i)=>{const x=i*(BW+BG);h+=`<h4 style="left:${x}rem">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const da=[m.a.v,m.b.v].filter(k=>k&&pos[k]),y=da.length?da.reduce((n,k)=>n+pos[k].y,0)/da.length:BT+j*BP;pos[m.k]={x,y};alto=Math.max(alto,y+BH);
    da.forEach(k=>{const o=pos[k];fili+=`<path d="M${o.x+BW} ${o.y+BH/2}H${x-BG/2}V${y+BH/2}H${x}"/>`});
-   h+=`<button type="button" data-f class="cx${m.m&&is(t.id,m.m)?' vista':''}${m.m&&m.m===nx?.id?' pross':''}${m.m?'':' senza'}" data-id="x${esc(m.k)}" data-x="${esc(m.k)}" style="left:${x}rem;top:${y}rem"><span class="le">${esc(m.l)}</span><span class="no">${nomiB(t,m)}</span></button>`})});
+   h+=`<button type="button" data-f class="cx${m.m&&is(t.id,m.m)?' vista':''}${m.m&&m.m===nx?.id?' pross':''}${m.m&&m.m===rip?' ripr':''}${m.m?'':' senza'}" data-id="x${esc(m.k)}" data-x="${esc(m.k)}" style="left:${x}rem;top:${y}rem"><span class="le">${esc(m.l)}</span><span class="no">${nomiB(t,m)}</span></button>`})});
   const w=q.c.length*(BW+BG)-BG;return`${q.t?`<h3>${esc(q.t)}</h3>`:''}<div class="ck" style="width:${w}rem;height:${alto}rem"><svg viewBox="0 0 ${w} ${alto}" aria-hidden="true">${fili}</svg>${h}</div>`}).join('')}</div><div id="az"></div></div>`;
  barraB(t)}
 // Sotto il bracket: di che partita si tratta e cosa si puo' fare. OK su una casella porta qui.
@@ -238,11 +244,12 @@ box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)
  if(d.e){segno(t.id,'_e',!is(t.id,'_e'));return aggiorna()}
  if(d.x){if(dovesono.v==='b'){casella=d.x;barraB(t);return metti($('az').querySelector('[data-f]'))}}
  if(d.az){const x=trovaB(t,casella);if(d.az==='g'){const m=partite(t).find(y=>y.m.id===x.m).m;return guarda(t,m,false,ameta(t.id,m)?.k)}segno(t.id,kB(x),!scoB(t,x));disegnaBtieni(t);return}
+ if(d.id==='continua'){const x=partite(t).find(y=>y.m.id===d.m);cambiaG(x.g);return guarda(t,x.m,false,d.k)}
  if(d.g)return cambiaG(+d.g);
  if(d.m)return guarda(t,g.partite.find(x=>x.id===d.m));
  if(d.a)return guarda(t,g.partite.find(x=>x.id===d.a),false,d.k);
  if(d.c)return guarda(t,{id:chiave(g,giorno),url:g.completo.url,fase:g.titolo+', giornata intera'},true);
- if(d.n||d.v){const k=d.n?'_n'+d.n:d.v;segno(t.id,k,!is(t.id,k));return aggiorna()}
+ if(d.n||d.v){const k=d.n?'_n'+d.n:d.v;segno(t.id,k,!is(t.id,k));posto=true;aggiorna();posto=false;return}
  if(d.x){const x=$('ex'),apri=x.dataset.x!==d.x||x.hidden;x.hidden=!apri;x.dataset.x=d.x;if(apri){x.innerHTML=d.x==='nota'?esc(g.nota):`<div class="cp">${g.coppie.map(y=>sfida(y,' – ')).join('')}</div>`;x.scrollIntoView({block:'nearest'})}}});
 $('su').onclick=indietro;$('app-get').onclick=()=>{location.href='app.apk'};$('io').onclick=()=>{store.del('vod-profilo');scegli()};
 async function scegli(){$('app').hidden=true;io=null;const c=$('chi');c.hidden=false;c.innerHTML='<p>Carico i profili…</p>';let ps;
@@ -262,7 +269,8 @@ function muoviF(d){const a=document.activeElement,tutti=visibili();if(!tutti.len
  // Dalla giornata si entra nella partita in evidenza, dalla partita si torna alla giornata aperta.
  if((a.dataset.g||a.dataset.b)&&d==='Right')return metti(box.querySelector('.next .pa')||box.querySelector('.pa'));
  if(d==='Left'&&a.closest('#partite')&&(a.matches('.pa')||a.dataset.id==='xc'||a.dataset.id==='xn'&&!perId('xc')))return metti(box.querySelector('[aria-current=true]'));
- if(d==='Down'&&a.closest('header'))return metti(dovesono.v==='b'?perId('be')||perId('x'+casella):box.querySelector('[aria-current=true]')||box.querySelector('[data-f]'));
+ if(d==='Down'&&a.dataset.id==='continua'&&dovesono.v==='t')return metti(box.querySelector('.next .pa')||box.querySelector('.pa'));
+ if(d==='Down'&&a.closest('header'))return metti(dovesono.v==='b'?perId('be')||perId('x'+casella):perId('continua')||box.querySelector('[aria-current=true]')||box.querySelector('[data-f]'));
  const r=a.getBoundingClientRect(),oriz=d==='Left'||d==='Right',seg=d==='Left'||d==='Up'?-1:1,col=a.closest('.scorre');let best=null,min=1e9;
  for(const e of tutti){if(e===a)continue;const q=e.getBoundingClientRect(),[a1,a2,b1,b2,q1,q2,s1,s2]=oriz?[r.left,r.right,r.top,r.bottom,q.left,q.right,q.top,q.bottom]:[r.top,r.bottom,r.left,r.right,q.top,q.bottom,q.left,q.right];
   const dist=seg>0?q1-a2:a1-q2;if(dist<-4)continue;const sovr=Math.min(b2,s2)-Math.max(b1,s1);if(oriz&&sovr<=0)continue;

@@ -192,6 +192,8 @@ li{grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"s f b" "g 
 .pips{display:inline-flex;gap:7px;padding:0 3px}.pips i{width:10px;height:10px;transform:rotate(45deg);border:1.5px solid var(--moon);opacity:.45}.pips .on{background:var(--moon);opacity:1}
 .top-s{padding:28px 24px 26px;border:2px solid var(--moon);background:color-mix(in srgb,var(--card) 55%,var(--line))}.top-s h2{font-size:clamp(28px,4.4vw,36px)}.top-s>span{color:var(--ink)}.top-s .pr{font-weight:600;font-size:18px;color:var(--moon)}.top-s .pips i{width:13px;height:13px}.top-s .pips{gap:9px}.top-s .bar{height:7px;background:color-mix(in srgb,var(--moon) 30%,var(--deep))}.top-s:hover{border-color:var(--hot);background:color-mix(in srgb,var(--card) 40%,var(--line))}
 .cont{grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px}.cont svg{grid-row:1/3;width:34px;height:34px;fill:var(--hot)}.cont h2{font-size:22px}@media(max-width:600px){.cont{padding:16px;column-gap:12px}.cont h2{font-size:19px;grid-column:2/-1}.cont .n{grid-area:2/3}}
+/* "Riprendi" dentro il torneo: togliendo una spunta sparisce ma tiene il posto, cosi' la pagina non si muove */
+#ripr .t{margin:4px 0 14px}#ripr.vuoto{visibility:hidden}
 /* Bracket compatto sopra l'elenco */
 .cb{margin:4px 0 10px;padding:0 0 22px}.cb summary{display:flex;align-items:center;gap:10px;min-height:44px;width:max-content;cursor:pointer;font:600 23px "Chakra Petch",Figtree,sans-serif;list-style:none}.cb summary::-webkit-details-marker{display:none}.cb summary::before{content:"";width:8px;height:8px;border:solid var(--hot);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);transition:transform .12s}.cb[open] summary::before{transform:rotate(45deg)}.cb summary:hover{color:var(--hot)}
 .bh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:4px 0 14px;color:var(--soft);font-size:15px}.bh .b{width:190px;min-height:38px;font-size:15px}
@@ -206,7 +208,7 @@ li{grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"s f b" "g 
 .cx .no>span{display:flex;align-items:center;white-space:nowrap;overflow:hidden}.cx .no>span+span{border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent)}.cx .da{color:var(--soft)}
 .cx .pl{color:var(--moon)}.cx .pl b{gap:4px}.cx .pl .ba{display:none}.cx .pl img{width:14px;height:14px}
 .cx .vince{margin-left:-5px;padding-left:5px;background:color-mix(in srgb,var(--moon) 20%,transparent)}.cx .vince .pl b{font-weight:700}.cx .perde .pl{color:var(--soft);opacity:.8}
-.cx.pross{border-color:var(--hot)}.cx.fonte{border-color:var(--moon)}.cx.qui,.cx.arriva{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.cx.pross,.cx.ripr{border-color:var(--hot)}.cx.ripr{box-shadow:0 0 0 1px var(--hot)}.cx.ripr .le{background:var(--hot);color:var(--on)}.cx.ripr button.le:hover{filter:brightness(1.15)}.cx.ripr .le::after{content:"";width:0;height:0;margin-top:3px;border:solid transparent;border-width:5px 0 5px 8px;border-left-color:currentColor;transform:none}.cx.fonte{border-color:var(--moon)}.cx.qui,.cx.arriva{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 #avv{position:fixed;z-index:8;width:220px;padding:12px 14px;border:1px solid var(--moon);border-radius:10px;background:var(--deep);box-shadow:0 12px 30px #0009;font-size:15px;line-height:1.35}#avv button{display:block;min-height:36px;padding:4px 0 0;border:0;background:none;color:var(--hot);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lt{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:9px;padding:0;border:0;border-radius:5px;background:color-mix(in srgb,var(--line) 60%,transparent);color:var(--ink);font-size:13px;font-weight:600;vertical-align:1px;cursor:pointer}.lt:hover{background:var(--hot);color:var(--on)}
 li.qui,li.qui:hover,li.arriva{background:color-mix(in srgb,var(--card) 85%,var(--line))}
@@ -331,8 +333,11 @@ const dettagli=t=>{const x=[t.luogo&&`<span><i>Luogo</i> ${esc(t.luogo)}</span>`
 const count=t=>{const p=t.giorni.flatMap(g=>g.partite);return[p.filter(m=>is(t.id,m.id)).length,p.length]};
 const ext='target="_blank" rel="noopener noreferrer"';
 // "Riprendi" in cima: l'ultima partita lasciata a meta' in tutti i tornei.
+const carta=(c,sotto)=>`<a class="t cont" href="#${esc(c.t.id)}" data-riprendi="${esc(c.m.id)}" data-k="${esc(c.x.k)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><h2>Riprendi: ${esc(c.m.fase)}</h2><span class="n">${visto(c.t.id,c.x.k,c.x.url)}</span><span>${esc(sotto)}${c.x.cast?' · Cast: '+esc(c.x.cast):''}</span></a>`;
+// Dentro un torneo: l'ultimo video guardato li', se e' rimasto a meta'. Le spunte messe a mano e i video aperti per meno di un minuto non contano.
+const daRipr=t=>{const c=t.giorni.flatMap(g=>g.partite.map(m=>({t,g,m,x:lasciato(t.id,m)}))).filter(y=>y.x&&visto(t.id,y.x.k,y.x.url)).sort((a,b)=>b.x.o-a.x.o)[0];return c&&sospeso(t.id,c.m)?c:null};
 const ripresa=()=>{const c=list.flatMap(t=>t.giorni.flatMap(g=>g.partite).map(m=>({t,m,x:sospeso(t.id,m)})).filter(y=>y.x)).sort((a,b)=>b.x.o-a.x.o)[0];
- return c?`<a class="t cont" href="#${esc(c.t.id)}" data-riprendi="${esc(c.m.id)}" data-k="${esc(c.x.k)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><h2>Riprendi: ${esc(c.m.fase)}</h2><span class="n">${visto(c.t.id,c.x.k,c.x.url)}</span><span>${esc(c.t.nome)}${c.x.cast?' · Cast: '+esc(c.x.cast):''}</span></a>`:''};
+ return c?carta(c,c.t.nome):''};
 function home(){
  let y='';const n0=new Date(),now=[n0.getFullYear(),String(n0.getMonth()+1).padStart(2,'0'),String(n0.getDate()).padStart(2,'0')].join('-');
  box.innerHTML=ripresa()+[...list].sort((a,b)=>b.fine.localeCompare(a.fine)).map(t=>{const[n,k]=count(t),yy=t.fine>=now?'In corso':cap(day(t.fine,{month:'long',year:'numeric'})),h=yy!==y?`<h2 class="year">${esc(y=yy)}</h2>`:'';
@@ -347,7 +352,7 @@ const formato=m=>{const n=/^Al meglio di (\d+)/.exec(m.info)?.[1],x=m.info.split
 const riga=(t,m)=>{const f=formato(m),nota=[m.chi?f.x:'',m.cast?'Cast: '+m.cast:''].filter(Boolean).join(' · ');
  return`<li><label title="Segna come vista"><input type="checkbox" id="v-${esc(m.id)}" data-m="${esc(m.id)}" aria-label="Vista: ${esc(m.fase)}"></label><div class="fa"><b>${esc(m.fase)}</b>${nota?`<small>${esc(nota)}</small>`:''}${m.alt?.length?`<div class="alt"><span>Anche</span>${sorg(m).filter(x=>x.cast).map(x=>`<a href="${safe(x.url)}" ${ext} data-k="${esc(x.k)}" data-cast="${esc(x.cast)}" aria-label="Guarda con il cast di ${esc(x.cast)}: ${esc(m.fase)}">${logo(x.url)}<span>${esc(x.cast)}</span></a>`).join('')}</div>`:''}</div>${f.bo}${m.chi?`<button type="button" class="gi" data-c="${esc(m.chi)}" aria-expanded="false"><span class="cop">${OC}Mostra giocatori</span></button>`:`<span class="intera">${esc(f.x)}</span>`}<span class="prog"></span><a class="go" href="${safe(m.url)}" ${ext} title="${sito(m.url)&&`Su ${sito(m.url)}`}" aria-label="Guarda${sito(m.url)&&` su ${sito(m.url)}`}: ${esc(m.fase)}"></a></li>`};
 function one(t){
- box.innerHTML=sopra(t)+t.giorni.map((g,i)=>`<section><div class="gg"><h2>${esc(g.titolo)}</h2><p>${esc(cap(day(g.data,{weekday:'long',day:'numeric',month:'long'})))}${g.cast?`<br>Cast: ${esc(g.cast)}`:''}</p><div class="az">${g.coppie?.length?`<div class="nota"><button type="button" aria-expanded="false">Accoppiamenti iniziali</button><div class="cp" hidden>${g.coppie.map(x=>sfida(x,' – ','vs')).join('')}</div></div>`:''}${g.nota?`<div class="nota"><button type="button" aria-expanded="false">Note sui video</button><div hidden>${esc(g.nota)}</div></div>`:''}${g.completo?`<div><a class="tutto" data-m="${intera(g,i)}" href="${safe(g.completo.url)}" title="${esc(g.completo.testo)}" ${ext}>${logo(g.completo.url)}Giornata intera</a><span class="prog"></span></div>`:''}</div></div><ol>${g.partite.map(m=>riga(t,m)).join('')}</ol></section>`).join('');
+ box.innerHTML='<div id="ripr"></div>'+sopra(t)+t.giorni.map((g,i)=>`<section><div class="gg"><h2>${esc(g.titolo)}</h2><p>${esc(cap(day(g.data,{weekday:'long',day:'numeric',month:'long'})))}${g.cast?`<br>Cast: ${esc(g.cast)}`:''}</p><div class="az">${g.coppie?.length?`<div class="nota"><button type="button" aria-expanded="false">Accoppiamenti iniziali</button><div class="cp" hidden>${g.coppie.map(x=>sfida(x,' – ','vs')).join('')}</div></div>`:''}${g.nota?`<div class="nota"><button type="button" aria-expanded="false">Note sui video</button><div hidden>${esc(g.nota)}</div></div>`:''}${g.completo?`<div><a class="tutto" data-m="${intera(g,i)}" href="${safe(g.completo.url)}" title="${esc(g.completo.testo)}" ${ext}>${logo(g.completo.url)}Giornata intera</a><span class="prog"></span></div>`:''}</div></div><ol>${g.partite.map(m=>riga(t,m)).join('')}</ol></section>`).join('');
  lettere(t);refresh();
 }
 // Bracket senza spoiler. Si vedono subito solo i giocatori che entrano da fuori; ogni altra casella dice da quale partita arriva.
@@ -380,7 +385,7 @@ const lettere=t=>{if(t.bracket)tutteB(t).filter(x=>x.m).forEach(x=>rigaDi(x.m)?.
 // Riscrive solo cio' che e' cambiato, per non togliere il fuoco alla casella premuta.
 const metteC=(e,h)=>{if(e.ultimo!==h){e.innerHTML=h;e.ultimo=h}};
 const disegnaC=t=>{const h=box.querySelector('.bh'),n=testaC(t);if(h.ultimo!==n){h.outerHTML=n;box.querySelector('.bh').ultimo=n}tutteB(t).forEach(x=>metteC(box.querySelector(`.cx[data-x="${x.k}"] .in-c`),dentroC(t,x)))};
-const segnaC=(m,v,n)=>{const c=box.querySelector(`.cx[data-m="${m}"]`);c?.classList.toggle('vi',v);c?.classList.toggle('pross',n)};
+const segnaC=(m,v,n,r)=>{const c=box.querySelector(`.cx[data-m="${m}"]`);c?.classList.toggle('vi',v);c?.classList.toggle('pross',n);c?.classList.toggle('ripr',r)};
 const liscio=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',lampeggia=x=>{box.querySelectorAll('.arriva,.qui,.fonte').forEach(y=>y.classList.remove('arriva','qui','fonte'));x.classList.add('arriva');setTimeout(()=>x.classList.remove('arriva'),2500)};
 const via=()=>document.getElementById('avv')?.remove();
 document.addEventListener('click',e=>{if(!e.target.closest('#avv'))via()},true);addEventListener('scroll',via,{passive:true,capture:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')via()});
@@ -423,14 +428,15 @@ const interno=(e,a)=>e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&dove(a.h
 const opened=e=>{const a=e.target.closest('.go,.alt a');if(a&&e.button<2&&!interno(e,a))segnaAperto(a)};
 box.addEventListener('click',opened);box.addEventListener('auxclick',opened);
 box.addEventListener('change',e=>{const t=cur(),m=e.target.dataset.m;if(!t||!m)return;
- const g=seen[t.id]??={},x=g[m]={...g[m],v:e.target.checked,t:adesso(g[m])};keep();refresh();push([[t.id,m,x]])});
+ const g=seen[t.id]??={},x=g[m]={...g[m],v:e.target.checked,t:adesso(g[m])};keep();refresh(true);push([[t.id,m,x]])});
 // Aggiorna le caselle senza ridisegnare, per non richiudere i nomi già rivelati.
-// In evidenza c'e' un solo tasto: l'ultima partita lasciata a meta', altrimenti la prima ancora da vedere.
-const refresh=()=>{const t=cur();if(!t)return home();const g=seen[t.id]||{},p=t.giorni.flatMap(x=>x.partite),ult=p.filter(m=>g[m.id]?.v).map(m=>({m,o:lasciato(t.id,m).o})).sort((a,b)=>b.o-a.o)[0]?.m,sos=ult&&sospeso(t.id,ult);
- const next=sos?ult:p.find(m=>!is(t.id,m.id));
+// In evidenza c'e' una sola partita (tasto in alto, riga e bracket): l'ultima guardata, se e' a meta', altrimenti la prima ancora da vedere.
+const refresh=fermo=>{const t=cur();if(!t)return home();const p=t.giorni.flatMap(x=>x.partite),u=daRipr(t),sos=u?.x,R=$('ripr');
+ if(u)R.innerHTML=carta(u,u.g.titolo);else if(!fermo)R.innerHTML='';R.classList.toggle('vuoto',!u);
+ const next=u?u.m:p.find(m=>!is(t.id,m.id));
  box.querySelectorAll('.go,.tutto').forEach(a=>{const li=a.closest('li'),i=li?.querySelector('input'),m=a.dataset.m||i.dataset.m,v=visto(t.id,m,a.href),q=a.parentElement.querySelector('.prog'),iniz=/^Visti /.test(v);
   q.textContent=iniz?v:v||li&&is(t.id,m)?'Vista':'';q.classList.toggle('iniz',iniz);if(!li)return;
-  i.checked=is(t.id,m);li.classList.toggle('seen',i.checked);li.classList.toggle('next',m===next?.id&&!sos?.cast);segnaC(m,i.checked,m===next?.id);a.innerHTML=logo(a.href)+tasto(t.id,m,a.href)});
+  i.checked=is(t.id,m);li.classList.toggle('seen',i.checked);li.classList.toggle('next',m===next?.id&&!sos?.cast);segnaC(m,i.checked,m===next?.id,m===u?.m.id);a.innerHTML=logo(a.href)+tasto(t.id,m,a.href)});
  box.querySelectorAll('.alt a').forEach(a=>{const k=a.dataset.k;a.classList.toggle('qui',sos?.k===k);a.title=visto(t.id,k,a.href)});rivela(t)};
 
 const ready=Promise.all([fetch('tornei.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('giocatori.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,g])=>{list=j;gio=g;riunisci(seen);if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
@@ -644,7 +650,7 @@ pieno(false);disegnaT();
 let apro=false;
 // Dalla pagina principale si apre prima il torneo, cosi' uscendo dal video ci si ritrova li'.
 box.addEventListener('click',e=>{const c=e.target.closest('[data-riprendi]');if(!c||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();e.stopImmediatePropagation();
- const m=c.dataset.riprendi,k=c.dataset.k;history.pushState(null,'',c.getAttribute('href'));show(true);const li=rigaDi(m);li?.scrollIntoView({block:'center'});([...li?.querySelectorAll('.alt a')||[]].find(a=>a.dataset.k===k)||li?.querySelector('.go'))?.click()});
+ const m=c.dataset.riprendi,k=c.dataset.k,qui=!!cur();if(!qui){history.pushState(null,'',c.getAttribute('href'));show(true)}const li=rigaDi(m);if(!qui)li?.scrollIntoView({block:'center'});([...li?.querySelectorAll('.alt a')||[]].find(a=>a.dataset.k===k)||li?.querySelector('.go'))?.click()});
 box.addEventListener('click',async e=>{const a=e.target.closest('.go,.tutto,.alt a');if(!a||!interno(e,a))return;e.preventDefault();if(apro)return;apro=true;silenzio();
  const t=cur().id,li=a.closest('li'),m=a.dataset.m||li.querySelector('input').dataset.m;
  if(io?.id&&Date.now()-fresco>15000)await Promise.race([sync(),new Promise(k=>setTimeout(k,900))]);
