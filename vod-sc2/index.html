@@ -97,7 +97,12 @@ dialog{position:fixed;inset:0;z-index:10;width:100%;height:100dvh;max-width:none
 /* Accanto al timer: la X per toglierlo e, per un attimo al suo posto, "+2 min". Lo spazio e' sempre riservato */
 #tx{flex:none;display:grid;place-items:center;width:52px}#tx>*{grid-area:1/1}#tx:not(.va) .i{visibility:hidden}#tl{pointer-events:none;color:var(--hot);font-size:15px;font-weight:600;white-space:nowrap;opacity:0}#tl.via{animation:lampo 1s ease-in}#tx:has(.via) .i{animation:torna 1s ease-in}@keyframes torna{0%,75%{opacity:0}}
 #tx .i svg{width:22px;height:22px}@media(hover:hover) and (pointer:fine){#tl{margin-bottom:15px}#cine #tx{margin-bottom:0}}
-#tm.va{color:var(--hot);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}#tm.quasi{background:var(--hot);color:var(--on)}#cine #tm.quasi::after{color:var(--on)}
+#tm.va{color:var(--hot);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+/* Ultimi 20 secondi di Sleep: un pannello copre la barra (mai il video), alto uguale, con la riga che si svuota. Colori pieni ma scuri: di notte non deve abbagliare */
+.pc{position:relative}#fin{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;padding:4px max(16px,env(safe-area-inset-right)) max(0px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:color-mix(in srgb,var(--moon) 24%,var(--deep))}
+#fin i{position:absolute;inset:0 0 auto;height:4px;background:var(--moon);transform-origin:0 0;transition:transform .25s linear}#fin p{margin-right:12px;font-size:18px}#fin b{display:inline-block;min-width:2.6em;color:var(--moon);font-size:24px;font-variant-numeric:tabular-nums}
+#fin .b{border-color:color-mix(in srgb,var(--moon) 55%,transparent);white-space:nowrap}#fin .main{background:var(--moon);color:var(--deep)}#fin .main:hover{color:var(--deep)}#fin kbd{font:400 13px Figtree,system-ui,sans-serif;opacity:.75}
+@media(hover:none),(pointer:coarse){#fin kbd{display:none}}@media(max-width:700px){#fin{flex-wrap:wrap;align-content:center;gap:8px 10px}#fin p{flex:0 0 100%;margin:0;text-align:center;font-size:16px}#fin b{font-size:20px}}
 #menu .min{display:flex;align-items:center;gap:12px;min-height:44px;padding-left:12px;font-size:15px}#menu .min span{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}#menu .min button{width:38px;padding:0;justify-content:center;font-size:20px}
 /* Timer finito: tutto nero. Scritta e comandi spariscono dopo 3 secondi e tornano muovendo il mouse o toccando */
 #cine.notte #velo{background:#000;color:var(--soft);animation:buio 1.5s ease-in}#cine.notte .pc{background:#000}#cine.notte #vb{background:none;border-color:var(--line);color:var(--soft)}@keyframes buio{from{opacity:0}}
@@ -205,7 +210,7 @@ footer{background:var(--deep);color:var(--soft);padding-block:28px}
 </div>
 <dialog id="play" aria-labelledby="pn"><div id="cine">
 <div id="stage"><div id="vid"></div><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Riproduci</button></div></div>
-<div class="pc"><input type="range" id="bar" min="0" max="60" step="1" value="0" aria-label="Posizione, fino al punto più avanti raggiunto">
+<div class="pc"><div id="fin" role="group" aria-label="Sleep sta per finire" hidden><i></i><p><span id="fin-t"></span> <b id="fin-n"></b></p><button type="button" class="b main" data-k="ancora">+2 min<kbd>Spazio</kbd></button><button type="button" class="b" data-k="tstop">Annulla<kbd>⇧ T</kbd></button></div><input type="range" id="bar" min="0" max="60" step="1" value="0" aria-label="Posizione, fino al punto più avanti raggiunto">
 <div class="cr"><button type="button" class="i" id="pp" data-k="pp" data-h="Spazio"></button><button type="button" class="i" data-k="-60" data-h="⇧ ←" data-i="m60" aria-label="Indietro di 1 minuto" title="Indietro di 1 min (J o Maiusc ←)"></button><button type="button" class="i" data-k="-10" data-h="←" data-i="m10" aria-label="Indietro di 10 secondi" title="Indietro di 10 s (←)"></button><button type="button" class="i" data-k="10" data-h="→" data-i="p10" aria-label="Avanti di 10 secondi" title="Avanti di 10 s (→)"></button><button type="button" class="i" data-k="60" data-h="⇧ →" data-i="p60" aria-label="Avanti di 1 minuto" title="Avanti di 1 min (L o Maiusc →)"></button><span class="vo" data-h="↑ ↓"><button type="button" class="i" id="mu" data-k="mu" data-h="M"></button><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume"></span><button type="button" class="b main" id="suona" data-k="mu" hidden>Attiva audio</button><span id="pe"></span><span id="lampo" aria-hidden="true"></span><b id="pn"></b><button type="button" class="b solo" data-k="nat">Nascondi durata</button><span class="sempre" id="tx"><button type="button" class="i" data-k="tstop" data-h="⇧ T" data-i="chiudi" aria-label="Togli Sleep" title="Togli Sleep (Maiusc T)"></button><span id="tl" aria-hidden="true"></span></span><button type="button" class="i sempre" id="tm" data-k="timer" data-h="T"></button><button type="button" class="i" id="ing" data-i="ruota" aria-label="Impostazioni" title="Impostazioni" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i sempre" data-k="fs" data-h="F"></button><button type="button" class="i sempre" id="px" data-h="Esc" data-i="chiudi" aria-label="Chiudi il video" title="Chiudi (Esc)"></button></div></div>
 <div id="menu" role="menu" hidden></div>
 </div></dialog>
@@ -485,16 +490,19 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
 const apri=(u,n,t,m)=>{const v={...dove(u),t,m},x=seen[t]?.[m];if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);$('pn').textContent=n;v.u=u;$('app').inert=true;D.show();document.activeElement?.blur();media(true);avvia(v,false)};
 // Timer come ShuttiePy: parte da 8 minuti, ogni pressione ne aggiunge 2, arrivato a 20 si toglie. Continua anche passando a un altro video.
 // Una pagina non puo' mandare in standby il computer: alla fine toglie il video e l'audio muto, che lo tengono sveglio, e lo standby lo decide il sistema.
-let scade=0,battito=null,titolo=null;
+let scade=0,battito=null,resta=0;
+// Fase finale: ultimi 20 secondi, piu' 3 dopo ogni aggiunta, cosi' chi preme Spazio due volte aggiunge ancora e non mette in pausa.
+// Esc non annulla (scelta di Francesco): a schermo intero lo usa gia' il browser per uscire.
+const finale=()=>!!scade&&D.open&&(scade-Date.now()<=2e4||Date.now()<resta);
 const minTimer=()=>store.get('vod-timer')||8;
-const disegnaT=()=>{const b=$('tm'),n=Math.max(0,Math.ceil((scade-Date.now())/1000)),va=!!scade,quasi=va&&n<=20;b.classList.toggle('va',va);$('tx').classList.toggle('va',va);b.classList.toggle('quasi',quasi);
+const disegnaT=()=>{const b=$('tm'),n=Math.max(0,Math.ceil((scade-Date.now())/1000)),va=!!scade,fin=finale();b.classList.toggle('va',va);$('tx').classList.toggle('va',va);
  if(va)b.textContent=(n/60|0)+':'+String(n%60).padStart(2,'0');else b.innerHTML=svg('luna');
  const l=va?'Sleep: aggiungi 2 minuti':`Sleep: ferma il video tra ${minTimer()} minuti`;b.setAttribute('aria-label',l);b.title=va?l+' (T). Maiusc T lo toglie':l+' (T)';
- // Negli ultimi 20 secondi i comandi restano visibili e al posto del titolo c'e' l'avviso.
- if(quasi&&D.open){titolo??=$('pn').textContent;$('pn').textContent='Il video sta per fermarsi';muovi()}else if(titolo!==null){$('pn').textContent=titolo;titolo=null}};
-const fermaT=()=>{clearInterval(battito);scade=0;disegnaT()};
-const timer=()=>{if(!scade){scade=Date.now()+minTimer()*6e4;battito=setInterval(()=>{if(Date.now()>=scade){fermaT();spegni()}else disegnaT()},250);lampo(minTimer()+' min','tl')}
- else{scade+=12e4;if(scade-Date.now()>=12e5){fermaT();lampo('Tolto','tl')}else lampo('+2 min','tl')}disegnaT();muovi()};
+ $('fin').hidden=!fin;if(fin){const di=Date.now()<resta;$('fin-t').textContent=di?'+2 min. Il video si ferma tra':'Il video si ferma tra';$('fin-n').textContent=(n/60|0)+':'+String(n%60).padStart(2,'0');$('fin').firstChild.style.transform=`scaleX(${Math.min(1,(scade-Date.now())/2e4)})`;if(!$('menu').hidden)menu(false);muovi()}};
+const fermaT=()=>{clearInterval(battito);scade=resta=0;disegnaT()};
+const annulla=()=>{fermaT();lampo('Tolto','tl');muovi()};
+const timer=()=>{const f=finale();if(f)resta=Date.now()+3000;if(!scade){scade=Date.now()+minTimer()*6e4;battito=setInterval(()=>{if(Date.now()>=scade){fermaT();spegni()}else disegnaT()},250);lampo(minTimer()+' min','tl')}
+ else{scade+=12e4;if(!f&&scade-Date.now()>=12e5){fermaT();lampo('Tolto','tl')}else lampo('+2 min','tl')}disegnaT();muovi()};
 const spegni=()=>{const me=P;if(!me)return;if(!me.finito)segna(me);salva();menu(false);giro++;clearTimeout(me.att);clearTimeout(me.muta);clearInterval(me.giro);St.classList.remove('tocca');me.ferma=true;try{me.pause?.()}catch(e){}
  // Prima il nero sale sul video fermo, poi il video si toglie del tutto.
  const g=giro;setTimeout(()=>{if(P!==me||giro!==g)return;me.fine?.();me.fine=no;$('vid').innerHTML='';St.classList.remove('ferma')},1600);
@@ -503,7 +511,8 @@ const spegni=()=>{const me=P;if(!me)return;if(!me.finito)segna(me);salva();menu(
  stato(false);au?.pause();velo('Il video è fermo e lo standby può partire.','Riprendi')};
 const comando=k=>{if(!P)return;
  if(k==='timer')return timer();
- if(k==='tstop'){if(scade){fermaT();lampo('Tolto','tl');muovi()}return}
+ if(k==='ancora')return scade&&timer();
+ if(k==='tstop')return scade&&annulla()
  if(k==='fs')return intero();
  if(!P.play)return;
  if(k==='nat'){const v={...P.v,da:Math.max(0,Math.floor(P.ora()))};return avvia(v,!P.nat)}
@@ -531,6 +540,8 @@ const accendi=k=>{muovi();C.querySelectorAll(k==='su'||k==='giu'?'.vo':`.i[data-
 // Tastiera: spazio vale sempre play/pausa, anche se il fuoco e' su un pulsante (che si attiva con Invio).
 document.addEventListener('keydown',e=>{if(!D.open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='Tab')C.classList.add('tab');
+ if(finale()){const x=document.activeElement?.closest?.('#fin button');
+  if(e.key===' '||e.key==='Enter'&&x?.dataset.k!=='tstop'){e.preventDefault();if(!e.repeat)timer();return}}
  if(e.key==='Escape'){if(!$('menu').hidden)return menu(false);if(inFs())return;return C.classList.contains('pieno')?esciFs():chiudi()}
  const k=e.key===' '?'pp':e.key==='ArrowLeft'?(e.shiftKey?'-60':'-10'):e.key==='ArrowRight'?(e.shiftKey?'60':'10'):{t:e.shiftKey?'tstop':'timer',j:'-60',k:'pp',l:'60',f:'fs',m:'mu',arrowup:'su',arrowdown:'giu'}[e.key.toLowerCase()];
  if(k){e.preventDefault();accendi(k);if(!e.repeat||+k||k==='su'||k==='giu')comando(k)}});
