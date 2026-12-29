@@ -90,7 +90,10 @@ main{overflow:hidden}
 #vid{position:relative;width:min(100cqw,177.78cqh);aspect-ratio:16/9}#vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
 #stage.tocca iframe{pointer-events:auto}
 #velo{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2rem;padding:4rem;text-align:center;font-size:1.9rem;background:var(--deep)}
-#stage.ferma #vid::before,#stage.ferma #vid::after{content:"";position:absolute;inset:0 0 auto;height:15%;background:#000;z-index:1}#stage.ferma #vid::after{inset:auto 0 0;height:32%}
+/* In pausa YouTube puo' mostrare titolo e altri video ai bordi del suo riquadro (possibili spoiler): si allunga il riquadro sopra e sotto, fuori dalla vista.
+   L'immagine resta identica e intera. Prima dell'avvio (.tocca) si coprono invece le due strisce. */
+#stage.ferma #vid{overflow:hidden}#stage.ferma:not(.tocca) #vid iframe{top:-100%;height:300%}
+#stage.ferma.tocca #vid::before,#stage.ferma.tocca #vid::after{content:"";position:absolute;inset:0 0 auto;height:15%;background:#000;z-index:1}#stage.ferma.tocca #vid::after{inset:auto 0 0;height:32%}
 .pc{flex:none;padding:.7rem 5rem 1.6rem;background:var(--deep)}
 .fila{display:flex;align-items:center;gap:1.4rem}
 #linea{flex:1;padding:.7rem .6rem}#linea i{display:block;height:.6rem;border-radius:.3rem;background:linear-gradient(90deg,var(--hot) var(--p,100%),color-mix(in srgb,var(--ink) 30%,transparent) 0)}

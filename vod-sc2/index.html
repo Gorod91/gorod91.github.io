@@ -59,8 +59,10 @@ dialog{position:fixed;inset:0;z-index:10;width:100%;height:100dvh;max-width:none
 #vid{position:relative;width:min(100cqw,177.78cqh);aspect-ratio:16/9}
 #vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#stage.mio iframe{pointer-events:none}#stage.tocca iframe{pointer-events:auto}
 #velo{position:absolute;inset:0;cursor:default;display:grid;place-content:center;justify-items:center;gap:16px;padding:20px;text-align:center;background:var(--deep)}
-/* In pausa YouTube mostra titolo e altri video: si coprono solo quelle due strisce, l'immagine resta */
-#stage.ferma #vid::before,#stage.ferma #vid::after{content:"";position:absolute;inset:0 0 auto;height:76px;background:#000}#stage.ferma #vid::after{inset:auto 0 0;height:32%}
+/* In pausa YouTube puo' mostrare titolo e altri video ai bordi del suo riquadro (possibili spoiler): si allunga il riquadro sopra e sotto, fuori dalla vista.
+   L'immagine resta identica e intera. Prima dell'avvio (.tocca) si coprono invece le due strisce. */
+#stage.ferma #vid{overflow:hidden}#stage.ferma:not(.tocca) #vid iframe{top:-100%;height:300%}
+#stage.ferma.tocca #vid::before,#stage.ferma.tocca #vid::after{content:"";position:absolute;inset:0 0 auto;height:76px;background:#000}#stage.ferma.tocca #vid::after{inset:auto 0 0;height:32%}
 .pc{flex:none;padding:2px max(12px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--deep)}
 .cr{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
 .i{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}.i[aria-expanded=true]{color:var(--hot);background:var(--card)}@media(hover:hover){.i:hover{color:var(--hot);background:var(--card)}}
