@@ -517,6 +517,6 @@ let apro=false;
 box.addEventListener('click',async e=>{const a=e.target.closest('.go,.tutto');if(!a||!interno(e,a))return;e.preventDefault();if(apro)return;apro=true;silenzio();
  const t=cur().id,li=a.closest('li'),m=a.dataset.m||li.querySelector('input').dataset.m;
  if(io?.id&&Date.now()-fresco>15000)await Promise.race([sync(),new Promise(k=>setTimeout(k,900))]);
- apro=false;if(li)segnaAperto(a);apri(a.href,li?.querySelector('.fa b').textContent||a.title,t,m)});
+ apro=false;if(li)segnaAperto(a);apri(a.href,li?.querySelector('.fa b').lastChild.textContent||a.title,t,m)});
 }
 </script></body></html>
