@@ -75,8 +75,8 @@ dialog{position:fixed;inset:0;z-index:10;width:100%;height:100dvh;max-width:none
 /* Volume: il cursore si apre passando sull'altoparlante */
 .vo{display:flex;align-items:center}#cine #vol{width:0;margin:0;opacity:0;transition:width .15s,opacity .15s,margin .15s}#cine .vo:hover #vol,#cine .vo.apri #vol,#cine .vo:has(:focus-visible) #vol{width:92px;margin:0 8px 0 2px;opacity:1}
 #cine input[type=range]{--p:100%;-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;margin:0;background:none;cursor:pointer;touch-action:none}
-#cine input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--hot) var(--p),color-mix(in srgb,var(--ink) 38%,transparent) 0 var(--m,100%),color-mix(in srgb,var(--ink) 18%,transparent) 0);transition:height .1s}
-#cine input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--hot) var(--p),color-mix(in srgb,var(--ink) 38%,transparent) 0 var(--m,100%),color-mix(in srgb,var(--ink) 18%,transparent) 0)}
+#cine input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--hot) var(--p),color-mix(in srgb,var(--ink) 35%,transparent) 0);transition:height .1s}
+#cine input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--hot) var(--p),color-mix(in srgb,var(--ink) 35%,transparent) 0)}
 #cine input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border:0;border-radius:50%;background:var(--hot)}
 #cine input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--hot)}
 #bar:hover::-webkit-slider-runnable-track{height:6px}#bar:hover::-webkit-slider-thumb{margin-top:-4px}
@@ -458,22 +458,22 @@ const media=on=>{if(!MS)return;const f={play:()=>P&&!P.on&&comando('pp'),pause:(
  if(self.MediaMetadata)MS.metadata=on?new MediaMetadata({title:$('pn').textContent,artist:'VOD SC2'}):null;if(!on){au?.pause();MS.playbackState='none'}};
 const volume=()=>store.get('vod-volume')??100;
 const audio=m=>{if(!P)return;P.muto=m;metti('#mu',m?'muto':'suono',m?'Attiva audio':'Togli audio',(m?'Attiva audio':'Togli audio')+' (M)');$('suona').hidden=!m||!P.forzato;$('suona').textContent='Attiva audio';const n=m?0:volume();$('vol').value=n;$('vol').style.setProperty('--p',n+'%')};
-const scala=m=>Math.ceil((m+300)/1800)*1800;
 const orologio=n=>{n=Math.max(0,Math.floor(n));$('pe').textContent=[n/3600|0,n%3600/60|0,n%60].map(x=>String(x).padStart(2,'0')).join(':').replace(/^00:/,'');
- // La barra si riempie su una scala che non dipende dalla durata: mezz'ora, poi un'ora, un'ora e mezza... Si allarga quando mancano 5 minuti al bordo.
- // La parte piu' chiara arriva al punto piu' avanti raggiunto. Mai la durata vera: direbbe quanto manca.
- if(P&&!P.trascina){P.max=Math.max(P.max||0,n);const b=$('bar'),w=scala(P.max);b.max=w;b.value=n;b.style.setProperty('--p',n/w*100+'%');b.style.setProperty('--m',P.max/w*100+'%')}};
+ // Come in una diretta: il bordo destro e' il punto piu' avanti raggiunto, mai la fine del video.
+ if(P&&!P.trascina){P.max=Math.max(P.max||0,n);const b=$('bar');b.max=Math.max(1,P.max);b.value=P.max<1?1:n;b.style.setProperty('--p',(P.max?n/P.max*100:100)+'%')}};
 // Posizione: letta ogni secondo, nel browser ogni 5, sul profilo ogni 20 e a ogni pausa o chiusura.
 // I primi 3 secondi si saltano: il lettore puo' dare ancora un tempo vecchio.
 // Dopo un salto il lettore da' ancora il tempo vecchio: per un momento vale la meta.
 const salto=me=>me.meta&&Date.now()-me.meta.t<1500;
-const vaiA=n=>{const me=P;n=Math.max(0,n);me.meta={n,t:Date.now()};me.pos=n;me.finito=false;orologio(n-me.v.s);me.vai(n)};
+// Il tempo si conta dall'inizio della partita (me.zero). Se si torna ancora piu' indietro lo zero si sposta li', cosi' tempo e barra continuano a contare.
+const zero=(me,n)=>{me.max=Math.max(0,(me.max||0)+me.zero-n);me.zero=n};
+const vaiA=n=>{const me=P;n=Math.max(0,n);if(n<me.zero)zero(me,n);me.meta={n,t:Date.now()};me.pos=n;me.finito=false;orologio(n-me.zero);me.vai(n)};
 // Passando da un video all'altro si segna come vista solo la partita che e' partita davvero, non quelle saltate.
 const aperta=me=>{const{t,m,passa}=me.v;if(!passa)return;me.v.passa=false;if(m[0]==='_'||is(t,m))return;const g=seen[t]??={},x=g[m]={...g[m],v:true,t:adesso(g[m])};keep();push([[t,m,x]])};
 const segna=me=>{if(me!==P||me.trascina||!me.ora||!me.da||Date.now()-me.da<3000)return;if(!me.q&&me.leggiQ)me.leggiQ();
  // Se il lettore e' partito muto per conto suo, lo si dice invece di mostrare l'altoparlante acceso.
  if(me.on&&!me.nat&&Date.now()-(me.tmuto||0)>2500){const m=me.sentoMuto?.();if(typeof m==='boolean'&&m!==me.muto){me.forzato=m;if(m)me.toccato=false;audio(m)}}
- if(salto(me))return;const n=me.ora();if(!(n>=0))return;me.pos=n;aperta(me);orologio(n-me.v.s);
+ if(salto(me))return;const n=me.ora();if(!(n>=0))return;me.pos=n;aperta(me);orologio(n-me.zero);
  if(me.on){me.n=(me.n||0)+1;if(me.n%20===0)salva();else if(me.n%5===0)salva(true)}};
 const salva=solo=>{const me=P;if(!me?.v.m||me.pos==null||!io)return;const{t,m}=me.v,s=Math.floor(me.pos),g=seen[t]??={},x=g[m];
  if(x&&x.s===s&&!!x.fine===!!me.finito&&solo)return;if(me.inviato===s+'|'+!!me.finito)return;
@@ -498,9 +498,8 @@ const avviaScelta=()=>{const g=seen._sito??={},x=g._sleep={v:true,t:adesso(g._sl
 $('lu').onclick=()=>{if(!P)return;if(!$('menu').hidden&&$('menu').dataset.vista==='s')return menu(false);scelta=minTimer();menu(true,'s')};
 $('menu').addEventListener('input',e=>{if(e.target.matches('.sel input'))sceglie(+e.target.value)});
 $('menu').onclick=e=>{const b=e.target.closest('button,a');if(!b)return;const q=b.dataset.q;if(b.dataset.tm)return +b.dataset.tm?sceglie(scelta+ +b.dataset.tm):avviaScelta();if('v' in b.dataset)return menu(true,b.dataset.v);menu(false);if(b.tagName==='A')return chiudi();if(q){store.set('vod-qualita',q);P.qc=q;P.setQ?.(q)}};
-// Oltre il punto raggiunto non si va: un clic sbagliato piu' avanti sarebbe uno spoiler. In avanti ci sono i tasti.
-$('bar').oninput=e=>{if(!P)return;const x=P,m=Math.floor(x.max||0),n=Math.min(m,+e.target.value);x.oltre=+e.target.value>m+1;if(x.oltre)e.target.value=n;x.trascina=true;orologio(n);e.target.style.setProperty('--p',n/e.target.max*100+'%')};
-$('bar').onchange=e=>{if(!P)return;P.trascina=false;if(P.oltre)lampo('Avanti: →');vaiA(P.v.s+Math.min(P.max||0,+e.target.value));e.target.blur()};
+$('bar').oninput=e=>{if(!P)return;const n=+e.target.value,x=P;x.trascina=true;orologio(n);e.target.style.setProperty('--p',n/e.target.max*100+'%')};
+$('bar').onchange=e=>{if(!P)return;P.trascina=false;vaiA(P.zero+ +e.target.value);e.target.blur()};
 const metteVol=n=>{$('vol').value=n;$('vol').style.setProperty('--p',n+'%');if(!P?.volume)return;if(n){store.set('vod-volume',n);P.volume(n)}if(P.muto!==!n){P.tmuto=Date.now();P.forzato=false;P.zitto(!n);audio(!n)}};
 $('vol').oninput=e=>metteVol(+e.target.value);$('vol').onchange=e=>e.target.blur();
 const WK=/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Android/.test(navigator.userAgent);
@@ -509,7 +508,7 @@ const tocca=me=>{St.classList.add('tocca');if(me.v.y)St.classList.add('ferma');v
 const hms=n=>`${n/3600|0}h${n%3600/60|0}m${n%60|0}s`;
 async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();salva();clearInterval(P?.giro);P={v,nat,on:false,pos:null,da:0};const me=P,da=v.da??v.s;
  $('vid').innerHTML='<div id="slot"></div>';St.classList.toggle('mio',!nat);St.classList.remove('ferma','tocca');C.classList.toggle('nat',!!nat);C.classList.remove('notte');menu(false);audio(!!v.zitto);stato(false);velo(nat||v.w?'':'Avvio il video…');
- me.giro=setInterval(()=>segna(me),1000);me.max=0;orologio(da-v.s);
+ me.giro=setInterval(()=>segna(me),1000);me.max=0;me.zero=Math.min(v.s,da);orologio(da-me.zero);
  const partito=()=>{if(!qui())return;me.gira=true;me.sosp=false;scuoti(true);if(St.classList.contains('tocca')){St.classList.remove('tocca');me.toccato=true;me.forzato=false;me.tmuto=Date.now();audio(false)}stato(true);if(!me.da&&!IOS)me.volume?.(volume());St.classList.remove('ferma');me.finito=false;me.ferma=false;me.da||=Date.now();clearTimeout(me.att);clearTimeout(me.muta);if(nat||me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
  const fermo=()=>{if(!qui())return;me.gira=false;
   // Pause non chieste: durante un salto si ignorano, al cambio di schermo intero si riparte.
@@ -524,7 +523,9 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
  try{
   if(v.y){await load('https://www.youtube.com/iframe_api');while(!self.YT?.Player){await new Promise(k=>setTimeout(k,60));if(!qui())return}if(!qui())return;
    const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:da,controls:nat?1:0,disablekb:nat?0:1,fs:nat?1:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>{clearTimeout(me.att);clearTimeout(me.muta);qui()&&velo('YouTube non permette di vedere qui questo video. Aprilo dal menu delle impostazioni.')}}});
-   Object.assign(me,{play:()=>y.playVideo(),pause:()=>y.pauseVideo(),ora:()=>me.da?y.getCurrentTime():da,vai:n=>y.seekTo(n,true),zitto:m=>m?y.mute():y.unMute(),volume:n=>y.setVolume(n),fine:()=>{try{y.destroy()}catch(e){}}});
+   // Durante le pubblicita' YouTube da' il tempo della pubblicita': si tiene l'ultima posizione buona.
+   const tempo=()=>{const c=y.getCurrentTime(),q=y.getPlayerState();return(q===1||q===2)&&(nat||c>=me.zero-30)?c:me.pos??da};
+   Object.assign(me,{play:()=>y.playVideo(),pause:()=>y.pauseVideo(),ora:()=>me.da?tempo():da,vai:n=>y.seekTo(n,true),zitto:m=>m?y.mute():y.unMute(),volume:n=>y.setVolume(n),fine:()=>{try{y.destroy()}catch(e){}}});
   }else{await load('https://player.twitch.tv/js/embed/v1.js');if(!qui())return;
    const w=new Twitch.Player('slot',{width:'100%',height:'100%',video:v.w,time:hms(Math.max(1,da)),controls:!!nat,autoplay:nat||!IOS,muted:!!v.zitto,parent:[location.hostname]});
    w.addEventListener(Twitch.Player.PLAYING,()=>{partito();me.leggiQ()});w.addEventListener(Twitch.Player.PAUSE,fermo);w.addEventListener(Twitch.Player.ENDED,finito);
@@ -540,7 +541,7 @@ let tornato=0;
 // Twitch accetta play solo se si crede visibile, ma dopo un'assenza Chrome glielo dice soltanto quando qualcosa si ridisegna:
 // un pixel di altezza in meno e in piu' basta, e il video riparte subito senza ricaricarsi.
 const scuoti=fine=>{const f=$('vid').querySelector('iframe');if(f)f.style.height=fine||f.style.height?'':'calc(100% - 1px)'};
-const rifai=me=>{if(me!==P)return;const x=me.max||0;avvia({...me.v,da:Math.max(0,Math.floor(me.pos??me.v.da??me.v.s)),zitto:me.muto&&!me.forzato},me.nat);P.max=Math.max(P.max||0,x)};
+const rifai=me=>{if(me!==P)return;const x=(me.max||0)+me.zero;avvia({...me.v,da:Math.max(0,Math.floor(me.pos??me.v.da??me.v.s)),zitto:me.muto&&!me.forzato},me.nat);P.max=Math.max(P.max||0,x-P.zero)};
 const riprendi=()=>{const me=P;if(IOS||!me?.play||document.hidden||me.ferma||me.finito||me.notte||!me.visto)return;
  if(me.v.w)scuoti();
  if(me.sosp){me.sosp=false;me.tieni=Date.now()+2500;return me.play()}
@@ -587,7 +588,7 @@ const comando=k=>{if(!P)return;
  if(k==='pp'){if(P.on&&P.gira&&P.bloccato?.()&&!salto(P)){P.gira=false;return vai()}if(!P.on)return vai();P.ferma=true;return P.pause()}
  if(k==='mu'){P.tmuto=Date.now();if(P.muto&&IOS&&!P.toccato){P.zitto(false);P.ferma=true;P.pause();return tocca(P)}P.forzato=false;P.zitto(!P.muto);return audio(!P.muto)}
  if(k==='su'||k==='giu'){const n=Math.min(100,Math.max(0,(P.muto?0:volume())+(k==='su'?5:-5)));metteVol(n);muovi();const vo=C.querySelector('.vo');vo.classList.add('apri');clearTimeout(vo.t);vo.t=setTimeout(()=>vo.classList.remove('apri'),1500);return lampo('Vol. '+n+'%')}
- if(k==='ini')return vaiA(P.v.s);
+ if(k==='ini'){zero(P,P.v.s);return vaiA(P.v.s)}
  lampo((+k>0?'+':'−')+(Math.abs(k)===60?'1 min':'10 s'));muovi();vaiA((salto(P)?P.meta.n:P.ora())+ +k)};
 // Dopo un clic il tasto non resta selezionato (con la tastiera si').
 C.addEventListener('click',e=>{if(e.detail)e.target.closest('button,a')?.blur()});

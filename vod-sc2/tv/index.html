@@ -96,7 +96,7 @@ main{overflow:hidden}
 #stage.ferma.tocca #vid::before,#stage.ferma.tocca #vid::after{content:"";position:absolute;inset:0 0 auto;height:15%;background:#000;z-index:1}#stage.ferma.tocca #vid::after{inset:auto 0 0;height:32%}
 .pc{flex:none;padding:.7rem 5rem 1.6rem;background:var(--deep)}
 .fila{display:flex;align-items:center;gap:1.4rem}
-#linea{flex:1;padding:.7rem .6rem}#linea i{display:block;height:.6rem;border-radius:.3rem;background:linear-gradient(90deg,var(--hot) var(--p,0%),color-mix(in srgb,var(--ink) 38%,transparent) 0 var(--m,0%),color-mix(in srgb,var(--ink) 16%,transparent) 0)}
+#linea{flex:1;padding:.7rem .6rem}#linea i{display:block;height:.6rem;border-radius:.3rem;background:linear-gradient(90deg,var(--hot) var(--p,100%),color-mix(in srgb,var(--ink) 30%,transparent) 0)}
 #pe{min-width:6.5rem;font-variant-numeric:tabular-nums;font-weight:600}#lampo{min-width:6.5rem;text-align:right;color:var(--hot);font-weight:600}
 #aiuto{color:var(--soft);font-size:1.3rem;white-space:nowrap}
 #sotto{margin-top:.5rem}#tasti{display:flex;flex-wrap:wrap;gap:.7rem}#tasti .b{min-height:3.4rem;padding:0 .95rem;font-size:1.4rem}#pn{margin-bottom:.6rem;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pn.avviso{color:var(--moon);white-space:normal}
@@ -308,20 +308,21 @@ function tasti(){if(!P)return;info();const k=document.activeElement?.dataset?.k,
  const h=T.map(([a,b,no])=>`<button type="button" class="b" data-f data-k="${esc(a)}"${no?' disabled':''}${IK[a]?` aria-label="${esc(b)}">${ic(a)}`:'>'+esc(b)}</button>`).join(''),el=$('tasti');if(el.ultimo===h)return;el.ultimo=h;el.innerHTML=h;
  if(k)([...el.children].find(b=>b.dataset.k===k)||el.children[0]).focus({preventScroll:true})}
 $('tasti').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;b.focus({preventScroll:true});comando(b.dataset.k);if(P)comandi(true)};
-const scala=m=>Math.ceil((m+300)/1800)*1800;
 const orologio=n=>{n=Math.max(0,Math.floor(n));$('pe').textContent=[n/3600|0,n%3600/60|0,n%60].map(x=>String(x).padStart(2,'0')).join(':').replace(/^00:/,'');
- // Scala che non dipende dalla durata: mezz'ora, poi un'ora... La parte piu' chiara arriva al punto raggiunto. Mai la fine del video.
- P.max=Math.max(P.max||0,n);const w=scala(P.max),l=$('linea').firstChild.style;l.setProperty('--p',n/w*100+'%');l.setProperty('--m',P.max/w*100+'%')};
+ // Il bordo destro e' il punto piu' avanti raggiunto, mai la fine del video.
+ P.max=Math.max(P.max||0,n);$('linea').firstChild.style.setProperty('--p',(P.max?n/P.max*100:100)+'%')};
 const salto=me=>me.meta&&Date.now()-me.meta.t<1500;
+// Il tempo si conta dall'inizio della partita (me.zero). Se si torna ancora piu' indietro lo zero si sposta li', cosi' tempo e barra continuano a contare.
+const zero=(me,n)=>{me.max=Math.max(0,(me.max||0)+me.zero-n);me.zero=n};
 // Le pressioni ravvicinate si sommano e il video salta una volta sola: il Chromecast fatica con tanti salti di fila.
-const salta=k=>{const me=P;if(!me.vai)return;const da=me.meta&&(me.attesa||salto(me))?me.meta.n:me.ora(),n=Math.max(0,da+k);me.somma=(me.attesa?me.somma:0)+k;me.meta={n,t:Date.now()};me.pos=n;me.finito=false;orologio(n-me.v.s);
+const salta=k=>{const me=P;if(!me.vai)return;const da=me.meta&&(me.attesa||salto(me))?me.meta.n:me.ora(),n=Math.max(0,da+k);if(n<me.zero)zero(me,n);me.somma=(me.attesa?me.somma:0)+k;me.meta={n,t:Date.now()};me.pos=n;me.finito=false;orologio(n-me.zero);
  const s=Math.abs(me.somma);lampo((me.somma<0?'−':'+')+(s<60?s+' s':(s/60|0)+' min'+(s%60?' '+s%60+' s':'')));clearTimeout(me.attesa);me.attesa=setTimeout(()=>{me.attesa=0;if(me!==P)return;me.meta.t=Date.now();me.vai(me.meta.n)},450)};
 const salva=solo=>{const me=P;if(!me?.v.m||me.pos==null||!io)return;const{t,m}=me.v,s=Math.floor(me.pos),g=seen[t]??={},x=g[m];
  if(x&&x.s===s&&!!x.fine===!!me.finito&&solo)return;if(me.inviato===s+'|'+!!me.finito)return;
  g[m]={v:x?.v??true,t:adesso(x),s,fine:!!me.finito};keep();if(!solo){me.inviato=s+'|'+!!me.finito;push([[t,m,g[m]]])}};
 const segna=me=>{if(me!==P)return;const a=document.activeElement;if(a?.tagName==='IFRAME'&&!St.classList.contains('tocca'))$('linea').focus();
  if(!me.ora||!me.da||Date.now()-me.da<3000)return;me.leggiQ?.();if(me.on&&Date.now()-(me.tmuto||0)>2500){const m=APP?me.mutoVero:me.sentoMuto?.();if(typeof m==='boolean'&&m!==me.muto){me.muto=m;tasti();if(m)comandi(true)}}
- if(me.attesa||salto(me))return;const n=me.ora();if(!(n>=0))return;me.pos=n;if(me.v.passa){me.v.passa=false;if(me.v.m[0]!=='_'&&!is(me.v.t,me.v.m))segno(me.v.t,me.v.m,true)}orologio(n-me.v.s);if(me.on){me.n=(me.n||0)+1;if(me.n%20===0)salva();else if(me.n%5===0)salva(true)}};
+ if(me.attesa||salto(me))return;const n=me.ora();if(!(n>=0))return;me.pos=n;if(me.v.passa){me.v.passa=false;if(me.v.m[0]!=='_'&&!is(me.v.t,me.v.m))segno(me.v.t,me.v.m,true)}orologio(n-me.zero);if(me.on){me.n=(me.n||0)+1;if(me.n%20===0)salva();else if(me.n%5===0)salva(true)}};
 const hms=n=>`${n/3600|0}h${n%3600/60|0}m${n%60|0}s`;
 const prepara=(t,m)=>{const x=seen[t.id]?.[m.id],v={...dove(m.url),t:t.id,m:m.id};if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);return v};
 // Video precedente e successivo, come sul sito: l'ordine dell'elenco, anche da una giornata all'altra; da una giornata intera alle altre intere.
@@ -334,7 +335,7 @@ async function guarda(t,m,intera){const u=m.url;if(P||guarda.apro)return;guarda.
  history.pushState({v:'play'},'');$('app').inert=true;C.hidden=false;avvia(v,m.fase+' · '+t.nome)}
 async function avvia(v,nome){const g=++giro,qui=()=>g===giro&&P;clearInterval(P?.giro);clearTimeout(P?.att);P?.fine?.();
  const me=P={v,nome,on:false,pos:null,da:0,max:0},da=v.da??v.s;pannello=false;$('tasti').ultimo=null;
- $('vid').innerHTML='<div id="slot"></div>';St.classList.remove('ferma','tocca');C.classList.remove('notte');avviso('');velo(v.y?'Avvio il video…':'');tasti();orologio(da-v.s);$('linea').focus();comandi(false);me.giro=setInterval(()=>segna(me),1000);
+ $('vid').innerHTML='<div id="slot"></div>';St.classList.remove('ferma','tocca');C.classList.remove('notte');avviso('');velo(v.y?'Avvio il video…':'');tasti();me.zero=Math.min(v.s,da);orologio(da-me.zero);$('linea').focus();comandi(false);me.giro=setInterval(()=>segna(me),1000);
  const stato=on=>{me.on=on;acceso(on);tasti();comandi(!C.classList.contains('riga1')&&!C.classList.contains('fermo'))};
  const partito=()=>{if(!qui())return;St.classList.remove('ferma','tocca');me.finito=false;me.ferma=false;me.fermoV=false;me.da||=Date.now();clearTimeout(me.att);if(me.avviso)avviso('');stato(true);if(!me.volumeOk){me.volumeOk=true;me.volume?.(100)}if(me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
  const fermo=()=>{if(!qui())return;if(!me.ferma&&(me.attesa||salto(me))){setTimeout(()=>{if(qui()&&me.fermoV&&!me.ferma)fermo()},2500);me.fermoV=true;return}stato(false);salva();if(v.y){velo('');St.classList.add('ferma')}};
@@ -343,7 +344,9 @@ async function avvia(v,nome){const g=++giro,qui=()=>g===giro&&P;clearInterval(P?
  me.att=setTimeout(()=>{if(!qui()||me.on||me.visto)return;velo('');St.classList.add('tocca');if(v.y&&!APP)St.classList.add('ferma');avviso(APP?'Il video non parte. Torna all’elenco e riprova; se non cambia, controlla la connessione.':'Il video non parte da solo. Premi Indietro per avere il cursore, portalo sul video e premi OK. Per evitarlo: impostazioni di TV Bro, Siti, Riproduzione automatica.')},12000);
  try{if(v.y){if(!self.YT?.Player)await load('https://www.youtube.com/iframe_api');while(!self.YT?.Player){await new Promise(k=>setTimeout(k,60));if(!qui())return}if(!qui())return;
    const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:da,controls:0,disablekb:1,fs:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>{if(!qui())return;clearTimeout(me.att);velo('YouTube non permette di vedere qui questo video.','Torna all’elenco',indietro)}}});
-   Object.assign(me,{play:()=>{me.ferma=false;if(!me.visto)velo('Avvio il video…');y.playVideo()},pause:()=>y.pauseVideo(),ora:()=>me.da?y.getCurrentTime():da,vai:n=>y.seekTo(n,true),volume:n=>y.setVolume(n),zitto:m=>m?y.mute():y.unMute(),sentoMuto:()=>y.isMuted?.(),fine:()=>{try{y.destroy()}catch(e){}}});
+   // Durante le pubblicita' YouTube da' il tempo della pubblicita': si tiene l'ultima posizione buona.
+   const tempo=()=>{const c=y.getCurrentTime(),q=y.getPlayerState();return(q===1||q===2)&&(c>=me.zero-30)?c:me.pos??da};
+   Object.assign(me,{play:()=>{me.ferma=false;if(!me.visto)velo('Avvio il video…');y.playVideo()},pause:()=>y.pauseVideo(),ora:()=>me.da?tempo():da,vai:n=>y.seekTo(n,true),volume:n=>y.setVolume(n),zitto:m=>m?y.mute():y.unMute(),sentoMuto:()=>y.isMuted?.(),fine:()=>{try{y.destroy()}catch(e){}}});
   }else{if(!self.Twitch?.Player)await load('https://player.twitch.tv/js/embed/v1.js');if(!qui())return;
    const w=new Twitch.Player('slot',{width:'100%',height:'100%',video:v.w,time:hms(Math.max(1,da)),controls:false,autoplay:true,muted:false,parent:[location.hostname]});
    w.addEventListener(Twitch.Player.PLAYING,partito);w.addEventListener(Twitch.Player.PAUSE,fermo);w.addEventListener(Twitch.Player.ENDED,finito);
@@ -361,7 +364,7 @@ function comando(k){const me=P;if(!me)return;
  if(!me.play)return;
  if(k==='pp'){if(!me.on)return me.play();me.ferma=true;return me.pause()}
  if(k==='mu'){me.tmuto=Date.now();me.muto=!me.muto;me.zitto(me.muto);if(!me.muto)me.volume?.(100);return tasti()}
- if(k==='ini'){if(!me.vai)return;me.meta={n:me.v.s,t:Date.now()};me.pos=me.v.s;orologio(0);return me.vai(me.v.s)}
+ if(k==='ini'){if(!me.vai)return;zero(me,me.v.s);me.meta={n:me.v.s,t:Date.now()};me.pos=me.v.s;orologio(0);return me.vai(me.v.s)}
  salta(+k)}
 function tastoVideo(e,d,ok){const fermi=C.classList.contains('fermo'),a=document.activeElement,linea=!a||a===$('linea')||!C.contains(a);
  const M={' ':'pp',MediaPlayPause:'pp',MediaRewind:'-60',MediaFastForward:'60',MediaTrackPrevious:'-60',MediaTrackNext:'60'}[e.key];
