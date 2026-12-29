@@ -24,7 +24,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - if: github.ref == 'refs/heads/app-tv-4k'
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 8
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -32,7 +32,18 @@ jobs:
           arch: x86
           profile: tv_1080p
           disable-animations: true
-          script: bash app-tv/prova-4k.sh
+          script: bash app-tv/prova-4k.sh 34
+      - if: github.ref == 'refs/heads/app-tv-4k'
+        continue-on-error: true
+        timeout-minutes: 8
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 31
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          disable-animations: true
+          script: bash app-tv/prova-4k.sh 31
       - run: |
           mkdir -p /tmp/o && cp app-tv/app/build/outputs/apk/normale/release/*.apk /tmp/o/app-release-unsigned.apk
           cp app-tv/app/build/outputs/apk/quattrok/release/*.apk /tmp/o/app-4k-unsigned.apk && cd /tmp/o
