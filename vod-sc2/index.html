@@ -505,7 +505,7 @@ const hms=n=>`${n/3600|0}h${n%3600/60|0}m${n%60|0}s`;
 async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();salva();clearInterval(P?.giro);P={v,nat,on:false,pos:null,da:0};const me=P,da=v.da??v.s;
  $('vid').innerHTML='<div id="slot"></div>';St.classList.toggle('mio',!nat);St.classList.remove('ferma','tocca');C.classList.toggle('nat',!!nat);C.classList.remove('notte');menu(false);audio(!!v.zitto);stato(false);velo(nat||v.w?'':'Avvio il video…');
  me.giro=setInterval(()=>segna(me),1000);me.max=0;orologio(da-v.s);
- const partito=()=>{if(!qui())return;me.gira=true;me.sosp=false;if(St.classList.contains('tocca')){St.classList.remove('tocca');me.toccato=true;me.forzato=false;me.tmuto=Date.now();audio(false)}stato(true);if(!me.da&&!IOS)me.volume?.(volume());St.classList.remove('ferma');me.finito=false;me.ferma=false;me.da||=Date.now();clearTimeout(me.att);clearTimeout(me.muta);if(nat||me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
+ const partito=()=>{if(!qui())return;me.gira=true;me.sosp=false;scuoti(true);if(St.classList.contains('tocca')){St.classList.remove('tocca');me.toccato=true;me.forzato=false;me.tmuto=Date.now();audio(false)}stato(true);if(!me.da&&!IOS)me.volume?.(volume());St.classList.remove('ferma');me.finito=false;me.ferma=false;me.da||=Date.now();clearTimeout(me.att);clearTimeout(me.muta);if(nat||me.visto)return velo('');me.visto=true;v.y?setTimeout(()=>qui()&&me.on&&velo(''),3500):velo('')};
  const fermo=()=>{if(!qui())return;me.gira=false;
   // Pause non chieste: durante un salto si ignorano, al cambio di schermo intero si riparte.
   if(!me.ferma&&salto(me)){setTimeout(()=>{if(qui()&&!me.gira&&!me.ferma&&!salto(me))fermo()},2500);return}
@@ -526,18 +526,22 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
    if(Twitch.Player.PLAYBACK_BLOCKED)w.addEventListener(Twitch.Player.PLAYBACK_BLOCKED,()=>{if(!qui()||nat)return;if(IOS)return tocca(me);if(me.visto&&!me.bloccato){me.bloccato=true;return}me.forzato=true;w.setMuted(true);audio(true);w.play()});
    Object.assign(me,{leggiQ:()=>{if(qui()&&!me.q&&w.getQualities?.().length){me.q=true;qualita(w)}},play:()=>{if(IOS&&!me.toccato&&!nat)return tocca(me);const id=me.prova=(me.prova||0)+1;me.ferma=false;let i=0;
      const va=()=>{if(!qui()||me.prova!==id||me.gira||me.ferma)return;const f=Date.now()<(me.tieni||0);
-      if(f||i++<(w.isPaused?.()===false?11:4)){w.play();return setTimeout(va,f?250:900)}
-      if(document.hidden)me.sosp=true;else if(me.visto&&!IOS)rifai(me)};va()},bloccato:()=>w.isPaused?.()===true,pause:()=>w.pause(),ora:()=>me.da?w.getCurrentTime():da,vai:n=>w.seek(n),zitto:m=>w.setMuted(m),volume:n=>w.setVolume(n/100),setQ:q=>w.setQuality(q),sentoMuto:()=>w.getMuted?.()});if(IOS&&!nat)tocca(me)}
+      if(f||i++<(w.getPlayerState?.().playback==='Buffering'?11:4)){if(me.visto)scuoti();w.play();return setTimeout(va,f?120:900)}
+      if(document.hidden)me.sosp=true;else if(me.visto&&!IOS)rifai(me)};va()},bloccato:()=>/Idle|Ready/.test(w.getPlayerState?.().playback),pause:()=>w.pause(),ora:()=>me.da?w.getCurrentTime():da,vai:n=>w.seek(n),zitto:m=>w.setMuted(m),volume:n=>w.setVolume(n/100),setQ:q=>w.setQuality(q),sentoMuto:()=>w.getMuted?.()});if(IOS&&!nat)tocca(me)}
  }catch(e){if(qui())velo('Non riesco a caricare il lettore. Aprilo dal menu delle impostazioni.')}}
 // Twitch si ferma quando la pagina non si vede (altra scrivania o app a schermo intero) e a volte poi ignora play.
 // Al ritorno si riprova; se non risponde si ricarica il lettore dallo stesso punto. Una pausa chiesta resta una pausa.
 let tornato=0;
+// Twitch accetta play solo se si crede visibile, ma dopo un'assenza Chrome glielo dice soltanto quando qualcosa si ridisegna:
+// un pixel di altezza in meno e in piu' basta, e il video riparte subito senza ricaricarsi.
+const scuoti=fine=>{const f=$('vid').querySelector('iframe');if(f)f.style.height=fine||f.style.height?'':'calc(100% - 1px)'};
 const rifai=me=>{if(me!==P)return;const x=me.max||0;avvia({...me.v,da:Math.max(0,Math.floor(me.pos??me.v.da??me.v.s)),zitto:me.muto&&!me.forzato},me.nat);P.max=Math.max(P.max||0,x)};
 const riprendi=()=>{const me=P;if(IOS||!me?.play||document.hidden||me.ferma||me.finito||me.notte||!me.visto)return;
- if(me.sosp){me.sosp=false;return me.play()}
+ if(me.v.w)scuoti();
+ if(me.sosp){me.sosp=false;me.tieni=Date.now()+2500;return me.play()}
  // Il lettore si dice in riproduzione: si controlla che lo sia davvero.
- if(!me.gira||!me.v.w)return;const n=me.ora(),ok=()=>me===P&&me.gira&&!me.ferma&&!me.finito&&!document.hidden,su=()=>{me.gira=false;me.play()};clearTimeout(me.c1);clearTimeout(me.c2);
- me.c1=setTimeout(()=>{if(ok()&&me.bloccato())su()},1500);me.c2=setTimeout(()=>{if(ok()&&me.ora()===n)su()},6000)};
+ if(!me.gira||!me.v.w)return;const n=me.ora(),ok=()=>me===P&&me.gira&&!me.ferma&&!me.finito&&!document.hidden,su=()=>{me.gira=false;me.tieni=Date.now()+2500;me.play()};clearTimeout(me.c1);clearTimeout(me.c2);
+ me.c1=setTimeout(()=>{if(ok()&&me.bloccato())su()},1500);me.c2=setTimeout(()=>{if(ok()&&me.ora()===n)su()},6000);setTimeout(()=>me===P&&me.gira&&scuoti(true),300)};
 addEventListener('visibilitychange',()=>{if(!document.hidden){tornato=Date.now();riprendi()}});addEventListener('focus',riprendi);
 const prepara=(u,n,t,m)=>{const v={...dove(u),t,m,u},x=seen[t]?.[m];if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);$('pn').textContent=n;media(true);return v};
 const apri=(u,n,t,m)=>{const v=prepara(u,n,t,m);$('app').inert=true;D.show();disegnaT();document.activeElement?.blur();avvia(v,false);disegnaV()};
