@@ -8,20 +8,8 @@
  "theme_color": "#040b19",
  "icons": [
   {
-   "src": "icona.png?v=2",
+   "src": "icona.png",
    "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icona-maschera.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  },
-  {
-   "src": "icona-scheda.png",
-   "sizes": "64x64",
    "type": "image/png"
   }
  ]
