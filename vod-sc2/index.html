@@ -298,18 +298,20 @@ function one(t){
 }
 // Bracket senza spoiler. Si vedono subito solo i giocatori che entrano da fuori; ogni altra casella dice da quale partita arriva.
 // I nomi si scoprono una partita per volta. Mai punteggi o numero di mappe.
-const sco={},ent={}; // caselle scoperte e partecipanti mostrati, per torneo
+// Nomi rivelati: stanno tra i segni del profilo, quindi restano dopo la chiusura e su ogni dispositivo.
+// Chiavi: _n+partita (riga e casella con video), _b+casella (senza video), _e (partecipanti).
+const kB=x=>x.m?'_n'+x.m:'_b'+x.k,scoB=(t,x)=>is(t.id,kB(x)),ricorda=(t,k,on)=>{const g=seen[t.id]??={},x=g[k]={v:on,t:adesso(g[k])};keep();push([[t.id,k,x]]);rivela(t)};
 const tutteB=t=>t.bracket.parti.flatMap(p=>p.c.flatMap(c=>c.p)),trovaB=(t,k)=>tutteB(t).find(x=>x.k===k);
 const fonti=x=>[x.a,x.b].map(s=>s.v||s.p).filter(Boolean);
 // Partite precedenti con un video non ancora visto: scoprire questa casella ne anticipa l'esito.
 const anticipa=(t,k,s=new Set())=>{for(const f of fonti(trovaB(t,k)))if(!s.has(f)){s.add(f);anticipa(t,f,s)}return s};
 const nonViste=(t,k)=>[...anticipa(t,k)].map(f=>trovaB(t,f)).filter(x=>x.m&&!is(t.id,x.m));
-const vis=t=>!t.bracket.coperto||ent[t.id];
+const vis=t=>!t.bracket.coperto||is(t.id,'_e');
 // Bracket compatto sopra l'elenco: ogni casella ha una lettera, la stessa della riga del video.
 const CW=108,CG=12,CP=58,CH=50,CT=22;let telo=!matchMedia('(max-width:700px)').matches;
 // Chi ha vinto si segna solo se e' gia' rivelato: serve aver scoperto la casella dopo, dove arriva il vincente o il perdente. La finalissima non ne ha.
-const vinta=(t,x)=>{for(const y of tutteB(t))if(sco[t.id]?.has(y.k)){const i=[y.a,y.b].findIndex(s=>(s.v||s.p)===x.k);if(i<0)continue;const q=names(y.chi).split(' vs ')[i],n=names(x.chi).split(' vs ');return n.indexOf(q)^([y.a,y.b][i].p?1:0)}return-1};
-const dentroC=(t,x)=>{const w=vinta(t,x);const L=k=>trovaB(t,k).l,su=sco[t.id]?.has(x.k),n=names(x.chi).split(' vs '),noti=x.a.n&&x.b.n&&vis(t),
+const vinta=(t,x)=>{for(const y of tutteB(t))if(scoB(t,y)){const i=[y.a,y.b].findIndex(s=>(s.v||s.p)===x.k);if(i<0)continue;const q=names(y.chi).split(' vs ')[i],n=names(x.chi).split(' vs ');return n.indexOf(q)^([y.a,y.b][i].p?1:0)}return-1};
+const dentroC=(t,x)=>{const w=vinta(t,x);const L=k=>trovaB(t,k).l,su=scoB(t,x),n=names(x.chi).split(' vs '),noti=x.a.n&&x.b.n&&vis(t),
  r=[x.a,x.b].map((s,i)=>`<span${w>=0&&(su||s.n&&vis(t))?w===i?' class="vince" title="Ha vinto"':' class="perde"':''}>${su?pl(n[i]):s.n?vis(t)?pl(names(s.n)):'<span class="da">Partecipante</span>':`<span class="da">${s.v?'Vincente':'Perdente'} ${L(s.v||s.p)}</span>`}</span>`).join('');
  return noti?`<div class="no">${r}</div>`:`<button type="button" class="no" data-k="${x.k}" aria-expanded="${!!su}" aria-label="Partita ${x.l}: ${su?'copri':'mostra'} i giocatori">${r}</button>`};
 function parteC(t,p){const pos={};let alto=0,fili='',h='';
@@ -321,21 +323,20 @@ const testaC=t=>{const c=t.bracket.coperto;return`<div class="bh">${c?`<button t
 const sopra=t=>t.bracket?`<details class="cb"${telo?' open':''}><summary>Bracket</summary>${testaC(t)}<div class="cc">${t.bracket.parti.map(p=>parteC(t,p)).join('')}</div></details>`:'';
 const rigaDi=m=>[...box.querySelectorAll('li input')].find(i=>i.dataset.m===m)?.closest('li');
 const lettere=t=>{if(t.bracket)tutteB(t).filter(x=>x.m).forEach(x=>rigaDi(x.m)?.querySelector('.fa b').insertAdjacentHTML('afterbegin',`<button type="button" class="lt" data-x="${x.k}" title="Vedi nel bracket" aria-label="Vedi la partita ${x.l} nel bracket">${x.l}</button>`))};
-const disegnaC=t=>{box.querySelector('.bh').outerHTML=testaC(t);tutteB(t).forEach(x=>box.querySelector(`.cx[data-x="${x.k}"] .in-c`).innerHTML=dentroC(t,x))};
+// Riscrive solo cio' che e' cambiato, per non togliere il fuoco alla casella premuta.
+const metteC=(e,h)=>{if(e.ultimo!==h){e.innerHTML=h;e.ultimo=h}};
+const disegnaC=t=>{const h=box.querySelector('.bh'),n=testaC(t);if(h.ultimo!==n){h.outerHTML=n;box.querySelector('.bh').ultimo=n}tutteB(t).forEach(x=>metteC(box.querySelector(`.cx[data-x="${x.k}"] .in-c`),dentroC(t,x)))};
 const segnaC=(m,v,n)=>{const c=box.querySelector(`.cx[data-m="${m}"]`);c?.classList.toggle('vi',v);c?.classList.toggle('pross',n)};
 const liscio=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',lampeggia=x=>{box.querySelectorAll('.arriva,.qui,.fonte').forEach(y=>y.classList.remove('arriva','qui','fonte'));x.classList.add('arriva');setTimeout(()=>x.classList.remove('arriva'),2500)};
 const via=()=>document.getElementById('avv')?.remove();
-// Scoprire qui o nella riga e' la stessa cosa: le due viste restano uguali.
-const scopriB=(t,k,on)=>{const s=sco[t.id]??=new Set();on?s.add(k):s.delete(k);disegnaC(t);const m=trovaB(t,k).m,b=m&&rigaDi(m)?.querySelector('.gi');if(b&&(b.getAttribute('aria-expanded')==='true')!==on)b.click()};
 document.addEventListener('click',e=>{if(!e.target.closest('#avv'))via()},true);addEventListener('scroll',via,{passive:true,capture:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')via()});
 box.addEventListener('click',e=>{const t=cur();if(!t?.bracket)return;
- const gi=e.target.closest('.gi');if(gi){setTimeout(()=>{const m=gi.closest('li')?.querySelector('input')?.dataset.m,x=tutteB(t).find(y=>y.m===m),on=gi.getAttribute('aria-expanded')==='true';if(x&&!!sco[t.id]?.has(x.k)!==on)scopriB(t,x.k,on)});return}
- if(e.target.closest('[data-e]')){ent[t.id]=!ent[t.id];disegnaC(t);box.querySelector('[data-e]').focus();return}
+ if(e.target.closest('[data-e]')){ricorda(t,'_e',!is(t.id,'_e'));box.querySelector('[data-e]').focus();return}
  const l=e.target.closest('.lt');if(l){const d=box.querySelector('.cb');telo=d.open=true;const c=d.querySelector(`.cx[data-x="${l.dataset.x}"]`);c.scrollIntoView({block:'center',inline:'center',behavior:liscio()});lampeggia(c);c.querySelector('.le').focus({preventScroll:true});return}
  const c=e.target.closest('.cx');if(!c)return;const k=c.dataset.x;
  if(e.target.closest('button.le')){const li=rigaDi(c.dataset.m);li.scrollIntoView({block:'center',behavior:liscio()});lampeggia(li);li.querySelector('.go').focus({preventScroll:true});return}
- if(!e.target.closest('button.no'))return;const on=!sco[t.id]?.has(k),q=on?nonViste(t,k).length:0;
- const fai=()=>{scopriB(t,k,on);box.querySelector(`.cx[data-x="${k}"] button.no`)?.focus({preventScroll:true})};
+ if(!e.target.closest('button.no'))return;const xk=trovaB(t,k),on=!scoB(t,xk),q=on?nonViste(t,k).length:0;
+ const fai=()=>{ricorda(t,kB(xk),on);box.querySelector(`.cx[data-x="${k}"] button.no`)?.focus({preventScroll:true})};
  if(!q)return fai();
  const r=c.getBoundingClientRect(),d=document.createElement('div');d.id='avv';d.innerHTML=`Anticipa ${q===1?'una partita che non hai visto':q+' partite che non hai visto'}.<button type="button">Mostra lo stesso</button>`;document.body.append(d);
  d.style.left=Math.max(8,Math.min(r.left,innerWidth-228))+'px';d.style.top=(r.bottom+d.offsetHeight+90>innerHeight?r.top-d.offsetHeight-6:r.bottom+6)+'px';d.querySelector('button').focus({preventScroll:true});d.querySelector('button').onclick=()=>{via();fai()}});
@@ -354,8 +355,10 @@ addEventListener('hashchange',()=>show(true));
 // La barra in alto compare quando il link "Tutti i tornei" dell'intestazione esce dallo schermo.
 const barraSu=()=>{$('su').hidden=$('back').hidden||$('back').getBoundingClientRect().bottom>0};
 addEventListener('scroll',barraSu,{passive:true});addEventListener('resize',barraSu);
-box.addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b||e.target.closest('.pl i'))return;const d=b.querySelector('.due,.err'),on=!d;d?.remove();
- if(on){const x=names(b.dataset.c);b.insertAdjacentHTML('beforeend',x.includes(' vs ')?sfida(x,' vs ','vs'):`<span class="err">${esc(x)}</span>`)}b.setAttribute('aria-expanded',on)});
+// Mette righe e bracket d'accordo con i nomi rivelati dal profilo.
+const rivela=t=>{box.querySelectorAll('.gi').forEach(b=>{const on=is(t.id,'_n'+b.closest('li').querySelector('input').dataset.m);if((b.getAttribute('aria-expanded')==='true')===on)return;b.querySelector('.due,.err')?.remove();
+ if(on){const x=names(b.dataset.c);b.insertAdjacentHTML('beforeend',x.includes(' vs ')?sfida(x,' vs ','vs'):`<span class="err">${esc(x)}</span>`)}b.setAttribute('aria-expanded',on)});if(t.bracket)disegnaC(t)};
+box.addEventListener('click',e=>{const b=e.target.closest('.gi'),t=cur();if(!b||!t||e.target.closest('.pl i'))return;ricorda(t,'_n'+b.closest('li').querySelector('input').dataset.m,b.getAttribute('aria-expanded')!=='true')});
 // Riquadri di note e accoppiamenti: uno per volta, sopra la pagina.
 const riquadro=b=>box.querySelectorAll('.nota>button').forEach(x=>{const su=x===b&&x.nextElementSibling.hidden;x.nextElementSibling.hidden=!su;x.setAttribute('aria-expanded',su)});
 document.addEventListener('click',e=>{if(!e.target.closest('.nota>div'))riquadro(e.target.closest('.nota>button'))});
@@ -373,7 +376,7 @@ const refresh=()=>{const t=cur();if(!t)return home();const g=seen[t.id]||{},p=t.
  const next=ult&&tasto(t.id,ult.id,ult.url)==='Riprendi'?ult:p.find(m=>!is(t.id,m.id));
  box.querySelectorAll('.go,.tutto').forEach(a=>{const li=a.closest('li'),i=li?.querySelector('input'),m=a.dataset.m||i.dataset.m,v=visto(t.id,m,a.href),q=a.parentElement.querySelector('.prog'),iniz=/^Visti /.test(v);
   q.textContent=iniz?v:v||li&&is(t.id,m)?'Vista':'';q.classList.toggle('iniz',iniz);if(!li)return;
-  i.checked=is(t.id,m);li.classList.toggle('seen',i.checked);li.classList.toggle('next',m===next?.id);segnaC(m,i.checked,m===next?.id);a.innerHTML=logo(a.href)+tasto(t.id,m,a.href)})};
+  i.checked=is(t.id,m);li.classList.toggle('seen',i.checked);li.classList.toggle('next',m===next?.id);segnaC(m,i.checked,m===next?.id);a.innerHTML=logo(a.href)+tasto(t.id,m,a.href)});rivela(t)};
 
 const ready=Promise.all([fetch('tornei.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('giocatori.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,g])=>{list=j;gio=g;riunisci(seen);if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
 $('io').onclick=()=>{store.del('vod-profilo');scegli()};
