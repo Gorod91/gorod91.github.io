@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
     private static final long VECCHIA_MS = 30 * 60 * 1000L;
 
     private WebView web;
+    private Grande grande;
     private boolean errore, visibile;
     private long fermaDa;
 
@@ -93,7 +94,12 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        setContentView(web);
+        if (getResources().getBoolean(R.bool.quattrok) && Build.VERSION.SDK_INT >= 30) {
+            if (grande != null) grande.togli();
+            grande = new Grande(this, web, this::tasto);
+            setContentView(grande.vista);
+            grande.vista.requestFocus();
+        } else setContentView(web);
         web.requestFocus();
         carica();
     }
@@ -114,23 +120,29 @@ public class MainActivity extends Activity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
+        KeyEvent x = tasto(e);
+        return x == null || (grande != null ? grande.manda(x) : super.dispatchKeyEvent(x));
+    }
+
+    /** Il tasto da passare alla pagina, o null se e' gia' stato usato qui. */
+    private KeyEvent tasto(KeyEvent e) {
         int k = e.getKeyCode();
         boolean ok = k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_NUMPAD_ENTER
                 || k == KeyEvent.KEYCODE_BUTTON_A;
         if (errore && ok) {
             if (e.getAction() == KeyEvent.ACTION_UP) carica();
-            return true;
+            return null;
         }
         if (k == KeyEvent.KEYCODE_BACK) {
             if (e.getAction() == KeyEvent.ACTION_UP && !e.isCanceled()) indietro();
-            return true;
+            return null;
         }
         // Per la pagina OK e' sempre Invio.
         if (ok && k != KeyEvent.KEYCODE_ENTER) {
-            return super.dispatchKeyEvent(new KeyEvent(e.getDownTime(), e.getEventTime(), e.getAction(),
-                    KeyEvent.KEYCODE_ENTER, e.getRepeatCount()));
+            return new KeyEvent(e.getDownTime(), e.getEventTime(), e.getAction(),
+                    KeyEvent.KEYCODE_ENTER, e.getRepeatCount());
         }
-        return super.dispatchKeyEvent(e);
+        return e;
     }
 
     /** Indietro lo decide la pagina; se non ha dove tornare si esce. */
@@ -166,6 +178,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (grande != null) grande.togli();
         web.destroy();
         super.onDestroy();
     }
@@ -210,6 +223,21 @@ public class MainActivity extends Activity {
     }
 
     private class Ponte {
+        /** Vero solo nell'app "VOD SC2 4K" quando la pagina e' disegnata a 3840x2160. */
+        @JavascriptInterface
+        public boolean quattroK() {
+            return grande != null;
+        }
+
+        /** Per capire cosa fa la TV: uscita HDMI in corso, misura dell'interfaccia, versione di Android. */
+        @JavascriptInterface
+        public String schermo() {
+            android.view.Display.Mode m = getWindowManager().getDefaultDisplay().getMode();
+            android.util.DisplayMetrics d = getResources().getDisplayMetrics();
+            return "uscita " + m.getPhysicalWidth() + "×" + m.getPhysicalHeight() + " a " + Math.round(m.getRefreshRate())
+                    + " Hz, interfaccia " + d.widthPixels + "×" + d.heightPixels + ", Android " + Build.VERSION.RELEASE;
+        }
+
         /** Dalla 2 c'e' youtube.js: qualita' vera e formati leggeri. */
         @JavascriptInterface
         public int versione() {
