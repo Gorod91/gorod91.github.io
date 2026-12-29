@@ -97,7 +97,7 @@ main{overflow:hidden}
 </div>
 <div id="cine" hidden>
 <div id="stage"><div id="vid"></div><div id="velo" hidden><p id="vt"></p><button type="button" class="b" data-f id="vb"></button></div></div>
-<div class="pc"><div class="fila"><span id="pe"></span><div id="linea" data-f tabindex="0" role="slider" aria-label="Posizione nel video"><i></i></div><span id="lampo"></span><span id="aiuto">◀ ▶ 10 secondi · OK pausa · ▼ comandi</span></div>
+<div class="pc"><div class="fila"><span id="pe"></span><div id="linea" data-f tabindex="0" role="slider" aria-label="Posizione nel video"><i></i></div><span id="lampo"></span><span id="aiuto">◀ ▶ 10 secondi · OK pausa · ▼ comandi · ▲ nascondi</span></div>
 <div id="sotto"><p id="pn"></p><div id="tasti"></div></div></div>
 </div>
 <script>
@@ -234,7 +234,8 @@ const js={},load=u=>js[u]??=new Promise((ok,no)=>{const k=document.createElement
 const C=$('cine'),St=$('stage');let P=null,giro=0,pannello=false,quieto,scade=0,battito;
 const velo=(x,b,f)=>{const v=$('velo');v.hidden=!x;$('vt').textContent=x||'';$('vb').hidden=!b;$('vb').textContent=b||'';$('vb').onclick=f||(()=>P?.play?.());if(x&&b)metti($('vb'));else if(P&&document.activeElement===document.body)$('linea').focus()};
 // Tre stati: nascosti, una riga sola (posizione), tutti i comandi.
-const comandi=tutti=>{C.classList.remove('fermo');C.classList.toggle('riga1',!tutti);if(!C.contains(document.activeElement)&&$('velo').hidden)$('linea').focus({preventScroll:true});clearTimeout(quieto);quieto=setTimeout(()=>{if((P?.on||P?.notte)&&!P.avviso){if(!P.notte)$('linea').focus({preventScroll:true});pannello&&(pannello=false,tasti());C.classList.add('fermo')}},tutti?6000:2500)};
+const nascondi=()=>{clearTimeout(quieto);if(!P.notte)$('linea').focus({preventScroll:true});if(pannello){pannello=false;tasti()}C.classList.add('fermo')};
+const comandi=tutti=>{C.classList.remove('fermo');C.classList.toggle('riga1',!tutti);if(!C.contains(document.activeElement)&&$('velo').hidden)$('linea').focus({preventScroll:true});clearTimeout(quieto);quieto=setTimeout(()=>{if((P?.on||P?.notte)&&!P.avviso)nascondi()},tutti?6000:2500)};
 const avviso=x=>{P.avviso=!!x;$('pn').textContent=x||P.nome;$('pn').classList.toggle('avviso',!!x);if(x)comandi(true)};
 let tl;const lampo=x=>{$('lampo').textContent=x;clearTimeout(tl);tl=setTimeout(()=>$('lampo').textContent='',1500)};
 const nomeQ=x=>x.group==='auto'?'Automatica':x.name.replace('(Source)','(originale)');
@@ -298,11 +299,12 @@ function tastoVideo(e,d,ok){const fermi=C.classList.contains('fermo'),a=document
  if(e.key==='MediaPlay'||e.key==='MediaPause'){e.preventDefault();if((e.key==='MediaPlay')!==P.on)comando('pp');return}
  if(!d&&!ok)return;
  if(P.notte&&fermi)return comandi(false);
+ // Su nasconde subito i comandi; se c'e' un messaggio con un pulsante, invece, ci va sopra.
+ if(d==='Up'){if(!$('velo').hidden&&!$('vb').hidden)return $('vb').focus();if(P.avviso){$('linea').focus();return}if(!fermi)nascondi();return}
  if(linea){if(d==='Left'||d==='Right'){salta(d==='Left'?-10:10);return comandi(!C.classList.contains('riga1')&&!fermi)}
-  if(d){comandi(true);if(d==='Down')$('tasti').children[0]?.focus();else if(!$('velo').hidden&&!$('vb').hidden)$('vb').focus();return}
+  if(d){comandi(true);$('tasti').children[0]?.focus();return}
   if(!e.repeat)comando('pp');return comandi(false)}
- comandi(true);if(d==='Up'&&a.closest('#tasti')){const r=a.getBoundingClientRect();muoviF('Up');if(document.activeElement.getBoundingClientRect().top===r.top)$('linea').focus();if(document.activeElement===$('linea'))comandi(false);return}
- if(d)return muoviF(d);if(!e.repeat)a.click()}
+ comandi(true);if(d)return muoviF(d);if(!e.repeat)a.click()}
 St.onclick=e=>{if(e.target.closest('#velo')||!P)return;comando('pp');comandi(true)};
 $('linea').onclick=()=>comando('pp');
 function chiudi(){const me=P;if(!me)return;acceso(false);if(!me.finito&&!me.attesa)segna(me);salva();giro++;clearTimeout(me.att);clearTimeout(me.attesa);clearInterval(me.giro);me.fine?.();P=null;clearTimeout(quieto);if(!scade)clearInterval(battito);$('vid').innerHTML='';C.hidden=true;$('app').inert=false;
