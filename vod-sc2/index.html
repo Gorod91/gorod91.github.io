@@ -82,6 +82,17 @@ dialog{position:fixed;inset:0;z-index:10;width:100%;height:100dvh;max-width:none
 #menu .testa{margin-bottom:4px;font-weight:600;border-bottom:1px solid var(--line);border-radius:9px 9px 0 0}
 #menu [role=menuitemradio] svg{stroke:var(--hot);visibility:hidden}#menu [aria-checked=true]{color:var(--hot)}#menu [aria-checked=true] svg{visibility:visible}
 .solo{display:none!important}#cine.nat .solo{display:inline-flex!important}#cine.nat .pc>#bar,#cine.nat .cr>:not(.sempre,.solo,#pn){display:none}
+/* Hotkey visibili, solo su PC (mouse o trackpad): scritte piccole sotto i pulsanti, dentro la barra che resta alta uguale, mai sopra il video. */
+@media(hover:hover) and (pointer:fine){
+#cine .cr [data-h]{position:relative}
+#cine .cr .i{padding-bottom:15px;border-radius:10px}
+#cine .cr>:not(.i,.vo,.b){margin-bottom:15px}
+#cine .cr .vo input{margin-bottom:15px!important}
+#cine .cr [data-h]::after{content:attr(data-h);position:absolute;left:0;right:0;bottom:1px;color:var(--soft);font:400 12px/16px Figtree,system-ui,sans-serif;text-align:center;white-space:nowrap;pointer-events:none}
+#cine .cr .vo{min-width:74px}#cine .cr .vo::after{left:46px;right:auto}
+/* Il tasto premuto si accende: cambia solo il colore */
+#cine .cr .giu[data-h]::after{color:var(--hot)}
+}
 #cine:not(.tab) :focus-visible{outline:none}
 #cine.fermo .pc{display:none}#cine.fermo #stage{cursor:none}
 /* Se sotto il video avanza posto (schermi 16:10) la barra tiene il suo spazio e l'immagine non si sposta */
@@ -185,7 +196,7 @@ footer{background:var(--deep);color:var(--soft);padding-block:28px}
 <dialog id="play" aria-labelledby="pn"><div id="cine">
 <div id="stage"><div id="vid"></div><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Riproduci</button></div></div>
 <div class="pc"><input type="range" id="bar" min="0" max="60" step="1" value="0" aria-label="Posizione, fino al punto più avanti raggiunto">
-<div class="cr"><button type="button" class="i" id="pp" data-k="pp"></button><button type="button" class="i" data-k="-60" data-i="m60" aria-label="Indietro di 1 minuto" title="Indietro di 1 min (J o Maiusc ←)"></button><button type="button" class="i" data-k="-10" data-i="m10" aria-label="Indietro di 10 secondi" title="Indietro di 10 s (←)"></button><button type="button" class="i" data-k="10" data-i="p10" aria-label="Avanti di 10 secondi" title="Avanti di 10 s (→)"></button><button type="button" class="i" data-k="60" data-i="p60" aria-label="Avanti di 1 minuto" title="Avanti di 1 min (L o Maiusc →)"></button><span class="vo"><button type="button" class="i" id="mu" data-k="mu"></button><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume"></span><button type="button" class="b main" id="suona" data-k="mu" hidden>Attiva audio</button><span id="pe"></span><span id="lampo" aria-hidden="true"></span><b id="pn"></b><button type="button" class="b solo" data-k="nat">Nascondi durata</button><button type="button" class="i" id="ing" data-i="ruota" aria-label="Impostazioni" title="Impostazioni" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i sempre" data-k="fs"></button><button type="button" class="i sempre" id="px" data-i="chiudi" aria-label="Chiudi il video" title="Chiudi (Esc)"></button></div></div>
+<div class="cr"><button type="button" class="i" id="pp" data-k="pp" data-h="Spazio"></button><button type="button" class="i" data-k="-60" data-h="⇧ ←" data-i="m60" aria-label="Indietro di 1 minuto" title="Indietro di 1 min (J o Maiusc ←)"></button><button type="button" class="i" data-k="-10" data-h="←" data-i="m10" aria-label="Indietro di 10 secondi" title="Indietro di 10 s (←)"></button><button type="button" class="i" data-k="10" data-h="→" data-i="p10" aria-label="Avanti di 10 secondi" title="Avanti di 10 s (→)"></button><button type="button" class="i" data-k="60" data-h="⇧ →" data-i="p60" aria-label="Avanti di 1 minuto" title="Avanti di 1 min (L o Maiusc →)"></button><span class="vo" data-h="↑ ↓"><button type="button" class="i" id="mu" data-k="mu" data-h="M"></button><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume"></span><button type="button" class="b main" id="suona" data-k="mu" hidden>Attiva audio</button><span id="pe"></span><span id="lampo" aria-hidden="true"></span><b id="pn"></b><button type="button" class="b solo" data-k="nat">Nascondi durata</button><button type="button" class="i" id="ing" data-i="ruota" aria-label="Impostazioni" title="Impostazioni" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i sempre" data-k="fs" data-h="F"></button><button type="button" class="i sempre" id="px" data-h="Esc" data-i="chiudi" aria-label="Chiudi il video" title="Chiudi (Esc)"></button></div></div>
 <div id="menu" role="menu" hidden></div>
 </div></dialog>
 
@@ -482,12 +493,14 @@ St.onclick=e=>{if(e.target.closest('#velo'))return;if(!$('menu').hidden)return m
 $('px').onclick=()=>chiudi();
 D.addEventListener('close',()=>{clearTimeout(clic);clic=null;$('suona').hidden=true;if(P&&!P.finito)segna(P);salva();giro++;clearTimeout(P?.att);clearTimeout(P?.muta);clearInterval(P?.giro);P?.fine?.();P=null;media(false);$('vid').innerHTML='';esciFs();if(list.length&&io)refresh()});
 addEventListener('pagehide',()=>{if(P&&!P.finito)segna(P);salva()});
+// La scritta del tasto premuto si accende per un attimo.
+const accendi=k=>{muovi();C.querySelectorAll(k==='su'||k==='giu'?'.vo':`.i[data-k="${k}"]`).forEach(b=>{b.classList.add('giu');clearTimeout(b.tg);b.tg=setTimeout(()=>b.classList.remove('giu'),220)})};
 // Tastiera: spazio vale sempre play/pausa, anche se il fuoco e' su un pulsante (che si attiva con Invio).
 document.addEventListener('keydown',e=>{if(!D.open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='Tab')C.classList.add('tab');
  if(e.key==='Escape'){if(!$('menu').hidden)return menu(false);if(inFs())return;return C.classList.contains('pieno')?esciFs():chiudi()}
  const k=e.key===' '?'pp':e.key==='ArrowLeft'?(e.shiftKey?'-60':'-10'):e.key==='ArrowRight'?(e.shiftKey?'60':'10'):{j:'-60',k:'pp',l:'60',f:'fs',m:'mu',arrowup:'su',arrowdown:'giu'}[e.key.toLowerCase()];
- if(k){e.preventDefault();if(!e.repeat||+k||k==='su'||k==='giu')comando(k)}});
+ if(k){e.preventDefault();accendi(k);if(!e.repeat||+k||k==='su'||k==='giu')comando(k)}});
 document.addEventListener('keyup',e=>{if(D.open&&e.key===' ')e.preventDefault()});
 // Schermo intero: quello del browser dove c'e' (con prefisso su Safari vecchi), altrimenti il video riempie la pagina (iPhone).
 let quieto,scopri=false;const muovi=()=>{const pc=C.querySelector('.pc');C.classList.remove('fermo');C.classList.toggle('posto',innerHeight-innerWidth*9/16>=pc.offsetHeight);clearTimeout(quieto);quieto=setTimeout(()=>{if(P?.on&&!P.nat&&!P.trascina&&$('menu').hidden)C.classList.add('fermo')},3000)};
