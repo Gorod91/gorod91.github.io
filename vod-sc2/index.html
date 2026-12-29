@@ -550,6 +550,8 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
  try{
   if(v.y){await load('https://www.youtube.com/iframe_api');while(!self.YT?.Player){await new Promise(k=>setTimeout(k,60));if(!qui())return}if(!qui())return;
    const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:da,controls:nat?1:0,disablekb:nat?0:1,fs:nat?1:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===3?clearTimeout(me.tit):q===0&&finito()},onError:()=>{clearTimeout(me.att);clearTimeout(me.muta);qui()&&velo(v.k!==v.m?'YouTube non permette di vedere qui questo video. Chiudi e scegli un altro cast.':'YouTube non permette di vedere qui questo video. Aprilo dal menu delle impostazioni.')}}});
+   // Pubblicita' prima del video: YouTube non la dice "partita", ma il suo tempo scorre. Si scopre, se no si sentirebbe solo l'audio.
+   const spia=setInterval(()=>{if(!qui()||me.visto)return clearInterval(spia);const c=y.getCurrentTime?.(),d=c-me.pt;me.pt=c;if(d>0&&d<2)me.pn=(me.pn||0)+1;else if(d)me.pn=0;if(me.pn>1){clearTimeout(me.att);clearTimeout(me.muta);velo('')}},300);
    // Durante le pubblicita' YouTube da' il tempo della pubblicita': si tiene l'ultima posizione buona.
    const tempo=()=>{const c=y.getCurrentTime(),q=y.getPlayerState();return(q===1||q===2)&&(nat||c>=me.zero-30)?c:me.pos??da};
    Object.assign(me,{play:()=>y.playVideo(),pause:()=>y.pauseVideo(),ora:()=>me.da?tempo():da,vai:n=>y.seekTo(n,true),zitto:m=>m?y.mute():y.unMute(),volume:n=>y.setVolume(n),fine:()=>{try{y.destroy()}catch(e){}}});
