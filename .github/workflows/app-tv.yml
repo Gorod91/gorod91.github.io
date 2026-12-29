@@ -1,0 +1,25 @@
+# Costruisce l'app per Google TV quando cambia app-tv. Il file esce senza firma, sul ramo app-tv-build:
+# si firma a parte perche' il repository e' pubblico. Il sito non passa da qui.
+name: App TV
+on:
+  push:
+    branches: [main, app-tv]
+    paths: [app-tv/**, .github/workflows/app-tv.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.11.1 }
+      - run: gradle -p app-tv lintRelease assembleRelease --no-daemon
+      - run: |
+          mkdir /tmp/o && cp app-tv/app/build/outputs/apk/release/app-release-unsigned.apk /tmp/o/ && cd /tmp/o
+          echo "$GITHUB_SHA" > commit.txt
+          git init -q && git checkout -q -b app-tv-build && git add . 
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build $GITHUB_SHA"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" app-tv-build
