@@ -267,9 +267,10 @@ function muoviF(d){const a=document.activeElement,tutti=visibili();if(!tutti.len
 // Indietro: chiude il pannello, poi il video, poi il torneo. Risponde no quando non c'e' piu' dove tornare, e l'app si chiude.
 window.tvIndietro=()=>{if(P&&pannello){pannello=false;tasti();$('tasti').children[0]?.focus();comandi(true);return true}if(!P&&document.activeElement?.dataset.az){metti(perId('x'+casella));return true}if(P||!$('app').hidden&&dovesono.v!=='home'){indietro();return true}return false};
 window.tvPausa=()=>{if(P?.on)comando('pp');salva()};
-addEventListener('message',e=>{if(e.data?.vodtv==='audio'&&/^https:\/\/(player\.twitch\.tv|www\.youtube(-nocookie)?\.com)$/.test(e.origin)&&P)P.mutoVero=!!e.data.muto});
+addEventListener('message',e=>{if(e.data?.vodtv==='audio'&&/^https:\/\/(player\.twitch\.tv|www\.youtube(-nocookie)?\.com)$/.test(e.origin)&&P)P.mutoVero=!!e.data.muto;
+ if(e.data?.vodtv==='qualita'&&/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)&&P?.v.y&&P.da)qualitaYT(P,e.data)});
 let conTasti=false,conCursore=false;
-const suggerisci=()=>{const s=conCursore&&!conTasti&&!APP?'Per usare le frecce in TV Bro: tieni premuto OK, poi premi freccia giù (navigazione diretta).':'Frecce per spostarti, OK per scegliere.';$('guida').textContent=s;if($('guida2'))$('guida2').textContent=s};
+const suggerisci=()=>{const s=APP&&!APP.versione?'C’è una versione nuova dell’app: apri questo sito in TV Bro e premi “Installa l’app”.':conCursore&&!conTasti&&!APP?'Per usare le frecce in TV Bro: tieni premuto OK, poi premi freccia giù (navigazione diretta).':'Frecce per spostarti, OK per scegliere.';$('guida').textContent=s;if($('guida2'))$('guida2').textContent=s};
 addEventListener('pointermove',e=>{if(!e.movementX&&!e.movementY)return;if(!conCursore){conCursore=true;suggerisci()}if(P)comandi(true)});
 const TASTI={37:'Left',38:'Up',39:'Right',40:'Down',ArrowLeft:'Left',ArrowUp:'Up',ArrowRight:'Right',ArrowDown:'Down'};
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -290,8 +291,18 @@ const nascondi=()=>{clearTimeout(quieto);if(!P.notte)$('linea').focus({preventSc
 const comandi=tutti=>{C.classList.remove('fermo');C.classList.toggle('riga1',!tutti);if(!C.contains(document.activeElement)&&$('velo').hidden)$('linea').focus({preventScroll:true});clearTimeout(quieto);quieto=setTimeout(()=>{if((P?.on||P?.notte)&&!P.avviso)nascondi()},tutti?6000:2500)};
 const avviso=x=>{P.avviso=!!x;$('pn').textContent=x||P.nome;$('pn').classList.toggle('avviso',!!x);if(x)comandi(true)};
 let tl;const lampo=x=>{$('lampo').textContent=x;clearTimeout(tl);tl=setTimeout(()=>$('lampo').textContent='',1500)};
+// YouTube: la qualita' si sceglie davvero solo dentro l'app (youtube.js), che ogni secondo manda qui elenco, qualita' in corso e fotogrammi persi.
+// Finche' non si sceglie nulla, se la TV ne perde piu' di uno su dieci per 10 secondi si scende a 720p e ci si resta.
+const qualitaYT=(me,d)=>{if(!me.ql?.length){if(!d.lista?.length)return;const q=store.get('vod-qualita-yt');me.ql=[{group:'auto',name:'Auto'},...d.lista.map(x=>({group:x.q,name:x.nome}))];me.qk='vod-qualita-yt';
+  me.setQ=q=>$('vid').querySelector('iframe')?.contentWindow.postMessage({vodtv:'scegli',q},'https://www.youtube-nocookie.com');me.qc=q&&me.ql.some(x=>x.group===q)?q:'auto';if(d.scelta!==me.qc)me.setQ(me.qc);tasti()}
+ const f=me.fot??={p:d.persi,t:d.tot,n:0,ok:Date.now()+8000},t=d.tot-f.t,p=d.persi-f.p,ora=me.ql.find(x=>x.group===d.ora)?.name||d.ora;
+ if(t<0||p<0||me.attesa||salto(me)||Date.now()<f.ok)Object.assign(f,{p:d.persi,t:d.tot});
+ else if(t>=150){f.pct=Math.round(p/t*100);f.n=p/t>.1?f.n+1:0;f.p=d.persi;f.t=d.tot;
+  if(f.n>1&&!store.get('vod-qualita-yt')&&/^hd(1080|1440|2160)|^highres/.test(d.ora)&&me.ql.some(x=>x.group==='hd720')){store.set('vod-qualita-yt',me.qc='hd720');me.setQ('hd720');me.fot=null;lampo('Passo a 720p');tasti()}}
+ me.info=`Ora: ${ora}, formato ${/av01/.test(d.codec)?'AV1':/vp0?9/.test(d.codec)?'VP9':/avc1/.test(d.codec)?'H.264':'sconosciuto'}${f.pct==null?'':`, fotogrammi persi ${f.pct}%`}`;if(pannello)info()};
+const info=()=>{if(P&&!P.avviso)$('pn').textContent=pannello&&P.info||P.nome};
 const nomeQ=x=>x.group==='auto'?'Automatica':x.name.replace('(Source)','(originale)');
-function tasti(){if(!P)return;const k=document.activeElement?.dataset?.k,n=Math.max(0,Math.ceil((scade-Date.now())/6e4));
+function tasti(){if(!P)return;info();const k=document.activeElement?.dataset?.k,n=Math.max(0,Math.ceil((scade-Date.now())/6e4));
  const T=pannello?[['chiudi','Indietro'],...(P.ql||[]).map(x=>['q:'+x.group,nomeQ(x)+(x.group===P.qc?' ✓':'')])]
  :[...(P.muto?[['mu','Attiva audio']]:[]),['pp',P.on?'Pausa':'Riproduci'],['-60','−1 min'],['60','+1 min'],['prec','Video precedente',!vicino(-1)],['succ','Video successivo',!vicino(1)],['ini','Ricomincia'],['tm',scade?`Sleep: ${n} min`:'Sleep'],...(scade?[['tmx','Togli Sleep']]:[]),...(P.ql?.length?[['qual','Qualità']]:[]),['esci','Elenco']];
  const h=T.map(([a,b,no])=>`<button type="button" class="b" data-f data-k="${esc(a)}"${no?' disabled':''}${IK[a]?` aria-label="${esc(b)}">${ic(a)}`:'>'+esc(b)}</button>`).join(''),el=$('tasti');if(el.ultimo===h)return;el.ultimo=h;el.innerHTML=h;
@@ -346,7 +357,7 @@ function comando(k){const me=P;if(!me)return;
  if(k==='prec'||k==='succ')return passa(k==='succ'?1:-1);
  if(k==='tm')return timer();if(k==='tmx')return timer(true);
  if(k==='qual'||k==='chiudi'){pannello=k==='qual';tasti();return $('tasti').children[0]?.focus()}
- if(k.startsWith('q:')){const q=k.slice(2);store.set('vod-qualita-tv',q);me.qc=q;me.setQ?.(q);pannello=false;tasti();return $('tasti').children[0].focus()}
+ if(k.startsWith('q:')){const q=k.slice(2);store.set(me.qk||'vod-qualita-tv',q);me.fot=null;me.qc=q;me.setQ?.(q);pannello=false;tasti();return $('tasti').children[0].focus()}
  if(!me.play)return;
  if(k==='pp'){if(!me.on)return me.play();me.ferma=true;return me.pause()}
  if(k==='mu'){me.tmuto=Date.now();me.muto=!me.muto;me.zitto(me.muto);if(!me.muto)me.volume?.(100);return tasti()}
