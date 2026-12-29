@@ -285,7 +285,7 @@ box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)
  if(d.a)return guarda(t,g.partite.find(x=>x.id===d.a),false,d.k);
  if(d.c)return guarda(t,{id:chiave(g,giorno),url:g.completo.url,fase:g.titolo+', giornata intera'},true);
  if(d.n||d.v){const k=d.n?'_n'+d.n:d.v;segno(t.id,k,!is(t.id,k));posto=true;aggiorna();posto=false;return}
- if(d.x){const x=$('ex'),apri=x.dataset.x!==d.x||x.hidden;x.hidden=!apri;x.dataset.x=d.x;if(apri){x.innerHTML=d.x==='nota'?esc(g.nota):`<div class="cp">${g.coppie.map(y=>sfida(y,' – ')).join('')}</div>`;x.scrollIntoView({block:'nearest'})}}});
+ if(d.x){const x=$('ex'),apri=x.dataset.x!==d.x||x.hidden;x.hidden=!apri;x.dataset.x=d.x;if(apri){x.innerHTML=d.x==='nota'?esc(g.nota):`<div class="cp">${g.coppie.map(y=>sfida(y,' – ')).join('')}</div>`;scorri(x)}}});
 $('su').onclick=indietro;$('app-get').onclick=()=>{location.href='app.apk'};$('app-4k').onclick=()=>{location.href='app-4k.apk'};$('io').onclick=()=>{store.del('vod-profilo');scegli()};
 async function scegli(){$('app').hidden=true;io=null;const c=$('chi');c.hidden=false;c.innerHTML='<p>Carico i profili…</p>';let ps;
  try{ps=await rest('vod_profili?select=id,nome,razza,immagine&order=creato')}catch(e){c.innerHTML='<h1>Profili non raggiungibili</h1><div class="riga"><button type="button" class="b" data-f data-a="r">Riprova</button><button type="button" class="b" data-f data-a="s">Continua senza profilo</button></div>';c.onclick=e=>{const a=e.target.dataset.a;a==='r'?scegli():a&&entra(LOCALE)};return metti(c.querySelector('[data-f]'))}
@@ -295,7 +295,14 @@ function entra(p){io=p;fresco=0;if(p.id)store.set('vod-profilo',p);seen=store.ge
  $('io').innerHTML=av(chi(p))+esc(p.nome);$('chi').hidden=true;$('app').hidden=false;mostra(dovesono);sync()}
 
 // ---- Telecomando: le frecce spostano il fuoco sull'elemento piu' vicino in quella direzione.
-const metti=e=>{if(!e)return;e.focus({preventScroll:true});e.scrollIntoView({block:'nearest',inline:'nearest'})};
+// Nell'app 4K la pagina e' piu' alta dello schermo dichiarato dalla TV: la WebView crede visibile solo la meta' alta e, a ogni focus() o scrollIntoView(),
+// farebbe scivolare in su tutta la pagina. Percio' si scorre a mano solo l'elenco, mai con quei due comandi; se scivola lo stesso, si riporta su.
+const scorri=e=>{for(let c=e.closest('.scorre');c;c=c.parentElement?.closest('.scorre')){const r=e.getBoundingClientRect(),q=c.getBoundingClientRect(),m=parseFloat(getComputedStyle(c).scrollPaddingTop)||0;
+ if(r.top<q.top+m)c.scrollTop+=r.top-q.top-m;else if(r.bottom>q.bottom-m)c.scrollTop+=Math.min(r.bottom-q.bottom+m,r.top-q.top-m);
+ if(r.left<q.left+m)c.scrollLeft+=r.left-q.left-m;else if(r.right>q.right-m)c.scrollLeft+=Math.min(r.right-q.right+m,r.left-q.left-m)}};
+const metti=e=>{if(!e)return;e.focus({preventScroll:true});scorri(e)};
+{const f=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(){f.call(this,{preventScroll:true})};
+ const v=window.visualViewport;v?.addEventListener('scroll',()=>{if(v.offsetTop>1||v.offsetLeft>1)root.scrollIntoView({block:'start',inline:'start'})})}
 const zona=()=>P?$('cine'):$('chi').hidden?$('app'):$('chi');
 const visibili=()=>[...zona().querySelectorAll('[data-f]')].filter(e=>e.offsetParent&&!e.disabled);
 function muoviF(d){const a=document.activeElement,tutti=visibili();if(!tutti.length)return;if(!a||!tutti.includes(a))return metti(tutti[0]);
