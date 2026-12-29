@@ -1,11 +1,15 @@
 package io.github.gorod91.vodsc2tv;
 
 import android.app.Activity;
+import android.content.pm.ApplicationInfo;
+import android.hardware.display.DisplayManager;
 import android.media.MediaCodecInfo;
 import android.media.MediaCodecList;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.view.KeyEvent;
 import android.view.WindowManager;
@@ -44,7 +48,37 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle stato) {
         super.onCreate(stato);
-        crea();
+        if (!getResources().getBoolean(R.bool.quattrok) || Build.VERSION.SDK_INT < 30 || !Grande.chiedi4k(this)) {
+            crea();
+            return;
+        }
+        // La TV sta passando a 4K: si parte a cambio fatto, cosi' la pagina nasce gia' della misura giusta.
+        DisplayManager d = getSystemService(DisplayManager.class);
+        Handler h = new Handler(Looper.getMainLooper());
+        DisplayManager.DisplayListener[] l = new DisplayManager.DisplayListener[1];
+        Runnable via = () -> {
+            d.unregisterDisplayListener(l[0]);
+            h.removeCallbacksAndMessages(null);
+            if (web == null && !isDestroyed()) crea();
+        };
+        l[0] = new DisplayManager.DisplayListener() {
+            @Override
+            public void onDisplayAdded(int id) {
+            }
+
+            @Override
+            public void onDisplayRemoved(int id) {
+            }
+
+            @Override
+            public void onDisplayChanged(int id) {
+                if (!Grande.uscita4k(MainActivity.this)) return;
+                h.removeCallbacksAndMessages(null);
+                h.postDelayed(via, 700);
+            }
+        };
+        d.registerDisplayListener(l[0], h);
+        h.postDelayed(via, 4000);
     }
 
     private void crea() {
@@ -94,8 +128,10 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        if (getResources().getBoolean(R.bool.quattrok) && Build.VERSION.SDK_INT >= 30) {
-            if (grande != null) grande.togli();
+        if (grande != null) grande.togli();
+        grande = null;
+        // Se la finestra e' gia' a 3840 punti basta la WebView normale; se resta a 1920 serve la superficie grande.
+        if (getResources().getBoolean(R.bool.quattrok) && Build.VERSION.SDK_INT >= 30 && !Grande.finestra4k(this)) {
             grande = new Grande(this, web, this::tasto);
             setContentView(grande.vista);
             grande.vista.requestFocus();
@@ -107,7 +143,13 @@ public class MainActivity extends Activity {
     private void carica() {
         errore = false;
         acceso(false);
-        web.loadUrl(PAGINA);
+        web.loadUrl(pagina());
+    }
+
+    /** Nelle versioni di prova si puo' aprire la pagina col video finto dentro l'app. */
+    private String pagina() {
+        boolean prova = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        return prova && getIntent().getBooleanExtra("video", false) ? "file:///android_asset/video.html" : PAGINA;
     }
 
     private void mostraErrore() {
@@ -126,6 +168,7 @@ public class MainActivity extends Activity {
 
     /** Il tasto da passare alla pagina, o null se e' gia' stato usato qui. */
     private KeyEvent tasto(KeyEvent e) {
+        if (web == null) return e;
         int k = e.getKeyCode();
         boolean ok = k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER || k == KeyEvent.KEYCODE_NUMPAD_ENTER
                 || k == KeyEvent.KEYCODE_BUTTON_A;
@@ -160,6 +203,7 @@ public class MainActivity extends Activity {
     protected void onStart() {
         super.onStart();
         visibile = true;
+        if (web == null) return;
         web.onResume();
         if (fermaDa > 0 && SystemClock.elapsedRealtime() - fermaDa > VECCHIA_MS) carica();
         fermaDa = 0;
@@ -169,6 +213,7 @@ public class MainActivity extends Activity {
     protected void onStop() {
         super.onStop();
         visibile = false;
+        if (web == null) return;
         fermaDa = SystemClock.elapsedRealtime();
         WebView w = web;
         w.evaluateJavascript("window.tvPausa&&tvPausa()", r -> {
@@ -179,7 +224,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         if (grande != null) grande.togli();
-        web.destroy();
+        if (web != null) web.destroy();
         super.onDestroy();
     }
 
@@ -226,7 +271,8 @@ public class MainActivity extends Activity {
         /** Vero solo nell'app "VOD SC2 4K" quando la pagina e' disegnata a 3840x2160. */
         @JavascriptInterface
         public boolean quattroK() {
-            return grande != null;
+            return grande != null || getResources().getBoolean(R.bool.quattrok) && Build.VERSION.SDK_INT >= 30
+                    && Grande.finestra4k(MainActivity.this);
         }
 
         /** Per capire cosa fa la TV: uscita HDMI in corso, misura dell'interfaccia, versione di Android. */
@@ -235,7 +281,8 @@ public class MainActivity extends Activity {
             android.view.Display.Mode m = getWindowManager().getDefaultDisplay().getMode();
             android.util.DisplayMetrics d = getResources().getDisplayMetrics();
             return "uscita " + m.getPhysicalWidth() + "×" + m.getPhysicalHeight() + " a " + Math.round(m.getRefreshRate())
-                    + " Hz, interfaccia " + d.widthPixels + "×" + d.heightPixels + ", Android " + Build.VERSION.RELEASE;
+                    + " Hz, interfaccia " + d.widthPixels + "×" + d.heightPixels + ", Android " + Build.VERSION.RELEASE
+                    + (grande != null ? ", superficie grande" : ", finestra normale");
         }
 
         /** Dalla 2 c'e' youtube.js: qualita' vera e formati leggeri. */

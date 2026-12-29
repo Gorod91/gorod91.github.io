@@ -9,13 +9,12 @@ apri
 # Appena acceso il simulatore i servizi di Google si aggiornano e il sistema chiude le app che li usano: si aspetta e si riapre.
 sleep 40
 giro() {
-  adb shell pm clear $P; adb logcat -c; apri; sleep 14
-  # Entra nel primo profilo ma apre solo le prove 4K, che non salvano nulla. Niente foto dove si leggono i profili: il ramo e' pubblico.
-  tasto DPAD_CENTER 5
-  tasto DPAD_RIGHT; tasto DPAD_CENTER 3; foto $1-2-righe; tasto BACK
-  tasto DPAD_LEFT; tasto DPAD_CENTER 22; foto $1-3-video
-  adb shell dumpsys SurfaceFlinger > $O/$1-superfici.txt; adb shell dumpsys display | grep -iE "mBaseDisplayInfo|mOverrideDisplayInfo" > $O/$1-schermo.txt
-  tasto DPAD_DOWN; foto $1-4-comandi
+  # Il video e' nostro (src/debug/assets), con un bordo rosso: YouTube sui simulatori online non si lascia vedere.
+  adb shell pm clear $P; adb logcat -c
+  adb shell am start -W --ez video true -n $P/io.github.gorod91.vodsc2tv.MainActivity; sleep 20; foto $1-1-video
+  adb shell dumpsys SurfaceFlinger > $O/$1-superfici.txt; adb shell am force-stop $P
+  # Entra nel primo profilo ma apre solo il controllo 4K, che non salva nulla. Niente foto dove si leggono i profili: il ramo e' pubblico.
+  apri; sleep 14; tasto DPAD_CENTER 5; tasto DPAD_RIGHT; tasto DPAD_CENTER 3; foto $1-2-righe
   adb logcat -d | grep -iE "vodsc2tv|chromium|AndroidRuntime|libc " | tail -200 > $O/$1-log.txt
   adb shell am force-stop $P
 }
