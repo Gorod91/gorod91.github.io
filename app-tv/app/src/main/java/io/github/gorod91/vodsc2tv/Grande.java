@@ -3,11 +3,8 @@ package io.github.gorod91.vodsc2tv;
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.app.Activity;
-import android.graphics.Rect;
-import android.os.Build;
 import android.view.Display;
 import android.view.KeyEvent;
-import android.view.SurfaceControl;
 import android.view.SurfaceControlViewHost;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
@@ -40,6 +37,8 @@ class Grande {
         vista.setFocusable(true);
         vista.setFocusableInTouchMode(true);
         vista.setDefaultFocusHighlightEnabled(false);
+        // La superficie e' di 3840x2160: ci pensa SurfaceView a farla stare nella finestra, e con lei la pagina che ci sta dentro.
+        vista.getHolder().setFixedSize(L, A);
         vista.getHolder().addCallback(new SurfaceHolder.Callback() {
             @Override
             public void surfaceCreated(SurfaceHolder h) {
@@ -53,12 +52,6 @@ class Grande {
                 }
                 SurfaceControlViewHost.SurfacePackage p = ospite.getSurfacePackage();
                 if (p == null) return;
-                SurfaceControl c = p.getSurfaceControl();
-                try (SurfaceControl.Transaction t = new SurfaceControl.Transaction()) {
-                    if (Build.VERSION.SDK_INT >= 33) t.setScale(c, w / (float) L, alt / (float) A);
-                    else t.setGeometry(c, new Rect(0, 0, L, A), new Rect(0, 0, w, alt), 0);
-                    t.apply();
-                }
                 vista.setChildSurfacePackage(p);
                 web.requestFocus();
             }
