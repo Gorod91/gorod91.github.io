@@ -2,7 +2,7 @@
 # Avvia l'app 4K sul simulatore, preme qualche tasto e lascia foto e misure in /tmp/o.
 O=/tmp/o/android-$1; mkdir -p $O; P=io.github.gorod91.vodsc2tv.uhd
 foto() { adb exec-out screencap -p > $O/$1.png; }
-adb install -r app-tv/app/build/outputs/apk/quattrok/debug/*.apk
+adb install -r apk/*.apk
 # Il Play Store del simulatore aggiorna la WebView appena acceso, e l'aggiornamento chiude le app che la usano.
 adb shell pm disable-user --user 0 com.android.vending >/dev/null
 adb shell dumpsys webviewupdate | head -20 > $O/webview.txt
