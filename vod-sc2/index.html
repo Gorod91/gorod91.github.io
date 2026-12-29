@@ -169,6 +169,7 @@ li{grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"s f b" "g 
 .cx .no{display:grid;grid-template-rows:24px 24px;padding-left:5px;font-size:13px}.cx button.no:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}
 .cx .no>span{display:flex;align-items:center;white-space:nowrap;overflow:hidden}.cx .no>span+span{border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent)}.cx .da{color:var(--soft)}
 .cx .pl{color:var(--moon)}.cx .pl b{gap:4px}.cx .pl .ba{display:none}.cx .pl img{width:14px;height:14px}
+.cx .vince{margin-left:-5px;padding-left:5px;background:color-mix(in srgb,var(--moon) 20%,transparent)}.cx .vince .pl b{font-weight:700}.cx .perde .pl{color:var(--soft);opacity:.8}
 .cx.pross{border-color:var(--hot)}.cx.fonte{border-color:var(--moon)}.cx.qui,.cx.arriva{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 #avv{position:fixed;z-index:8;width:220px;padding:12px 14px;border:1px solid var(--moon);border-radius:10px;background:var(--deep);box-shadow:0 12px 30px #0009;font-size:15px;line-height:1.35}#avv button{display:block;min-height:36px;padding:4px 0 0;border:0;background:none;color:var(--hot);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lt{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:9px;padding:0;border:0;border-radius:5px;background:color-mix(in srgb,var(--line) 60%,transparent);color:var(--ink);font-size:13px;font-weight:600;vertical-align:1px;cursor:pointer}.lt:hover{background:var(--hot);color:var(--on)}
@@ -285,7 +286,7 @@ function one(t){
  lettere(t);refresh();
 }
 // Bracket senza spoiler. Si vedono subito solo i giocatori che entrano da fuori; ogni altra casella dice da quale partita arriva.
-// I nomi si scoprono una partita per volta. Mai vincitori, punteggi o numero di mappe.
+// I nomi si scoprono una partita per volta. Mai punteggi o numero di mappe.
 const sco={},ent={}; // caselle scoperte e partecipanti mostrati, per torneo
 const tutteB=t=>t.bracket.parti.flatMap(p=>p.c.flatMap(c=>c.p)),trovaB=(t,k)=>tutteB(t).find(x=>x.k===k);
 const fonti=x=>[x.a,x.b].map(s=>s.v||s.p).filter(Boolean);
@@ -295,8 +296,10 @@ const nonViste=(t,k)=>[...anticipa(t,k)].map(f=>trovaB(t,f)).filter(x=>x.m&&!is(
 const vis=t=>!t.bracket.coperto||ent[t.id];
 // Bracket compatto sopra l'elenco: ogni casella ha una lettera, la stessa della riga del video.
 const CW=108,CG=12,CP=58,CH=50,CT=22;let telo=!matchMedia('(max-width:700px)').matches;
-const dentroC=(t,x)=>{const L=k=>trovaB(t,k).l,su=sco[t.id]?.has(x.k),n=names(x.chi).split(' vs '),noti=x.a.n&&x.b.n&&vis(t),
- r=[x.a,x.b].map((s,i)=>`<span>${su?pl(n[i]):s.n?vis(t)?pl(names(s.n)):'<span class="da">Partecipante</span>':`<span class="da">${s.v?'Vincente':'Perdente'} ${L(s.v||s.p)}</span>`}</span>`).join('');
+// Chi ha vinto si segna solo se e' gia' rivelato: serve aver scoperto la casella dopo, dove arriva il vincente o il perdente. La finalissima non ne ha.
+const vinta=(t,x)=>{for(const y of tutteB(t))if(sco[t.id]?.has(y.k)){const i=[y.a,y.b].findIndex(s=>(s.v||s.p)===x.k);if(i<0)continue;const q=names(y.chi).split(' vs ')[i],n=names(x.chi).split(' vs ');return n.indexOf(q)^([y.a,y.b][i].p?1:0)}return-1};
+const dentroC=(t,x)=>{const w=vinta(t,x);const L=k=>trovaB(t,k).l,su=sco[t.id]?.has(x.k),n=names(x.chi).split(' vs '),noti=x.a.n&&x.b.n&&vis(t),
+ r=[x.a,x.b].map((s,i)=>`<span${w>=0&&(su||s.n&&vis(t))?w===i?' class="vince" title="Ha vinto"':' class="perde"':''}>${su?pl(n[i]):s.n?vis(t)?pl(names(s.n)):'<span class="da">Partecipante</span>':`<span class="da">${s.v?'Vincente':'Perdente'} ${L(s.v||s.p)}</span>`}</span>`).join('');
  return noti?`<div class="no">${r}</div>`:`<button type="button" class="no" data-k="${x.k}" aria-expanded="${!!su}" aria-label="Partita ${x.l}: ${su?'copri':'mostra'} i giocatori">${r}</button>`};
 function parteC(t,p){const pos={};let alto=0,fili='',h='';
  p.c.forEach((c,i)=>{const x=i*(CW+CG);h+=`<h4 style="left:${x}px">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const da=[m.a.v,m.b.v].filter(k=>k&&pos[k]),y=da.length?da.reduce((n,k)=>n+pos[k].y,0)/da.length:CT+j*CP;pos[m.k]={x,y};alto=Math.max(alto,y+CH);
