@@ -96,7 +96,7 @@ main{overflow:hidden}
 #linea{flex:1;padding:.7rem .6rem}#linea i{display:block;height:.6rem;border-radius:.3rem;background:linear-gradient(90deg,var(--hot) var(--p,100%),color-mix(in srgb,var(--ink) 30%,transparent) 0)}
 #pe{min-width:6.5rem;font-variant-numeric:tabular-nums;font-weight:600}#lampo{min-width:6.5rem;text-align:right;color:var(--hot);font-weight:600}
 #aiuto{color:var(--soft);font-size:1.3rem;white-space:nowrap}
-#sotto{margin-top:.5rem}#tasti{display:flex;flex-wrap:wrap;gap:.7rem}#tasti .b{min-height:3.4rem;padding:0 1.15rem;font-size:1.4rem}#pn{margin-bottom:.6rem;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pn.avviso{color:var(--moon);white-space:normal}
+#sotto{margin-top:.5rem}#tasti{display:flex;flex-wrap:wrap;gap:.7rem}#tasti .b{min-height:3.4rem;padding:0 .95rem;font-size:1.4rem}#pn{margin-bottom:.6rem;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pn.avviso{color:var(--moon);white-space:normal}
 #cine.riga1 #sotto{display:none}#cine.riga1 .pc{padding-bottom:1rem}#cine.fermo .pc{display:none}#cine.fermo{cursor:none}
 #cine.notte #velo,#cine.notte .pc{background:#000;color:var(--soft)}#cine.notte.fermo #velo>*{opacity:0}
 </style></head><body>
@@ -155,7 +155,7 @@ const LV={S:4,A:3,B:2,C:1};
 const IC={terran:1,zerg:1,protoss:1},chi=p=>IC[p.immagine]?p.immagine:IC[p.razza]?p.razza:'protoss',av=k=>`<img src="../icona-${k}.webp" alt="">`;
 
 // ---- Disegni dei tasti
-const IK={play:'<path class="f" d="M7 4.5v15l12.5-7.5z"/>',pausa:'<path class="f" d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/>',indietro:'<path d="M15 5l-7 7 7 7"/>'};
+const IK={play:'<path class="f" d="M7 4.5v15l12.5-7.5z"/>',pausa:'<path class="f" d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/>',indietro:'<path d="M15 5l-7 7 7 7"/>',prec:'<path d="M6 5.5v13"/><path class="f" d="M19 5v14L8.5 12z"/>',succ:'<path d="M18 5.5v13"/><path class="f" d="M5 5v14l10.5-7z"/>'};
 const ic=n=>`<svg class="k" viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`;
 
 // ---- Pagine. La cronologia del browser fa da tasto Indietro: tornei > torneo > video.
@@ -290,8 +290,8 @@ let tl;const lampo=x=>{$('lampo').textContent=x;clearTimeout(tl);tl=setTimeout((
 const nomeQ=x=>x.group==='auto'?'Automatica':x.name.replace('(Source)','(originale)');
 function tasti(){if(!P)return;const k=document.activeElement?.dataset?.k,n=Math.max(0,Math.ceil((scade-Date.now())/6e4));
  const T=pannello?[['chiudi','Indietro'],...(P.ql||[]).map(x=>['q:'+x.group,nomeQ(x)+(x.group===P.qc?' ✓':'')])]
- :[...(P.muto?[['mu','Attiva audio']]:[]),['pp',P.on?'Pausa':'Riproduci'],['-60','−1 min'],['60','+1 min'],['ini','Ricomincia'],['tm',scade?`Sleep: ${n} min`:'Sleep'],...(scade?[['tmx','Togli Sleep']]:[]),...(P.ql?.length?[['qual','Qualità']]:[]),['esci','Torna all’elenco']];
- const h=T.map(([a,b])=>`<button type="button" class="b" data-f data-k="${esc(a)}">${esc(b)}</button>`).join(''),el=$('tasti');if(el.ultimo===h)return;el.ultimo=h;el.innerHTML=h;
+ :[...(P.muto?[['mu','Attiva audio']]:[]),['pp',P.on?'Pausa':'Riproduci'],['-60','−1 min'],['60','+1 min'],['prec','Video precedente',!vicino(-1)],['succ','Video successivo',!vicino(1)],['ini','Ricomincia'],['tm',scade?`Sleep: ${n} min`:'Sleep'],...(scade?[['tmx','Togli Sleep']]:[]),...(P.ql?.length?[['qual','Qualità']]:[]),['esci','Elenco']];
+ const h=T.map(([a,b,no])=>`<button type="button" class="b" data-f data-k="${esc(a)}"${no?' disabled':''}${IK[a]?` aria-label="${esc(b)}">${ic(a)}`:'>'+esc(b)}</button>`).join(''),el=$('tasti');if(el.ultimo===h)return;el.ultimo=h;el.innerHTML=h;
  if(k)([...el.children].find(b=>b.dataset.k===k)||el.children[0]).focus({preventScroll:true})}
 $('tasti').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;b.focus({preventScroll:true});comando(b.dataset.k);if(P)comandi(true)};
 const orologio=n=>{n=Math.max(0,Math.floor(n));$('pe').textContent=[n/3600|0,n%3600/60|0,n%60].map(x=>String(x).padStart(2,'0')).join(':').replace(/^00:/,'');
@@ -306,11 +306,16 @@ const salva=solo=>{const me=P;if(!me?.v.m||me.pos==null||!io)return;const{t,m}=m
  g[m]={v:x?.v??true,t:adesso(x),s,fine:!!me.finito};keep();if(!solo){me.inviato=s+'|'+!!me.finito;push([[t,m,g[m]]])}};
 const segna=me=>{if(me!==P)return;const a=document.activeElement;if(a?.tagName==='IFRAME'&&!St.classList.contains('tocca'))$('linea').focus();
  if(!me.ora||!me.da||Date.now()-me.da<3000)return;me.leggiQ?.();if(me.on&&Date.now()-(me.tmuto||0)>2500){const m=APP?me.mutoVero:me.sentoMuto?.();if(typeof m==='boolean'&&m!==me.muto){me.muto=m;tasti();if(m)comandi(true)}}
- if(me.attesa||salto(me))return;const n=me.ora();if(!(n>=0))return;me.pos=n;orologio(n-me.v.s);if(me.on){me.n=(me.n||0)+1;if(me.n%20===0)salva();else if(me.n%5===0)salva(true)}};
+ if(me.attesa||salto(me))return;const n=me.ora();if(!(n>=0))return;me.pos=n;if(me.v.passa){me.v.passa=false;if(me.v.m[0]!=='_'&&!is(me.v.t,me.v.m))segno(me.v.t,me.v.m,true)}orologio(n-me.v.s);if(me.on){me.n=(me.n||0)+1;if(me.n%20===0)salva();else if(me.n%5===0)salva(true)}};
 const hms=n=>`${n/3600|0}h${n%3600/60|0}m${n%60|0}s`;
+const prepara=(t,m)=>{const x=seen[t.id]?.[m.id],v={...dove(m.url),t:t.id,m:m.id};if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);return v};
+// Video precedente e successivo, come sul sito: l'ordine dell'elenco, anche da una giornata all'altra; da una giornata intera alle altre intere.
+const vicino=d=>{const t=list.find(x=>x.id===P?.v.t);if(!t)return;const f=t.giorni.flatMap((g,i)=>P.v.m[0]==='_'?g.completo?[{id:chiave(g,i),url:g.completo.url,fase:g.titolo+', giornata intera'}]:[]:g.partite).filter(m=>dove(m.url)),i=f.findIndex(m=>m.id===P.v.m);return i<0?null:f[i+d]};
+// La partita si segna come vista solo se parte davvero (in segna), non se la si salta.
+const passa=d=>{const m=vicino(d);if(!m)return;const me=P,t=list.find(x=>x.id===me.v.t);if(!me.finito&&!me.attesa)segna(me);salva();clearTimeout(me.attesa);acceso(false);const v=prepara(t,m);v.passa=true;avvia(v,m.fase+' · '+t.nome)};
 async function guarda(t,m,intera){const u=m.url;if(P||guarda.apro)return;guarda.apro=true;
  if(io?.id&&Date.now()-fresco>15000)await Promise.race([sync(),new Promise(k=>setTimeout(k,900))]);guarda.apro=false;
- const d=dove(u);if(!d)return;if(!intera&&!is(t.id,m.id))segno(t.id,m.id,true);const x=seen[t.id]?.[m.id];const v={...d,t:t.id,m:m.id};if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);
+ const d=dove(u);if(!d)return;if(!intera&&!is(t.id,m.id))segno(t.id,m.id,true);const v=prepara(t,m);
  history.pushState({v:'play'},'');$('app').inert=true;C.hidden=false;avvia(v,m.fase+' · '+t.nome)}
 async function avvia(v,nome){const g=++giro,qui=()=>g===giro&&P;clearInterval(P?.giro);clearTimeout(P?.att);P?.fine?.();
  const me=P={v,nome,on:false,pos:null,da:0,max:0},da=v.da??v.s;pannello=false;$('tasti').ultimo=null;
@@ -334,6 +339,7 @@ async function avvia(v,nome){const g=++giro,qui=()=>g===giro&&P;clearInterval(P?
  }catch(e){if(qui()){clearTimeout(me.att);velo('Non riesco a caricare il lettore.','Torna all’elenco',indietro)}}}
 function comando(k){const me=P;if(!me)return;
  if(k==='esci')return indietro();
+ if(k==='prec'||k==='succ')return passa(k==='succ'?1:-1);
  if(k==='tm')return timer();if(k==='tmx')return timer(true);
  if(k==='qual'||k==='chiudi'){pannello=k==='qual';tasti();return $('tasti').children[0]?.focus()}
  if(k.startsWith('q:')){const q=k.slice(2);store.set('vod-qualita-tv',q);me.qc=q;me.setQ?.(q);pannello=false;tasti();return $('tasti').children[0].focus()}
@@ -357,6 +363,8 @@ function tastoVideo(e,d,ok){const fermi=C.classList.contains('fermo'),a=document
 St.onclick=e=>{if(e.target.closest('#velo')||!P)return;comando('pp');comandi(true)};
 $('linea').onclick=()=>comando('pp');
 function chiudi(){const me=P;if(!me)return;acceso(false);if(!me.finito&&!me.attesa)segna(me);salva();giro++;clearTimeout(me.att);clearTimeout(me.attesa);clearInterval(me.giro);me.fine?.();P=null;clearTimeout(quieto);if(!scade)clearInterval(battito);$('vid').innerHTML='';C.hidden=true;$('app').inert=false;
+ // Si torna sull'ultima partita guardata, anche se nel frattempo si e' cambiato video.
+ const t=torneo();if(t){const g=t.giorni.findIndex((g,i)=>chiave(g,i)===me.v.m||g.partite.some(m=>m.id===me.v.m));if(g>=0)giorno=g;if(dovesono.v==='b')casella=tutteB(t).find(x=>x.m===me.v.m)?.k||casella}
  const k=dovesono.v==='b'?'x'+casella:'p'+me.v.m;aggiorna();metti(perId(k)||perId('c')||box.querySelector('[data-f]'))}
 // Sleep come sul sito: parte dai minuti scelti la', ogni pressione ne aggiunge 2. Alla fine toglie il video, cosi' la TV puo' andare in standby.
 const minTimer=()=>seen._sito?._sleep?.s||8;

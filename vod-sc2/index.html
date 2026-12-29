@@ -62,6 +62,7 @@ dialog{position:fixed;inset:0;z-index:10;width:100%;height:100dvh;max-width:none
 .pc{flex:none;padding:2px max(12px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--deep)}
 .cr{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
 .i{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}.i[aria-expanded=true]{color:var(--hot);background:var(--card)}@media(hover:hover){.i:hover{color:var(--hot);background:var(--card)}}
+.i:disabled{opacity:.3;cursor:default;color:var(--ink);background:none}
 .i svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.i svg .f{fill:currentColor;stroke:none}.i svg text{fill:currentColor;stroke:none;font:700 8px Figtree,sans-serif}
 .cr .b{min-height:38px;padding:0 12px;font-size:15px}
 #pe{padding:0 6px 0 10px;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -113,8 +114,8 @@ dialog{position:fixed;inset:0;z-index:10;width:100%;height:100dvh;max-width:none
 /* Se sotto il video avanza posto (schermi 16:10) la barra tiene il suo spazio e l'immagine non si sposta */
 #cine.posto.fermo .pc{display:block;visibility:hidden}
 @media(pointer:coarse){#cine #vol{display:none}}
-@media(min-width:701px) and (max-width:880px){#pn{flex-basis:0;padding:0 4px}.cr .i{width:42px}}
-@media(max-width:700px){.cr{justify-content:space-between;gap:0}.i{width:38px}#cine .cr::before{content:"";flex:0 0 100%;order:-1}#pn{order:-4;flex:1 1 30%;text-align:left;padding:0 4px}#lampo{order:-3;min-width:44px;text-align:right}#pe{order:-2;padding:8px 4px}#tm,#tx,#lu{order:-2}#tx{width:44px}#cine #lu{width:34px}#tl{font-size:14px}.i svg{width:26px;height:26px}}
+@media(min-width:701px) and (max-width:1080px){#pn{flex-basis:0;padding:0 4px}.cr .i{width:36px}}
+@media(max-width:700px){.cr{justify-content:space-between;gap:0}.i{flex:1 1 28px;max-width:38px}#cine .cr::before{content:"";flex:0 0 100%;order:-1}#pn{order:-4;flex:1 1 30%;text-align:left;padding:0 4px}#lampo{order:-3;min-width:44px;text-align:right}#pe{order:-2;padding:8px 4px}#tm,#tx,#lu{order:-2}#tx{width:44px}#cine #lu{width:34px}#tl{font-size:14px}.i svg{width:26px;height:26px}}
 </style></head><body>
 <div id="chi" hidden></div>
 <div id="app" hidden>
@@ -213,7 +214,7 @@ footer{background:var(--deep);color:var(--soft);padding-block:28px}
 <dialog id="play" aria-labelledby="pn"><div id="cine">
 <div id="stage"><div id="vid"></div><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Riproduci</button></div></div>
 <div class="pc"><div id="fin" role="group" aria-label="Sleep sta per finire" hidden><i></i><p><span id="fin-t"></span> <b id="fin-n"></b></p><button type="button" class="b main" data-k="ancora">+2 min<kbd>Spazio</kbd></button><button type="button" class="b" data-k="tstop">Annulla<kbd>⇧ T</kbd></button></div><input type="range" id="bar" min="0" max="60" step="1" value="0" aria-label="Posizione, fino al punto più avanti raggiunto">
-<div class="cr"><button type="button" class="i" id="pp" data-k="pp" data-h="Spazio"></button><button type="button" class="i" data-k="-60" data-h="⇧ ←" data-i="m60" aria-label="Indietro di 1 minuto" title="Indietro di 1 min (J o Maiusc ←)"></button><button type="button" class="i" data-k="-10" data-h="←" data-i="m10" aria-label="Indietro di 10 secondi" title="Indietro di 10 s (←)"></button><button type="button" class="i" data-k="10" data-h="→" data-i="p10" aria-label="Avanti di 10 secondi" title="Avanti di 10 s (→)"></button><button type="button" class="i" data-k="60" data-h="⇧ →" data-i="p60" aria-label="Avanti di 1 minuto" title="Avanti di 1 min (L o Maiusc →)"></button><span class="vo" data-h="↑ ↓"><button type="button" class="i" id="mu" data-k="mu" data-h="M"></button><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume"></span><button type="button" class="b main" id="suona" data-k="mu" hidden>Attiva audio</button><span id="pe"></span><span id="lampo" aria-hidden="true"></span><b id="pn"></b><button type="button" class="b solo" data-k="nat">Nascondi durata</button><span class="sempre" id="tx"><button type="button" class="i" data-k="tstop" data-h="⇧ T" data-i="chiudi" aria-label="Togli Sleep" title="Togli Sleep (Maiusc T)"></button><span id="tl" aria-hidden="true"></span></span><button type="button" class="i sempre" id="tm" data-k="timer" data-h="T"></button><button type="button" class="i sempre" id="lu" data-i="luna" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i" id="ing" data-i="ruota" aria-label="Impostazioni" title="Impostazioni" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i sempre" data-k="fs" data-h="F"></button><button type="button" class="i sempre" id="px" data-h="Esc" data-i="chiudi" aria-label="Chiudi il video" title="Chiudi (Esc)"></button></div></div>
+<div class="cr"><button type="button" class="i" id="pp" data-k="pp" data-h="Spazio"></button><button type="button" class="i" data-k="prec" data-h="P" data-i="prec" aria-label="Video precedente"></button><button type="button" class="i" data-k="-60" data-h="⇧ ←" data-i="m60" aria-label="Indietro di 1 minuto" title="Indietro di 1 min (J o Maiusc ←)"></button><button type="button" class="i" data-k="-10" data-h="←" data-i="m10" aria-label="Indietro di 10 secondi" title="Indietro di 10 s (←)"></button><button type="button" class="i" data-k="10" data-h="→" data-i="p10" aria-label="Avanti di 10 secondi" title="Avanti di 10 s (→)"></button><button type="button" class="i" data-k="60" data-h="⇧ →" data-i="p60" aria-label="Avanti di 1 minuto" title="Avanti di 1 min (L o Maiusc →)"></button><button type="button" class="i" data-k="succ" data-h="N" data-i="succ" aria-label="Video successivo"></button><span class="vo" data-h="↑ ↓"><button type="button" class="i" id="mu" data-k="mu" data-h="M"></button><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume"></span><button type="button" class="b main" id="suona" data-k="mu" hidden>Attiva audio</button><span id="pe"></span><span id="lampo" aria-hidden="true"></span><b id="pn"></b><button type="button" class="b solo" data-k="nat">Nascondi durata</button><span class="sempre" id="tx"><button type="button" class="i" data-k="tstop" data-h="⇧ T" data-i="chiudi" aria-label="Togli Sleep" title="Togli Sleep (Maiusc T)"></button><span id="tl" aria-hidden="true"></span></span><button type="button" class="i sempre" id="tm" data-k="timer" data-h="T"></button><button type="button" class="i sempre" id="lu" data-i="luna" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i" id="ing" data-i="ruota" aria-label="Impostazioni" title="Impostazioni" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i sempre" data-k="fs" data-h="F"></button><button type="button" class="i sempre" id="px" data-h="Esc" data-i="chiudi" aria-label="Chiudi il video" title="Chiudi (Esc)"></button></div></div>
 <div id="menu" role="menu" hidden></div>
 </div></dialog>
 
@@ -413,7 +414,7 @@ const velo=(x,b)=>{$('velo').hidden=!x;$('vt').textContent=x||'';$('vb').hidden=
 const giroIc=x=>`<g${x?' transform="matrix(-1 0 0 1 24 0)"':''}><path d="M12 4.5a8 8 0 1 1-7.6 5.5"/><path class="f" d="M12.5 1v7L8 4.5z"/></g><text x="12" y="15.4" text-anchor="middle">10</text>`;
 // Un minuto: come i 10 secondi, ma con la punta doppia.
 const minuto=x=>giroIc(x).replace('M12 4.5a8 8 0 1 1-7.6 5.5','M16.8 6.1a8 8 0 1 1-12.4 3.9').replace('M12.5 1v7L8 4.5z','M10.6 1.2v6.6L6.4 4.5zM16 2.1l-1 6.6-4.2-4.2z').replace('>10<','>60<');
-const IK={play:'<path class="f" d="M7 4.5v15l12.5-7.5z"/>',pausa:'<path class="f" d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/>',indietro:'<path d="M15 5l-7 7 7 7"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',qualita:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',inizio:'<path d="M6 5v14"/><path class="f" d="M19 5v14L8.5 12z"/>',orologio:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',fuori:'<path d="M13 4h7v7M20 4l-9 9M18 14v6H4V6h6"/>',luna:'<path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/>',chiudi:'<path d="M6 6l12 12M18 6L6 18"/>',m10:giroIc(0),p10:giroIc(1),m60:minuto(0),p60:minuto(1),suono:'<path class="f" d="M3 9v6h4l5 4.5v-15L7 9z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.3a8 8 0 0 1 0 11.4"/>',muto:'<path class="f" d="M3 9v6h4l5 4.5v-15L7 9z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',ruota:'<circle cx="12" cy="12" r="8" stroke-width="3.4" stroke-linecap="butt" stroke-dasharray="3.2 3.083"/><circle cx="12" cy="12" r="5" stroke-width="3.6"/>',pieno:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',esci:'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>'};
+const IK={play:'<path class="f" d="M7 4.5v15l12.5-7.5z"/>',pausa:'<path class="f" d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/>',indietro:'<path d="M15 5l-7 7 7 7"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',qualita:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',inizio:'<path d="M5 5v14M20 12H9.5M14 7l-5 5 5 5"/>',prec:'<path d="M6 5.5v13"/><path class="f" d="M19 5v14L8.5 12z"/>',succ:'<path d="M18 5.5v13"/><path class="f" d="M5 5v14l10.5-7z"/>',orologio:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',fuori:'<path d="M13 4h7v7M20 4l-9 9M18 14v6H4V6h6"/>',luna:'<path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/>',chiudi:'<path d="M6 6l12 12M18 6L6 18"/>',m10:giroIc(0),p10:giroIc(1),m60:minuto(0),p60:minuto(1),suono:'<path class="f" d="M3 9v6h4l5 4.5v-15L7 9z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.3a8 8 0 0 1 0 11.4"/>',muto:'<path class="f" d="M3 9v6h4l5 4.5v-15L7 9z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',ruota:'<circle cx="12" cy="12" r="8" stroke-width="3.4" stroke-linecap="butt" stroke-dasharray="3.2 3.083"/><circle cx="12" cy="12" r="5" stroke-width="3.6"/>',pieno:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',esci:'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>'};
 const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`;
 const metti=(q,n,l,t)=>D.querySelectorAll(q).forEach(b=>{b.innerHTML=svg(n);b.setAttribute('aria-label',l);b.title=t||l});
 D.querySelectorAll('[data-i]').forEach(b=>b.innerHTML=svg(b.dataset.i));
@@ -439,10 +440,12 @@ const orologio=n=>{n=Math.max(0,Math.floor(n));$('pe').textContent=[n/3600|0,n%3
 // Dopo un salto il lettore da' ancora il tempo vecchio: per un momento vale la meta.
 const salto=me=>me.meta&&Date.now()-me.meta.t<1500;
 const vaiA=n=>{const me=P;n=Math.max(0,n);me.meta={n,t:Date.now()};me.pos=n;me.finito=false;orologio(n-me.v.s);me.vai(n)};
+// Passando da un video all'altro si segna come vista solo la partita che e' partita davvero, non quelle saltate.
+const aperta=me=>{const{t,m,passa}=me.v;if(!passa)return;me.v.passa=false;if(m[0]==='_'||is(t,m))return;const g=seen[t]??={},x=g[m]={...g[m],v:true,t:adesso(g[m])};keep();push([[t,m,x]])};
 const segna=me=>{if(me!==P||me.trascina||!me.ora||!me.da||Date.now()-me.da<3000)return;if(!me.q&&me.leggiQ)me.leggiQ();
  // Se il lettore e' partito muto per conto suo, lo si dice invece di mostrare l'altoparlante acceso.
  if(me.on&&!me.nat&&Date.now()-(me.tmuto||0)>2500){const m=me.sentoMuto?.();if(typeof m==='boolean'&&m!==me.muto){me.forzato=m;if(m)me.toccato=false;audio(m)}}
- if(salto(me))return;const n=me.ora();if(!(n>=0))return;me.pos=n;orologio(n-me.v.s);
+ if(salto(me))return;const n=me.ora();if(!(n>=0))return;me.pos=n;aperta(me);orologio(n-me.v.s);
  if(me.on){me.n=(me.n||0)+1;if(me.n%20===0)salva();else if(me.n%5===0)salva(true)}};
 const salva=solo=>{const me=P;if(!me?.v.m||me.pos==null||!io)return;const{t,m}=me.v,s=Math.floor(me.pos),g=seen[t]??={},x=g[m];
  if(x&&x.s===s&&!!x.fine===!!me.finito&&solo)return;if(me.inviato===s+'|'+!!me.finito)return;
@@ -498,7 +501,12 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
    Object.assign(me,{leggiQ:()=>{if(qui()&&!me.q&&w.getQualities?.().length){me.q=true;qualita(w)}},play:()=>{if(IOS&&!me.toccato&&!nat)return tocca(me);const id=me.prova=(me.prova||0)+1;me.ferma=false;let i=0;
      const va=()=>{if(!qui()||me.prova!==id||me.gira||me.ferma)return;const f=Date.now()<(me.tieni||0);if(f||i++<4){w.play();setTimeout(va,f?250:900)}};va()},pause:()=>w.pause(),ora:()=>me.da?w.getCurrentTime():da,vai:n=>w.seek(n),zitto:m=>w.setMuted(m),volume:n=>w.setVolume(n/100),setQ:q=>w.setQuality(q),sentoMuto:()=>w.getMuted?.()});if(IOS&&!nat)tocca(me)}
  }catch(e){if(qui())velo('Non riesco a caricare il lettore. Aprilo dal menu delle impostazioni.')}}
-const apri=(u,n,t,m)=>{const v={...dove(u),t,m},x=seen[t]?.[m];if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);$('pn').textContent=n;v.u=u;$('app').inert=true;D.show();disegnaT();document.activeElement?.blur();media(true);avvia(v,false)};
+const prepara=(u,n,t,m)=>{const v={...dove(u),t,m,u},x=seen[t]?.[m];if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);$('pn').textContent=n;media(true);return v};
+const apri=(u,n,t,m)=>{const v=prepara(u,n,t,m);$('app').inert=true;D.show();disegnaT();document.activeElement?.blur();avvia(v,false);disegnaV()};
+// Video precedente e successivo: l'ordine e' quello dell'elenco, anche da una giornata all'altra. Da una giornata intera si passa alle altre giornate intere.
+const vicino=d=>{const t=list.find(x=>x.id===P?.v.t);if(!t)return;const f=t.giorni.flatMap((g,i)=>P.v.m[0]==='_'?g.completo?[{id:intera(g,i),url:g.completo.url,fase:g.titolo+', giornata intera'}]:[]:g.partite).filter(m=>dove(m.url)),i=f.findIndex(m=>m.id===P.v.m);return i<0?null:f[i+d]};
+const disegnaV=()=>[['prec',-1,'Video precedente','P'],['succ',1,'Video successivo','N']].forEach(([k,d,l,h])=>{const b=C.querySelector(`[data-k=${k}]`),m=vicino(d);b.disabled=!m;b.title=m?`${l}: ${m.fase} (${h})`:d>0?'Questo è l’ultimo video del torneo':'Questo è il primo video del torneo'});
+const passa=d=>{const m=vicino(d);if(!m)return;if(!P.finito)segna(P);const v=prepara(m.url,m.fase,P.v.t,m.id);v.passa=v.altro=true;avvia(v,false);disegnaV()};
 // Timer come ShuttiePy: parte da 8 minuti, ogni pressione di T ne aggiunge 2, senza limite. Continua anche passando a un altro video.
 // Una pagina non puo' mandare in standby il computer: alla fine toglie il video e l'audio muto, che lo tengono sveglio, e lo standby lo decide il sistema.
 let scade=0,battito=null,resta=0;
@@ -526,6 +534,7 @@ const comando=k=>{if(!P)return;
  if(k==='ancora')return scade&&timer();
  if(k==='tstop')return scade&&annulla()
  if(k==='fs')return intero();
+ if(k==='prec'||k==='succ')return passa(k==='succ'?1:-1);
  if(!P.play)return;
  if(k==='nat'){const v={...P.v,da:Math.max(0,Math.floor(P.ora()))};return avvia(v,!P.nat)}
  if(k==='pp'){if(!P.on)return vai();P.ferma=true;return P.pause()}
@@ -545,7 +554,9 @@ St.onclick=e=>{if(e.target.closest('#velo'))return;if(!$('menu').hidden)return m
   const c=scopri;clic=setTimeout(()=>{clic=null;if(!c&&P?.on)C.classList.add('fermo')},280);return}
  if(due)return intero();clic=setTimeout(()=>{clic=null;comando('pp')},220)};$('vb').onclick=vai;
 $('px').onclick=()=>chiudi();
-D.addEventListener('close',()=>{clearTimeout(clic);clic=null;$('suona').hidden=true;if(P&&!P.finito)segna(P);salva();giro++;clearTimeout(P?.att);clearTimeout(P?.muta);clearInterval(P?.giro);P?.fine?.();P=null;C.classList.remove('notte');disegnaT();media(false);$('vid').innerHTML='';esciFs();if(list.length&&io)refresh()});
+D.addEventListener('close',()=>{clearTimeout(clic);clic=null;$('suona').hidden=true;if(P&&!P.finito)segna(P);salva();giro++;clearTimeout(P?.att);clearTimeout(P?.muta);clearInterval(P?.giro);P?.fine?.();const via=P?.v.altro&&P.v.m;P=null;C.classList.remove('notte');disegnaT();media(false);$('vid').innerHTML='';esciFs();if(list.length&&io)refresh();
+ // Se si e' passati a un'altra partita, l'elenco si sposta li'.
+ if(via&&via[0]!=='_')rigaDi(via)?.scrollIntoView({block:'nearest'})});
 addEventListener('pagehide',()=>{if(P&&!P.finito)segna(P);salva()});
 // La scritta del tasto premuto si accende per un attimo.
 const accendi=k=>{muovi();C.querySelectorAll(k==='su'||k==='giu'?'.vo':`.i[data-k="${k}"]`).forEach(b=>{b.classList.add('giu');clearTimeout(b.tg);b.tg=setTimeout(()=>b.classList.remove('giu'),220)})};
@@ -558,7 +569,7 @@ document.addEventListener('keydown',e=>{if(!D.open||e.ctrlKey||e.metaKey||e.altK
   if(d){e.preventDefault();return sceglie(scelta+d)}
   if(e.key==='Enter'&&!document.activeElement?.matches('[data-tm="1"],[data-tm="-1"]')){e.preventDefault();return avviaScelta()}}
  if(e.key==='Escape'){if(!$('menu').hidden)return menu(false);if(inFs())return;return C.classList.contains('pieno')?esciFs():chiudi()}
- const k=e.key===' '?'pp':e.key==='ArrowLeft'?(e.shiftKey?'-60':'-10'):e.key==='ArrowRight'?(e.shiftKey?'60':'10'):{t:e.shiftKey?'tstop':'timer',j:'-60',k:'pp',l:'60',f:'fs',m:'mu',arrowup:'su',arrowdown:'giu'}[e.key.toLowerCase()];
+ const k=e.key===' '?'pp':e.key==='ArrowLeft'?(e.shiftKey?'-60':'-10'):e.key==='ArrowRight'?(e.shiftKey?'60':'10'):{t:e.shiftKey?'tstop':'timer',n:'succ',p:'prec',j:'-60',k:'pp',l:'60',f:'fs',m:'mu',arrowup:'su',arrowdown:'giu'}[e.key.toLowerCase()];
  if(k){e.preventDefault();accendi(k);if(!e.repeat||+k||k==='su'||k==='giu')comando(k)}});
 document.addEventListener('keyup',e=>{if(D.open&&e.key===' ')e.preventDefault()});
 // Schermo intero: quello del browser dove c'e' (con prefisso su Safari vecchi), altrimenti il video riempie la pagina (iPhone).
@@ -579,6 +590,6 @@ box.addEventListener('click',e=>{const c=e.target.closest('[data-riprendi]');if(
 box.addEventListener('click',async e=>{const a=e.target.closest('.go,.tutto');if(!a||!interno(e,a))return;e.preventDefault();if(apro)return;apro=true;silenzio();
  const t=cur().id,li=a.closest('li'),m=a.dataset.m||li.querySelector('input').dataset.m;
  if(io?.id&&Date.now()-fresco>15000)await Promise.race([sync(),new Promise(k=>setTimeout(k,900))]);
- apro=false;if(li)segnaAperto(a);apri(a.href,li?.querySelector('.fa b').lastChild.textContent||a.title,t,m)});
+ apro=false;if(li)segnaAperto(a);apri(a.href,li?.querySelector('.fa b').lastChild.textContent||a.closest('section').querySelector('h2').textContent+', giornata intera',t,m)});
 }
 </script></body></html>
