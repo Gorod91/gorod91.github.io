@@ -87,6 +87,10 @@ main{overflow:hidden}
 .cx .le{display:grid;place-items:center;background:color-mix(in srgb,var(--line) 50%,transparent);font-weight:600;font-size:1.5rem}.cx.vista .le{color:var(--hot)}
 .cx .no{display:grid;grid-template-rows:1fr 1fr}.cx .ri{display:flex;align-items:center;padding-left:.7rem;color:var(--soft);font-size:1.4rem;white-space:nowrap;overflow:hidden}.cx .ri+.ri{border-top:.1rem solid var(--line)}
 .cx .pl{color:var(--moon);gap:.5rem}.cx .pl>span{overflow:hidden;text-overflow:ellipsis}.cx .pl img{width:1.5rem;height:1.5rem}.cx .vince{background:color-mix(in srgb,var(--moon) 20%,transparent)}.cx .perde{opacity:.7}.cx .perde .pl{color:var(--soft)}
+/* Winners e losers collegati, come sul sito: arancione chi scende, verde chi risale */
+.lega{--giu:#ff9a76;--sale:#7ddc9a;position:relative}.lega h3{height:3rem;margin:0;line-height:2.6rem}.lega .ck{margin-bottom:2.8rem}
+.fr{position:absolute;left:0;top:0;fill:none;stroke-width:.2;stroke-linecap:round;pointer-events:none}.fr .giu{stroke:var(--giu)}.fr .sale{stroke:var(--sale)}.fr .pt{stroke:none}.fr .pt.giu{fill:var(--giu)}.fr .pt.sale{fill:var(--sale)}
+.lega .cx.giu.giu:not(:focus){border-color:var(--giu)}.lega .cx.sale.sale:not(:focus){border-color:var(--sale)}.ri.giu{background:color-mix(in srgb,var(--giu) 28%,transparent)}.ri.sale{background:color-mix(in srgb,var(--sale) 28%,transparent)}
 #az{display:flex;align-items:center;gap:1rem;height:6.6rem;padding:0 5rem 1rem;background:var(--deep)}#az p{flex:1;color:var(--soft)}#az p b{color:var(--ink);font-weight:600}#az em{display:block;font-style:normal;color:var(--moon);font-size:1.35rem}
 .lt{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;margin-right:.6rem;border-radius:.35rem;background:color-mix(in srgb,var(--line) 60%,transparent);color:var(--ink);font-style:normal;font-size:1.2rem}
 
@@ -251,20 +255,38 @@ const notiB=(t,x)=>x.a.n&&x.b.n&&vis(t);
 let casella=null;
 const disegnaBtieni=t=>{const y=box.querySelector('.scorre').scrollTop;disegnaB(t);box.querySelector('.scorre').scrollTop=y;metti(perId('x'+casella))};
 const nomiB=(t,x)=>{const w=vinta(t,x),su=scoB(t,x),n=names(x.chi).split(' vs ');return[x.a,x.b].map((y,i)=>{const no=su||y.n&&vis(t);return`<span class="ri${w>=0&&no?w===i?' vince':' perde':''}">${su?pl(n[i]):y.n?vis(t)?pl(names(y.n)):'Partecipante':`${y.v?'Vincente':'Perdente'} ${trovaB(t,y.v||y.p).l}`}</span>`}).join('')};
+// Collegamenti tra i due bracket (chi perde scende, chi vince risale): dipendono solo dallo schema, mai dai risultati.
+const doppio=t=>t.bracket.parti.length===2&&tutteB(t).some(x=>x.a.p||x.b.p);
+const arrivi=t=>tutteB(t).flatMap(x=>[x.a,x.b].map((s,i)=>({da:s.v||s.p,a:x.k,i,giu:!!s.p})).filter(l=>l.da));
+const parteDi=(t,k)=>t.bracket.parti.findIndex(q=>q.c.some(c=>c.p.some(y=>y.k===k)));
+const cambi=t=>arrivi(t).filter(l=>parteDi(t,l.da)!==parteDi(t,l.a));
+// Una sola freccia per turno tra i due bracket, sopra a tutti e due. Misure in rem, come le caselle.
+const T3=3,FA=2.8;
+function frecce(t,P,w){const X={},Y={},su=[];let base=0;t.bracket.parti.forEach((p,i)=>{su[i]=base;base+=T3;p.c.forEach((c,j)=>c.p.forEach(m=>{X[m.k]=j*(BW+BG);Y[m.k]=base+P[i].pos[m.k].y}));base+=P[i].alto+FA});
+ const F={},C=cambi(t),risale=new Set(C.filter(l=>!l.giu).map(l=>l.da)),DX=BW-1.3;let o='';C.forEach(l=>{const f=F[+l.giu+'-'+X[l.da]+'-'+X[l.a]]??={giu:l.giu,da:new Set,a:new Set};f.da.add(l.da);f.a.add(l.a)});
+ const punta=(x,y,c,g)=>`<path class="pt ${c}" transform="translate(${x} ${y}) rotate(${g})" d="M-.6 -.9L0 0L.6 -.9z"/>`,R=.6;
+ const via=(x,y,z,e,b)=>{if(x===z)return`M${x} ${y}V${e}`;const s=Math.sign(z-x),v=Math.sign(e-y);return`M${x} ${y}V${b-R*v}q0 ${R*v} ${R*s} ${R*v}H${z-R*s}q${R*s} 0 ${R*s} ${R*v}V${e}`};
+ Object.values(F).forEach(f=>{const A=[...f.da],B=[...f.a],b=su[1]-FA/2+(f.giu?0:-.6);
+  if(f.giu){const y=Math.max(...A.map(k=>Y[k]))+BH+.35,k=B.reduce((p,q)=>Y[q]<Y[p]?q:p);
+   if(risale.has(k)){const e=Y[k]+(trovaB(t,k).a.p?1.6:4.5);o+=`<path class="giu" d="${via(X[A[0]]+BW/2,y,X[k]-BG/2-.25,e-.5,b)}q0 .5 .5 .5"/>`+punta(X[k]-.1,e,'giu',-90)}
+   else{const z=X[k]+DX,e=Y[k]-.3;o+=`<path class="giu" d="${via(X[A[0]]===X[k]?z:X[A[0]]+BW/2,y,z,e-.8,b)}"/>`+punta(z,e,'giu',0)}}
+  else{const z=X[B[0]]+DX,e=Math.max(...B.map(k=>Y[k]))+BH+.35;o+=`<path class="sale" d="${via(X[A[0]]+DX,Math.min(...A.map(k=>Y[k]))-.35,z,e+.8,b)}"/>`+punta(z,e,'sale',180)}});
+ return`<svg class="fr" viewBox="0 0 ${w} ${base}" style="width:${w}rem;height:${base}rem" aria-hidden="true">${o}</svg>`}
 // Misure in rem: cinque colonne riempiono la larghezza.
 const BW=15.8,BG=1.7,BP=7,BH=6.1,BT=2.4;
-function disegnaB(t){const nx=prossimo(t).m,rip=daRipr(t)?.m.id,cop=t.bracket.coperto;
- box.innerHTML=`<div class="bk"><div class="scorre">${cop?`<div class="bh"><button type="button" class="b" data-f data-id="be" data-e="1">${vis(t)?'Copri':'Mostra'} i partecipanti</button>${vis(t)?'':`<span>${esc(cop)}</span>`}</div>`:''}${t.bracket.parti.map(q=>{const pos={};let alto=0,fili='',h='';
+function disegnaB(t){const due=doppio(t),P=[],nx=prossimo(t).m,rip=daRipr(t)?.m.id,cop=t.bracket.coperto;
+ box.innerHTML=`<div class="bk"><div class="scorre">${cop?`<div class="bh"><button type="button" class="b" data-f data-id="be" data-e="1">${vis(t)?'Copri':'Mostra'} i partecipanti</button>${vis(t)?'':`<span>${esc(cop)}</span>`}</div>`:''}${due?'<div class="lega">':''}${t.bracket.parti.map(q=>{const pos={};let alto=0,fili='',h='';
   q.c.forEach((c,i)=>{const x=i*(BW+BG);h+=`<h4 style="left:${x}rem">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const da=[m.a.v,m.b.v].filter(k=>k&&pos[k]),y=da.length?da.reduce((n,k)=>n+pos[k].y,0)/da.length:BT+j*BP;pos[m.k]={x,y};alto=Math.max(alto,y+BH);
    da.forEach(k=>{const o=pos[k];fili+=`<path d="M${o.x+BW} ${o.y+BH/2}H${x-BG/2}V${y+BH/2}H${x}"/>`});
    h+=`<button type="button" data-f class="cx${m.m&&is(t.id,m.m)?' vista':''}${m.m&&m.m===nx?.id?' pross':''}${m.m&&m.m===rip?' ripr':''}${m.m?'':' senza'}" data-id="x${esc(m.k)}" data-x="${esc(m.k)}" style="left:${x}rem;top:${y}rem"><span class="le">${esc(m.l)}</span><span class="no">${nomiB(t,m)}</span></button>`})});
-  const w=q.c.length*(BW+BG)-BG;return`${q.t?`<h3>${esc(q.t)}</h3>`:''}<div class="ck" style="width:${w}rem;height:${alto}rem"><svg viewBox="0 0 ${w} ${alto}" aria-hidden="true">${fili}</svg>${h}</div>`}).join('')}</div><div id="az"></div></div>`;
+  const w=q.c.length*(BW+BG)-BG;P.push({pos,alto,w});return`${q.t?`<h3>${esc(due?q.t.replace(/ bracket$/i,''):q.t)}</h3>`:''}<div class="ck" style="width:${w}rem;height:${alto}rem"><svg viewBox="0 0 ${w} ${alto}" aria-hidden="true">${fili}</svg>${h}</div>`}).join('')}${due?frecce(t,P,Math.max(...P.map(p=>p.w)))+'</div>':''}</div><div id="az"></div></div>`;
  barraB(t)}
 // Sotto il bracket: di che partita si tratta e cosa si puo' fare. OK su una casella porta qui.
 function barraB(t){const x=casella&&trovaB(t,casella),az=$('az');if(!az)return;if(!x){az.innerHTML='<p>Scegli una casella e premi OK.</p>';return}
  const m=x.m&&partite(t).find(y=>y.m.id===x.m)?.m,su=scoB(t,x),q=su?0:nonViste(t,x.k).length;
  az.innerHTML=`<p><b>Partita ${esc(x.l)}</b>${m?' · '+esc(m.fase)+(is(t.id,m.id)?' · Vista':''):' · Senza video'}${q&&!notiB(t,x)?`<em>I nomi anticipano ${q===1?'una partita che non hai visto':q+' partite che non hai visto'}.</em>`:''}</p>${m?`<button type="button" class="b" data-f data-id="bg" data-az="g">${ic('play')}${ameta(t.id,m)?'Riprendi':'Guarda'}</button>`:''}${notiB(t,x)?'':`<button type="button" class="b" data-f data-id="bn" data-az="n">${su?'Copri':'Mostra'} giocatori</button>`}`;
- const f=fonti(x);box.querySelectorAll('.cx').forEach(c=>{c.classList.toggle('fonte',f.includes(c.dataset.x));c.classList.toggle('qui',c.dataset.x===casella)})}
+ const f=fonti(x);box.querySelectorAll('.cx').forEach(c=>{c.classList.toggle('fonte',f.includes(c.dataset.x));c.classList.toggle('qui',c.dataset.x===casella);c.classList.remove('giu','sale');c.querySelectorAll('.ri').forEach(r=>r.classList.remove('giu','sale'))});
+ if(doppio(t))cambi(t).filter(l=>l.da===casella||l.a===casella).forEach(l=>{const c=l.giu?'giu':'sale';perId('x'+(l.da===casella?l.a:l.da)).classList.add(c);perId('x'+l.a).querySelectorAll('.ri')[l.i].classList.add(c)})}
 box.addEventListener('focusin',e=>{const c=e.target.closest('.cx');if(c&&c.dataset.x!==casella){casella=c.dataset.x;barraB(torneo())}});
 // A destra la partita dove si va a finire, a sinistra quella da cui si arriva; altrimenti la piu' vicina nella colonna accanto.
 function lato(t,k,d){const parte=t.bracket.parti.find(q=>q.c.some(c=>c.p.some(x=>x.k===k))),i=parte.c.findIndex(c=>c.p.some(x=>x.k===k)),c=parte.c[i+(d==='Right'?1:-1)];if(!c)return;const x=trovaB(t,k);
