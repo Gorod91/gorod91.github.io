@@ -1,6 +1,6 @@
 #!/bin/bash
 # Prova dell'app 4K sul simulatore: schermata, controllo a righe e video, con l'interfaccia a 1080p e poi a 4K. Foto e misure in /tmp/o.
-O=/tmp/o/android-$1; mkdir -p $O; P=io.github.gorod91.vodsc2tv.uhd
+O=/tmp/o/android-$1; mkdir -p $O; P=io.github.gorod91.vodsc2tv
 foto() { adb exec-out screencap -p > $O/$1.png; }
 tasto() { adb shell input keyevent $1; sleep ${2:-2}; }
 apri() { adb shell am start -W -n $P/io.github.gorod91.vodsc2tv.MainActivity; }

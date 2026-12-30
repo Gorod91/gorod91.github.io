@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle stato) {
         super.onCreate(stato);
-        if (!getResources().getBoolean(R.bool.quattrok) || Build.VERSION.SDK_INT < 30 || !Grande.chiedi4k(this)) {
+        if (Build.VERSION.SDK_INT < 30 || !Grande.chiedi4k(this)) {
             crea();
             return;
         }
@@ -130,8 +130,9 @@ public class MainActivity extends Activity {
         });
         if (grande != null) grande.togli();
         grande = null;
-        // Se la finestra e' gia' a 3840 punti basta la WebView normale; se resta a 1920 serve la superficie grande.
-        if (getResources().getBoolean(R.bool.quattrok) && Build.VERSION.SDK_INT >= 30 && !Grande.finestra4k(this)) {
+        // Se la finestra e' gia' a 3840 punti basta la WebView normale; se resta a 1920 ma la TV esce in 4K serve la superficie grande.
+        // I simulatori non escono mai in 4K: nelle versioni di prova si usa lo stesso.
+        if (Build.VERSION.SDK_INT >= 30 && !Grande.finestra4k(this) && (Grande.uscita4k(this) || prova())) {
             grande = new Grande(this, web, this::tasto);
             setContentView(grande.vista);
             grande.vista.requestFocus();
@@ -146,10 +147,13 @@ public class MainActivity extends Activity {
         web.loadUrl(pagina());
     }
 
+    private boolean prova() {
+        return (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+    }
+
     /** Nelle versioni di prova si puo' aprire la pagina col video finto dentro l'app. */
     private String pagina() {
-        boolean prova = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
-        return prova && getIntent().getBooleanExtra("video", false) ? "file:///android_asset/video.html" : PAGINA;
+        return prova() && getIntent().getBooleanExtra("video", false) ? "file:///android_asset/video.html" : PAGINA;
     }
 
     private void mostraErrore() {
@@ -268,11 +272,10 @@ public class MainActivity extends Activity {
     }
 
     private class Ponte {
-        /** Vero solo nell'app "VOD SC2 4K" quando la pagina e' disegnata a 3840x2160. */
+        /** Vero quando la pagina e' disegnata a 3840x2160. */
         @JavascriptInterface
         public boolean quattroK() {
-            return grande != null || getResources().getBoolean(R.bool.quattrok) && Build.VERSION.SDK_INT >= 30
-                    && Grande.finestra4k(MainActivity.this);
+            return grande != null || Build.VERSION.SDK_INT >= 30 && Grande.finestra4k(MainActivity.this);
         }
 
         /** Per capire cosa fa la TV: uscita HDMI in corso, misura dell'interfaccia, versione di Android. */

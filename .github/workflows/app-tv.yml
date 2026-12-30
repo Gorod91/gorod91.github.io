@@ -1,5 +1,5 @@
-# Costruisce le due app per Google TV (normale e 4K) quando cambia app-tv. I file escono senza firma, sul ramo app-tv-build:
-# si firmano a parte perche' il repository e' pubblico. Il sito non passa da qui.
+# Costruisce l'app per Google TV quando cambia app-tv. Il file esce senza firma, sul ramo app-tv-build:
+# si firma a parte perche' il repository e' pubblico. Il sito non passa da qui.
 name: App TV
 on:
   push:
@@ -16,17 +16,16 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.11.1 }
-      - run: gradle -p app-tv lintNormaleRelease assembleRelease assembleQuattrokDebug --no-daemon
+      - run: gradle -p app-tv lintRelease assembleRelease assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
-        with: { name: app-4k-debug, path: app-tv/app/build/outputs/apk/quattrok/debug/*.apk }
+        with: { name: app-4k-debug, path: app-tv/app/build/outputs/apk/debug/*.apk }
       - run: |
-          mkdir -p /tmp/o && cp app-tv/app/build/outputs/apk/normale/release/*.apk /tmp/o/app-release-unsigned.apk
-          cp app-tv/app/build/outputs/apk/quattrok/release/*.apk /tmp/o/app-4k-unsigned.apk && cd /tmp/o
+          mkdir -p /tmp/o && cp app-tv/app/build/outputs/apk/release/*.apk /tmp/o/app-release-unsigned.apk && cd /tmp/o
           echo "$GITHUB_SHA" > commit.txt
           git init -q && git checkout -q -b app-tv-build && git add . 
           git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build $GITHUB_SHA"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" app-tv-build
-  # Prova dell'app 4K su Android TV simulati: foto e misura della superficie, solo dal ramo app-tv-4k.
+  # Prova dell'app su Android TV simulati: foto e misura della superficie, solo dal ramo app-tv-4k.
   prova:
     needs: build
     if: github.ref == 'refs/heads/app-tv-4k'

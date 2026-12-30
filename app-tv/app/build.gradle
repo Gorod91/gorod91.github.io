@@ -6,14 +6,8 @@ android {
         applicationId "io.github.gorod91.vodsc2tv"
         minSdk 26
         targetSdk 34
-        versionCode 5
-        versionName "1.4"
-    }
-    // Due app dallo stesso codice: quella normale e "VOD SC2 4K", che si installa accanto.
-    flavorDimensions "tipo"
-    productFlavors {
-        normale { dimension "tipo" }
-        quattrok { dimension "tipo"; applicationIdSuffix ".uhd" }
+        versionCode 6
+        versionName "1.5"
     }
     compileOptions { sourceCompatibility 17; targetCompatibility 17 }
     // Nessuna firma qui: il repository e' pubblico. Il file si firma a parte, sempre con la stessa chiave.

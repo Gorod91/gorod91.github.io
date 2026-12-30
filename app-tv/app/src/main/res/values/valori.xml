@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">VOD SC2</string>
-    <bool name="quattrok">false</bool>
     <style name="Tema" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">#ff040b19</item>
         <item name="android:windowFullscreen">true</item>
