@@ -1,0 +1,67 @@
+12-30 22:20:50.389  1126  2133 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:io.github.gorod91.vodsc2tv flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-30 22:20:50.390  1126  2133 D MediaProvider: Deleted 0 Android/media items belonging to io.github.gorod91.vodsc2tv on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-30 22:20:50.392  1126  2133 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:io.github.gorod91.vodsc2tv flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-30 22:20:50.411  3465  3490 I Icing   : doRemovePackageData io.github.gorod91.vodsc2tv
+12-30 22:20:50.449   492  3240 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.gorod91.vodsc2tv/.MainActivity (has extras)} from uid 2000
+12-30 22:20:50.519   492   534 I ActivityManager: Start proc 4004:io.github.gorod91.vodsc2tv/u0a80 for pre-top-activity {io.github.gorod91.vodsc2tv/io.github.gorod91.vodsc2tv.MainActivity}
+12-30 22:20:50.870  4004  4004 V GraphicsEnvironment: ANGLE Developer option for 'io.github.gorod91.vodsc2tv' set to: 'default'
+12-30 22:20:50.998   492   534 I ActivityManager: Start proc 4037:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {io.github.gorod91.vodsc2tv/org.chromium.content.app.SandboxedProcessService0:0}
+12-30 22:20:51.005  4004  4036 W chromium: [WARNING:dns_config_service_android.cc(153)] Failed to read DnsConfig.
+12-30 22:20:51.376   492   522 I ActivityTaskManager: Displayed io.github.gorod91.vodsc2tv/.MainActivity: +927ms
+12-30 22:20:51.456   492  1035 W InputManager-JNI: Input channel object '405af7c Splash Screen io.github.gorod91.vodsc2tv (client)' was disposed without first being removed with the input manager!
+12-30 22:21:13.197   492  3240 I ActivityManager: Force stopping io.github.gorod91.vodsc2tv appid=10080 user=0: from pid 4103
+12-30 22:21:13.197   492  3240 I ActivityManager: Killing 4004:io.github.gorod91.vodsc2tv/u0a80 (adj 0): stop io.github.gorod91.vodsc2tv due to from pid 4103
+12-30 22:21:13.198   492  3240 I ActivityManager: Killing 4037:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a80i3 (adj 0): isolated not needed
+12-30 22:21:13.199   492  3240 W ActivityTaskManager: Force removing ActivityRecord{cf6d849 u0 io.github.gorod91.vodsc2tv/.MainActivity t8 f}}: app died, no saved state
+12-30 22:21:13.200   492  3240 W InputManager-JNI: Input channel object '18a1904 io.github.gorod91.vodsc2tv/io.github.gorod91.vodsc2tv.MainActivity (client)' was disposed without first being removed with the input manager!
+12-30 22:21:13.248   492  2468 V ActivityManager: Got obituary of 4004:io.github.gorod91.vodsc2tv
+12-30 22:21:13.321   492  2409 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.gorod91.vodsc2tv/.MainActivity} from uid 2000
+12-30 22:21:13.334   492   534 I ActivityManager: Start proc 4112:io.github.gorod91.vodsc2tv/u0a80 for pre-top-activity {io.github.gorod91.vodsc2tv/io.github.gorod91.vodsc2tv.MainActivity}
+12-30 22:21:13.547  4112  4112 V GraphicsEnvironment: ANGLE Developer option for 'io.github.gorod91.vodsc2tv' set to: 'default'
+12-30 22:21:13.743   492   534 I ActivityManager: Start proc 4139:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {io.github.gorod91.vodsc2tv/org.chromium.content.app.SandboxedProcessService0:0}
+12-30 22:21:13.762  4112  4149 W chromium: [WARNING:dns_config_service_android.cc(153)] Failed to read DnsConfig.
+12-30 22:21:14.099   492   522 I ActivityTaskManager: Displayed io.github.gorod91.vodsc2tv/.MainActivity: +766ms
+12-30 22:21:14.165   492  3240 W InputManager-JNI: Input channel object '321dbaa Splash Screen io.github.gorod91.vodsc2tv (client)' was disposed without first being removed with the input manager!
+12-30 22:21:14.260  2503  2503 I chromium: [2503:2503:INFO:service_base.h(78)] Size of the map for type AuthTokenResponse is 0
+12-30 22:21:14.301  2503  2503 I chromium: [2503:2503:INFO:service_base.h(246)] Container sizes for type CloudSetting are (session_info_map: 0), (topic_info_map: 21), (pending_events: 0).
+12-30 22:21:14.465  2503  2503 I chromium: [2503:2503:INFO:service_base.h(78)] Size of the map for type LocalDeviceInfo is 0
+12-30 22:21:14.465  2503  2503 I chromium: [2503:2503:INFO:service_base.h(78)] Size of the map for type NetworkInfo is 0
+12-30 22:21:14.491  2503  2503 I chromium: [2503:2503:INFO:metrics_stat_logger.cc(55)] Metrics stat for the past 60 secs : total=5
+12-30 22:21:14.491  2503  2503 I chromium: [metrics_stat_logger] Cloud.Transport.Https.Register.Out=1
+12-30 22:21:14.491  2503  2503 I chromium: [metrics_stat_logger] Cloud.Transport.Https.Register.Out.Error=1
+12-30 22:21:14.491  2503  2503 I chromium: [metrics_stat_logger] Setup.eureka_info.Local=2
+12-30 22:21:14.491  2503  2503 I chromium: [metrics_stat_logger] Setup.eureka_info.Local.200=2
+12-30 22:21:14.491  2503  2503 I chromium: [metrics_stat_logger] Usonia.DirectoryService.SendHeartbeat=2
+12-30 22:21:23.979  2503  2579 I chromium: [2503:2579:INFO:grpc_auth_manager_with_grpc_ipc.cc(63)] Connecting IPC for Auth.AuthReadyStreaming.
+12-30 22:21:23.979  2503  2579 I chromium: [2503:2579:INFO:distributed_service_discovery_with_grpc_ipc.cc(152)] Connecting IPC for DistributedServiceDiscovery.AddService.
+12-30 22:21:23.979  2503  2579 I chromium: [2503:2579:INFO:distributed_service_discovery_with_grpc_ipc.cc(66)] Connecting IPC for DistributedServiceDiscovery.UpdateObservers.
+12-30 22:21:23.979  2503  2579 I chromium: [2503:2579:INFO:metrics_recorder_with_grpc_ipc.cc(156)] Connecting IPC for MetricsRecorder.RecordMetrics: num_attempts=10
+12-30 22:21:23.980  2503  2579 I chromium: [2503:2579:INFO:synchronous_sound_player_with_grpc_ipc.cc(176)] Connecting IPC for SynchronousSoundPlayer.UpdateSound.
+12-30 22:21:23.980  2503  2579 I chromium: [2503:2579:INFO:directory_service_with_grpc_ipc.cc(66)] Connecting IPC for DirectoryService.LocalDeviceInfo.
+12-30 22:21:23.980  2503  2579 I chromium: [2503:2579:INFO:directory_service_with_grpc_ipc.cc(123)] Connecting IPC for DirectoryService.ObserveCommonTime.
+12-30 22:21:23.980  2503  2579 I chromium: [2503:2579:INFO:directory_service_with_grpc_ipc.cc(279)] Connecting IPC for DirectoryService.UpdateStateObservers.
+12-30 22:21:23.980  2503  2579 I chromium: [2503:2579:INFO:directory_service_with_grpc_ipc.cc(381)] Connecting IPC for DirectoryService.UpdateMessageObservers.
+12-30 22:21:23.980  2503  2579 I chromium: [2503:2579:INFO:state_manager_with_grpc_ipc.cc(78)] Connecting IPC for StateManager.ReceiveStateUpdates.
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:grpc_ipc_socket_client.cc(76)] Error for usonia-ipc-socket
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:android_grpc_builder.cc(86)] Could not get a socket for binder:com.google.android.apps.mediashell:usonia-ipc-socket
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(618)] GRPC[uri=]: Grpc cannot connect to host {UNDEFINED}
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 W chromium: [2503:2579:WARNING:grpc_auth_manager_with_grpc_ipc.cc(59)] IPC for Auth.AuthReadyStreaming closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 W chromium: [2503:2579:WARNING:distributed_service_discovery_with_grpc_ipc.cc(147)] IPC for DistributedServiceDiscovery.AddService closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 W chromium: [2503:2579:WARNING:distributed_service_discovery_with_grpc_ipc.cc(60)] IPC for DistributedServiceDiscovery.UpdateObservers closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 W chromium: [2503:2579:WARNING:metrics_recorder_with_grpc_ipc.cc(142)] IPC for MetricsRecorder.RecordMetrics closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 W chromium: [2503:2579:WARNING:synchronous_sound_player_with_grpc_ipc.cc(171)] IPC for SynchronousSoundPlayer.UpdateSound closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:ipc_common.h(444)] Error in fetching local device info: [error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 W chromium: [2503:2579:WARNING:directory_service_with_grpc_ipc.cc(118)] IPC for DirectoryService.ObserveCommonTime closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:directory_service_with_grpc_ipc.cc(274)] IPC for DirectoryService.UpdateStateObservers closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:directory_service_with_grpc_ipc.cc(376)] IPC for DirectoryService.UpdateMessageObservers closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:21:23.981  2503  2579 W chromium: [2503:2579:WARNING:state_manager_with_grpc_ipc.cc(73)] IPC for StateManager.ReceiveStateUpdates closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]

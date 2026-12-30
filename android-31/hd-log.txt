@@ -1,0 +1,172 @@
+12-30 22:19:58.923  1126  2133 D MediaProvider: Deleted 0 Android/media items belonging to io.github.gorod91.vodsc2tv on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-30 22:19:58.974  3465  3488 I Icing   : doRemovePackageData io.github.gorod91.vodsc2tv
+12-30 22:19:58.983  1126  2133 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:io.github.gorod91.vodsc2tv flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-30 22:19:59.028   492  1354 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.gorod91.vodsc2tv/.MainActivity (has extras)} from uid 2000
+12-30 22:19:59.069   492   534 I ActivityManager: Start proc 3601:io.github.gorod91.vodsc2tv/u0a80 for pre-top-activity {io.github.gorod91.vodsc2tv/io.github.gorod91.vodsc2tv.MainActivity}
+12-30 22:19:59.424  3601  3601 V GraphicsEnvironment: ANGLE Developer option for 'io.github.gorod91.vodsc2tv' set to: 'default'
+12-30 22:19:59.602   492   534 I ActivityManager: Start proc 3642:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {io.github.gorod91.vodsc2tv/org.chromium.content.app.SandboxedProcessService0:0}
+12-30 22:19:59.606  3601  3641 W chromium: [WARNING:dns_config_service_android.cc(153)] Failed to read DnsConfig.
+12-30 22:19:59.918   492   522 I ActivityTaskManager: Displayed io.github.gorod91.vodsc2tv/.MainActivity: +887ms
+12-30 22:19:59.939   492  1354 W InputManager-JNI: Input channel object '4c0f07d Splash Screen io.github.gorod91.vodsc2tv (client)' was disposed without first being removed with the input manager!
+12-30 22:20:12.369  2503  2588 I chromium: [2503:2588:INFO:metrics_recorder.cc(188)] Record action: Setup.eureka_info.Local
+12-30 22:20:12.369  2503  2588 W libc    : Access denied finding property "ro.boot.wificountrycode"
+12-30 22:20:12.369  2503  2588 W libc    : Access denied finding property "ro.boot.wificountrycode"
+12-30 22:20:12.370  2503  2588 W libc    : Access denied finding property "ro.boot.wificountrycode"
+12-30 22:20:12.372  2503  2588 I chromium: [2503:2588:INFO:metrics_recorder.cc(188)] Record action: Setup.eureka_info.Local.200
+12-30 22:20:13.433  2503  2588 I chromium: [2503:2588:INFO:metrics_recorder.cc(188)] Record action: Setup.eureka_info.Local
+12-30 22:20:13.433  2503  2588 W libc    : Access denied finding property "ro.boot.wificountrycode"
+12-30 22:20:13.433  2503  2588 W libc    : Access denied finding property "ro.boot.wificountrycode"
+12-30 22:20:13.433  2503  2588 W libc    : Access denied finding property "ro.boot.wificountrycode"
+12-30 22:20:13.460  2503  2588 I chromium: [2503:2588:INFO:metrics_recorder.cc(188)] Record action: Setup.eureka_info.Local.200
+12-30 22:20:14.260  2503  2503 I chromium: [2503:2503:INFO:service_base.h(78)] Size of the map for type AuthTokenResponse is 0
+12-30 22:20:14.301  2503  2503 I chromium: [2503:2503:INFO:service_base.h(246)] Container sizes for type CloudSetting are (session_info_map: 0), (topic_info_map: 21), (pending_events: 0).
+12-30 22:20:14.465  2503  2503 I chromium: [2503:2503:INFO:service_base.h(78)] Size of the map for type LocalDeviceInfo is 0
+12-30 22:20:14.465  2503  2503 I chromium: [2503:2503:INFO:service_base.h(78)] Size of the map for type NetworkInfo is 0
+12-30 22:20:14.490  2503  2503 I chromium: [2503:2503:INFO:metrics_stat_logger.cc(55)] Metrics stat for the past 60 secs : total=30
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] AppReady=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] AppStarted=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cast.Auth.Error.CertMissing=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cast.CRL.DownloadSuccess=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cast.DCS.DownloadSuccess=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cast.Discovery.Mdns.ResponderStarted=2
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cast.Discovery.Mdns.ResponderStopped=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cast.Discovery.Mdns.SocketCreated=4
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cast.Discovery.Mdns.SocketDestroyed=2
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cast.Network.LocalIpFragment=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cast.Network.Up=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cast.Platform.OutputResolution=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cast.System.Timezone.ChangeSuccessful=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cast.Usonia.CommonTime.BecomeSource=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] CastV2.Connection.Connect.In=2
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] CastV2.Ipc.System.In.Internal=5
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] CastV2.Ipc.System.Out.Internal=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] CastV2.Receiver.DeviceStatus.Out=2
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] CastV2.Receiver.DeviceStatus.Out.Broadcast=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] CastV2.Transport.Accept=2
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cloud.Transport.Https.Register.Out=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Cloud.Transport.Https.Register.Out.Error=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Dial.SsdpDeviceDesc.Linux=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Dial.SsdpDeviceDesc.Linux.200=1
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Gcm.Register.Out=2
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Gcm.Register.Success=2
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Setup.eureka_info.Local=4
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Setup.eureka_info.Local.200=4
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Usonia.DirectoryService.BecomeRoot=3
+12-30 22:20:14.490  2503  2503 I chromium: [metrics_stat_logger] Usonia.DirectoryService.SendHeartbeat=8
+12-30 22:20:15.554  2503  2588 I chromium: [2503:2588:INFO:metrics_recorder.cc(188)] Record action: Setup.eureka_info.Local
+12-30 22:20:15.554  2503  2588 W libc    : Access denied finding property "ro.boot.wificountrycode"
+12-30 22:20:15.554  2503  2588 W libc    : Access denied finding property "ro.boot.wificountrycode"
+12-30 22:20:15.554  2503  2588 W libc    : Access denied finding property "ro.boot.wificountrycode"
+12-30 22:20:15.554  2503  2588 I chromium: [2503:2588:INFO:metrics_recorder.cc(188)] Record action: Setup.eureka_info.Local.200
+12-30 22:20:19.596  2503  2588 I chromium: [2503:2588:INFO:metrics_recorder.cc(188)] Record action: Setup.eureka_info.Local
+12-30 22:20:19.597  2503  2588 W libc    : Access denied finding property "ro.boot.wificountrycode"
+12-30 22:20:19.597  2503  2588 W libc    : Access denied finding property "ro.boot.wificountrycode"
+12-30 22:20:19.597  2503  2588 W libc    : Access denied finding property "ro.boot.wificountrycode"
+12-30 22:20:19.597  2503  2588 I chromium: [2503:2588:INFO:metrics_recorder.cc(188)] Record action: Setup.eureka_info.Local.200
+12-30 22:20:19.976  2503  2579 I chromium: [2503:2579:INFO:grpc_auth_manager_with_grpc_ipc.cc(63)] Connecting IPC for Auth.AuthReadyStreaming.
+12-30 22:20:19.976  2503  2579 I chromium: [2503:2579:INFO:distributed_service_discovery_with_grpc_ipc.cc(152)] Connecting IPC for DistributedServiceDiscovery.AddService.
+12-30 22:20:19.976  2503  2579 I chromium: [2503:2579:INFO:distributed_service_discovery_with_grpc_ipc.cc(66)] Connecting IPC for DistributedServiceDiscovery.UpdateObservers.
+12-30 22:20:19.976  2503  2579 I chromium: [2503:2579:INFO:metrics_recorder_with_grpc_ipc.cc(156)] Connecting IPC for MetricsRecorder.RecordMetrics: num_attempts=9
+12-30 22:20:19.976  2503  2579 I chromium: [2503:2579:INFO:synchronous_sound_player_with_grpc_ipc.cc(176)] Connecting IPC for SynchronousSoundPlayer.UpdateSound.
+12-30 22:20:19.976  2503  2579 I chromium: [2503:2579:INFO:directory_service_with_grpc_ipc.cc(66)] Connecting IPC for DirectoryService.LocalDeviceInfo.
+12-30 22:20:19.976  2503  2579 I chromium: [2503:2579:INFO:directory_service_with_grpc_ipc.cc(123)] Connecting IPC for DirectoryService.ObserveCommonTime.
+12-30 22:20:19.976  2503  2579 I chromium: [2503:2579:INFO:directory_service_with_grpc_ipc.cc(279)] Connecting IPC for DirectoryService.UpdateStateObservers.
+12-30 22:20:19.976  2503  2579 I chromium: [2503:2579:INFO:directory_service_with_grpc_ipc.cc(381)] Connecting IPC for DirectoryService.UpdateMessageObservers.
+12-30 22:20:19.976  2503  2579 I chromium: [2503:2579:INFO:state_manager_with_grpc_ipc.cc(78)] Connecting IPC for StateManager.ReceiveStateUpdates.
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:grpc_ipc_socket_client.cc(76)] Error for usonia-ipc-socket
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:android_grpc_builder.cc(86)] Could not get a socket for binder:com.google.android.apps.mediashell:usonia-ipc-socket
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(618)] GRPC[uri=]: Grpc cannot connect to host {UNDEFINED}
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 W chromium: [2503:2579:WARNING:grpc_auth_manager_with_grpc_ipc.cc(59)] IPC for Auth.AuthReadyStreaming closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 W chromium: [2503:2579:WARNING:distributed_service_discovery_with_grpc_ipc.cc(147)] IPC for DistributedServiceDiscovery.AddService closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 W chromium: [2503:2579:WARNING:distributed_service_discovery_with_grpc_ipc.cc(60)] IPC for DistributedServiceDiscovery.UpdateObservers closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 W chromium: [2503:2579:WARNING:metrics_recorder_with_grpc_ipc.cc(142)] IPC for MetricsRecorder.RecordMetrics closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 W chromium: [2503:2579:WARNING:synchronous_sound_player_with_grpc_ipc.cc(171)] IPC for SynchronousSoundPlayer.UpdateSound closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:ipc_common.h(444)] Error in fetching local device info: [error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 W chromium: [2503:2579:WARNING:directory_service_with_grpc_ipc.cc(118)] IPC for DirectoryService.ObserveCommonTime closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:directory_service_with_grpc_ipc.cc(274)] IPC for DirectoryService.UpdateStateObservers closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:directory_service_with_grpc_ipc.cc(376)] IPC for DirectoryService.UpdateMessageObservers closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 E chromium: [2503:2579:ERROR:grpc_manager_impl.cc(767)] GRPC[uri=]: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:19.978  2503  2579 W chromium: [2503:2579:WARNING:state_manager_with_grpc_ipc.cc(73)] IPC for StateManager.ReceiveStateUpdates closed: status=[error_code=RESOURCE_EXHAUSTED, error_message=Cannot create a channel. Call to binder:com.google.android.apps.mediashell:usonia-ipc-socket ignored.]
+12-30 22:20:20.324  2503  2503 W chromium: [2503:2503:WARNING:ccs_manager_impl.cc(1746)] Device does not have a weave device id
+12-30 22:20:20.324  2503  2503 I chromium: [2503:2503:INFO:ccs_transport_https.cc(1431)] No cloud settings for register request
+12-30 22:20:20.324  2503  2503 W chromium: [2503:2503:WARNING:client_auth_signer.cc(178)] No private key, hence empty signature.
+12-30 22:20:20.324  2503  2503 I chromium: [2503:2503:INFO:ccs_manager_impl.cc(1680)] Registering device with CCS: message_id = be160819-5721-4dc8-881e-1a039334b059
+12-30 22:20:20.324  2503  2503 I chromium: [2503:2503:INFO:application_identification_settings.cc(1434)] CreateJwt completed; running all done signing callbacks.
+12-30 22:20:20.324  2503  2503 I chromium: [2503:2503:INFO:application_identification_settings.cc(1439)] Missing signature, return empty JWT
+12-30 22:20:20.324  2503  2503 E chromium: [2503:2503:ERROR:ccs_transport_https.cc(1387)] CreateAndSignJwtAsync() returned invalid JWT. Not attaching to headers.
+12-30 22:20:20.324  2503  2503 E chromium: [2503:2503:ERROR:cast_auth_headers.cc(168)] Unable to update signature header
+12-30 22:20:20.324  2503  2503 I chromium: [2503:2503:INFO:metrics_recorder.cc(188)] cast event: Cloud.Transport.Https.Register.Out
+12-30 22:20:20.360  2503  2503 E chromium: [2503:2503:ERROR:ccs_transport_https.cc(2122)] Received response code 403 for message_id = be160819-5721-4dc8-881e-1a039334b059 - 
+12-30 22:20:20.360  2503  2503 I chromium: [2503:2503:INFO:metrics_recorder.cc(188)] cast event: Cloud.Transport.Https.Register.Out.Error
+12-30 22:20:20.360  2503  2503 I chromium: [2503:2503:INFO:ccs_manager_impl.cc(2856)] Scheduling next register for device in time: 119.102 s
+12-30 22:20:21.327   492   710 I ActivityManager: Force stopping io.github.gorod91.vodsc2tv appid=10080 user=0: from pid 3730
+12-30 22:20:21.328   492   710 I ActivityManager: Killing 3601:io.github.gorod91.vodsc2tv/u0a80 (adj 0): stop io.github.gorod91.vodsc2tv due to from pid 3730
+12-30 22:20:21.328   492   710 I ActivityManager: Killing 3642:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a80i1 (adj 0): isolated not needed
+12-30 22:20:21.329   492   710 W ActivityTaskManager: Force removing ActivityRecord{9ce8141 u0 io.github.gorod91.vodsc2tv/.MainActivity t6 f}}: app died, no saved state
+12-30 22:20:21.331   492   710 W InputManager-JNI: Input channel object 'ce45306 io.github.gorod91.vodsc2tv/io.github.gorod91.vodsc2tv.MainActivity (client)' was disposed without first being removed with the input manager!
+12-30 22:20:21.331   492   710 W InputManager-JNI: Input channel object 'EmbeddedWindow{ u0 io.github.gorod91.vodsc2tv/io.github.gorod91.vodsc2tv.MainActivity} (client)' was disposed without first being removed with the input manager!
+12-30 22:20:21.389   492  3446 V ActivityManager: Got obituary of 3601:io.github.gorod91.vodsc2tv
+12-30 22:20:21.401   492  3333 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.gorod91.vodsc2tv/.MainActivity} from uid 2000
+12-30 22:20:21.438   492   534 I ActivityManager: Start proc 3748:io.github.gorod91.vodsc2tv/u0a80 for pre-top-activity {io.github.gorod91.vodsc2tv/io.github.gorod91.vodsc2tv.MainActivity}
+12-30 22:20:21.592  3748  3748 V GraphicsEnvironment: ANGLE Developer option for 'io.github.gorod91.vodsc2tv' set to: 'default'
+12-30 22:20:21.735   492   534 I ActivityManager: Start proc 3774:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {io.github.gorod91.vodsc2tv/org.chromium.content.app.SandboxedProcessService0:0}
+12-30 22:20:21.745  3748  3776 W chromium: [WARNING:dns_config_service_android.cc(153)] Failed to read DnsConfig.
+12-30 22:20:22.075   492   522 I ActivityTaskManager: Displayed io.github.gorod91.vodsc2tv/.MainActivity: +673ms
+12-30 22:20:22.089   492   575 W InputManager-JNI: Input channel object 'c3d972e Splash Screen io.github.gorod91.vodsc2tv (client)' was disposed without first being removed with the input manager!
+12-30 22:20:22.357  1130  1936 W libc    : Access denied finding property "ro.vendor.opa.device_model_id"
+12-30 22:20:22.391  1130  3832 W chromium: [FTL:1130:3832:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.391  1130  3832 W chromium: "assistant.api.events.RecognitionEvent" from publisher "InitializeInternal"
+12-30 22:20:22.449  1130  3832 W chromium: [FTL:1130:3832:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.449  1130  3832 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-30 22:20:22.449  1130  3840 W chromium: [FTL:1130:3840:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.449  1130  3840 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+12-30 22:20:22.450  1130  3840 W chromium: [FTL:1130:3840:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.450  1130  3840 W chromium: "assistant.api.events.ConversationEvent" from publisher "ActivityManagerImpl"
+12-30 22:20:22.486  1130  3840 I katniss_interactor_UiActionExecutor: Foreground app = io.github.gorod91.vodsc2tv
+12-30 22:20:22.524  1130  3840 W chromium: [FTL:1130:3840:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.524  1130  3840 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-30 22:20:22.845  1130  3840 E chromium: [FTL:1130:3840:ERROR:action_processor.cc(537)] Module "feedback" tried to
+12-30 22:20:22.845  1130  3840 E chromium: shadow action_path "feedback.UPLOAD_CRASH_REPORT", but it is already registered
+12-30 22:20:22.845  1130  3840 E chromium: by "android_feedback"
+12-30 22:20:22.845  1130  3840 W chromium: [FTL:1130:3840:WARNING:action_processor.cc(197)] Failed to find
+12-30 22:20:22.845  1130  3840 W chromium: |conversation_id| for |interaction_id|: 0
+12-30 22:20:22.846  1130  3840 W chromium: [FTL:1130:3840:WARNING:action_processor.cc(197)] Failed to find
+12-30 22:20:22.846  1130  3840 W chromium: |conversation_id| for |interaction_id|: 66
+12-30 22:20:22.846  1130  3840 W chromium: [FTL:1130:3840:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.846  1130  3840 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "ProcessSettingsAction"
+12-30 22:20:22.846  1130  3840 W chromium: [FTL:1130:3840:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.846  1130  3840 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "ProcessSettingsAction"
+12-30 22:20:22.846  1130  3840 W chromium: [FTL:1130:3840:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.846  1130  3840 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-30 22:20:22.846  1130  3846 W chromium: [FTL:1130:3846:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.846  1130  3846 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+12-30 22:20:22.846  1130  3846 W chromium: [FTL:1130:3846:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.846  1130  3846 W chromium: "assistant.api.events.MetricEvent" from publisher "RecordCastEventImpl"
+12-30 22:20:22.869  1130  3832 W chromium: [FTL:1130:3832:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.869  1130  3832 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-30 22:20:22.870  1130  3832 W chromium: [FTL:1130:3832:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.870  1130  3832 W chromium: "assistant.api.events.MetricEvent" from publisher "UmaMetricsForwarder"
+12-30 22:20:22.994  1130  3840 I katniss_interactor_UiActionExecutor: Foreground app = io.github.gorod91.vodsc2tv
+12-30 22:20:22.999  1130  3840 W chromium: [FTL:1130:3840:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:22.999  1130  3840 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-30 22:20:23.004  1130  3832 W chromium: [FTL:1130:3832:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:23.004  1130  3832 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-30 22:20:23.202  1130  3832 W chromium: [FTL:1130:3832:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:23.202  1130  3832 W chromium: "assistant.api.events.DeviceStateEvent" from publisher "InitializeInternal"
+12-30 22:20:23.308  1130  3840 E chromium: [FTL:1130:3840:ERROR:action_processor.cc(537)] Module "feedback" tried to
+12-30 22:20:23.308  1130  3840 E chromium: shadow action_path "feedback.UPLOAD_CRASH_REPORT", but it is already registered
+12-30 22:20:23.308  1130  3840 E chromium: by "android_feedback"
+12-30 22:20:23.308  1130  3840 W chromium: [FTL:1130:3840:WARNING:publisher.cc(34)] No subscribers for event
+12-30 22:20:23.309  1130  3840 W chromium: "assistant.api.events.ConversationEvent" from publisher "S3Session"
+12-30 22:20:34.812  1673  2258 I Finsky  : [56] jms.c(20): ItemStore: Not cached: io.github.gorod91.vodsc2tv
+12-30 22:20:34.848  2104  2116 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 22:20:34.848  2104  2116 W libc    : Access denied finding property "service.adb.tls.port"
