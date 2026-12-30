@@ -30,8 +30,7 @@ class Grande {
 
     Grande(Activity a, WebView web, UnaryOperator<KeyEvent> tasto) {
         cornice = new Cornice(a, tasto);
-        // Senza questo la TV disegna il video in una corsia sua, che non segue la misura della superficie: finiva mezzo fuori schermo.
-        web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        // Niente setLayerType qui: toglierebbe al video la corsia sua (overlay) e in 4K il chip grafico non ce la fa.
         cornice.addView(web, new FrameLayout.LayoutParams(L, A));
         vista = new SurfaceView(a);
         vista.setZOrderOnTop(true);
