@@ -446,8 +446,11 @@ function one(t){
 // I nomi si scoprono una partita per volta. Mai punteggi o numero di mappe.
 // Nomi rivelati: stanno tra i segni del profilo, quindi restano dopo la chiusura e su ogni dispositivo.
 // Chiavi: _n+partita (riga e casella con video), _b+casella (senza video), _e (partecipanti).
-const kB=x=>x.m?'_n'+x.m:'_b'+x.k,scoB=(t,x)=>is(t.id,kB(x)),ricorda=(t,k,on)=>{const g=seen[t.id]??={},x=g[k]={v:on,t:adesso(g[k])};keep();push([[t.id,k,x]]);rivela(t)};
+const kB=x=>x.m?'_n'+x.m:'_b'+x.k,scoB=(t,x)=>!!x.chi&&is(t.id,kB(x)),ricorda=(t,k,on)=>{const g=seen[t.id]??={},x=g[k]={v:on,t:adesso(g[k])};keep();push([[t.id,k,x]]);rivela(t)};
 const tutteB=t=>t.bracket.parti.flatMap(p=>p.c.flatMap(c=>c.p)),trovaB=(t,k)=>tutteB(t).find(x=>x.k===k);
+// Posto in verticale di ogni casella: chi entra da fuori prende una riga sua, gli altri stanno a meta' tra le partite da cui arrivano.
+const righeB=p=>{const r={},K=new Map(p.c.flatMap(c=>c.p).map(m=>[m.k,m]));let n=0;const va=m=>{if(r[m.k]!=null)return r[m.k];const d=[m.a.v,m.b.v].filter(k=>K.has(k)).map(k=>va(K.get(k)));return r[m.k]=d.length?d.reduce((s,y)=>s+y,0)/d.length:n++};[...p.c].reverse().forEach(c=>c.p.forEach(va));return r};
+// Una casella senza `chi` e' di una partita ancora da giocare; un posto con `x` non e' ancora assegnato.
 const fonti=x=>[x.a,x.b].map(s=>s.v||s.p).filter(Boolean);
 // Partite precedenti con un video non ancora visto: scoprire questa casella ne anticipa l'esito.
 const anticipa=(t,k,s=new Set())=>{for(const f of fonti(trovaB(t,k)))if(!s.has(f)){s.add(f);anticipa(t,f,s)}return s};
@@ -457,15 +460,15 @@ const vis=t=>!t.bracket.coperto||is(t.id,'_e');
 const CW=108,CG=12,CP=58,CH=50,CT=22;let telo=!matchMedia('(max-width:700px)').matches;
 // Chi ha vinto si segna solo se e' gia' rivelato: serve aver scoperto la casella dopo, dove arriva il vincente o il perdente. La finalissima non ne ha.
 const vinta=(t,x)=>{for(const y of tutteB(t))if(scoB(t,y)){const i=[y.a,y.b].findIndex(s=>(s.v||s.p)===x.k);if(i<0)continue;const q=names(y.chi).split(' vs ')[i],n=names(x.chi).split(' vs ');return n.indexOf(q)^([y.a,y.b][i].p?1:0)}return-1};
-const dentroC=(t,x)=>{const w=vinta(t,x);const L=k=>trovaB(t,k).l,su=scoB(t,x),n=names(x.chi).split(' vs '),noti=x.a.n&&x.b.n&&vis(t),
- r=[x.a,x.b].map((s,i)=>`<span${w>=0&&(su||s.n&&vis(t))?w===i?' class="vince" title="Ha vinto"':' class="perde"':''}>${su?pl(n[i]):s.n?vis(t)?pl(names(s.n)):'<span class="da">Partecipante</span>':`<span class="da">${s.v?'Vincente':'Perdente'} ${L(s.v||s.p)}</span>`}</span>`).join('');
+const dentroC=(t,x)=>{const w=vinta(t,x);const L=k=>trovaB(t,k).l,su=scoB(t,x),n=x.chi?names(x.chi).split(' vs '):[],noti=!x.chi||x.a.n&&x.b.n&&vis(t),
+ r=[x.a,x.b].map((s,i)=>`<span${w>=0&&(su||s.n&&vis(t))?w===i?' class="vince" title="Ha vinto"':' class="perde"':''}>${su?pl(n[i]):s.n?vis(t)?pl(names(s.n)):'<span class="da">Partecipante</span>':s.x?`<span class="da">${vis(t)?esc(s.x):'Partecipante'}</span>`:`<span class="da">${s.v?'Vincente':'Perdente'} ${L(s.v||s.p)}</span>`}</span>`).join('');
  return noti?`<div class="no">${r}</div>`:`<button type="button" class="no" data-k="${x.k}" aria-expanded="${!!su}" aria-label="Partita ${x.l}: ${su?'copri':'mostra'} i giocatori">${r}</button>`};
-function parteC(t,p){const pos={};let alto=0,fili='',h='';
- p.c.forEach((c,i)=>{const x=i*(CW+CG);h+=`<h4 style="left:${x}px">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const da=[m.a.v,m.b.v].filter(k=>k&&pos[k]),y=da.length?da.reduce((n,k)=>n+pos[k].y,0)/da.length:CT+j*CP;pos[m.k]={x,y};alto=Math.max(alto,y+CH);
+function parteC(t,p){const pos={},rg=righeB(p);let alto=0,fili='',h='';
+ p.c.forEach((c,i)=>{const x=i*(CW+CG);h+=`<h4 style="left:${x}px">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const da=[m.a.v,m.b.v].filter(k=>k&&pos[k]),y=CT+rg[m.k]*CP;pos[m.k]={x,y};alto=Math.max(alto,y+CH);
   da.forEach(k=>{const o=pos[k];fili+=`<path d="M${o.x+CW} ${o.y+CH/2}H${x-CG/2}V${y+CH/2}H${x}"/>`});
-  h+=`<div class="cx" data-x="${m.k}"${m.m?` data-m="${esc(m.m)}"`:' title="Senza video"'} style="left:${x}px;top:${y}px">${m.m?`<button type="button" class="le" title="Vai al video" aria-label="Vai alla riga della partita ${m.l}">${m.l}</button>`:`<span class="le">${m.l}</span>`}<div class="in-c" style="display:grid">${dentroC(t,m)}</div></div>`})});
+  h+=`<div class="cx" data-x="${m.k}"${m.m?` data-m="${esc(m.m)}"`:` title="${m.chi?'Senza video':'Da giocare'}"`} style="left:${x}px;top:${y}px">${m.m?`<button type="button" class="le" title="Vai al video" aria-label="Vai alla riga della partita ${m.l}">${m.l}</button>`:`<span class="le">${m.l}</span>`}<div class="in-c" style="display:grid">${dentroC(t,m)}</div></div>`})});
  const w=p.c.length*(CW+CG)-CG;return`<div class="cp1">${p.t?`<h3>${esc(p.t)}</h3>`:''}<div class="cs"><div class="ck" style="width:${w}px;height:${alto}px"><svg width="${w}" height="${alto}" aria-hidden="true">${fili}</svg>${h}</div></div></div>`}
-const testaC=t=>{const c=t.bracket.coperto;return`<div class="bh">${c?`<button type="button" class="b" data-e="1">${vis(t)?'Copri':'Mostra'} i partecipanti</button>`:''}<p>${c&&!vis(t)?esc(c):'Premi una casella per scoprire i nomi, la lettera per andare al video.'}</p></div>`};
+const testaC=t=>{const c=t.bracket.coperto;return`<div class="bh">${c?`<button type="button" class="b" data-e="1">${vis(t)?'Copri':'Mostra'} i partecipanti</button>`:''}<p>${c&&!vis(t)?esc(c):!tutteB(t).some(x=>x.chi)?'Le partite del bracket sono ancora da giocare.':'Premi una casella per scoprire i nomi, la lettera per andare al video.'}</p></div>`};
 // Collegamenti tra i due bracket (chi perde scende, chi vince risale): dipendono solo dallo schema, mai dai risultati.
 const doppio=t=>t.bracket.parti.length===2&&tutteB(t).some(x=>x.a.p||x.b.p);
 const arrivi=t=>tutteB(t).flatMap(x=>[x.a,x.b].map((s,i)=>({da:s.v||s.p,a:x.k,i,giu:!!s.p})).filter(l=>l.da));
@@ -480,10 +483,10 @@ box.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))collega
 const PG=24,FA=34;
 const colonne=t=>{const c={};t.bracket.parti.forEach(p=>p.c.forEach((q,i)=>q.p.forEach(x=>c[x.k]=i)));return c};
 function insieme(t){const col=colonne(t),pos={},parte={},su=[],giro=CW+PG;let h='',fili='',base=0;const w=(Math.max(...Object.values(col))+1)*giro-PG,X=k=>col[k]*giro;
- t.bracket.parti.forEach((p,i)=>{if(i)base+=FA;su[i]=base;h+=`<h3 style="top:${base}px">${esc(p.t.replace(/ bracket$/i,''))}</h3>`;const y0=base+28;let fine=y0;
-  p.c.forEach(c=>{h+=`<h4 style="left:${X(c.p[0].k)}px;top:${y0}px">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const d=[m.a.v,m.b.v].filter(k=>k&&parte[k]===i),y=d.length?d.reduce((s,k)=>s+pos[k],0)/d.length:y0+CT+j*CP;pos[m.k]=y;parte[m.k]=i;fine=Math.max(fine,y+CH);
+ t.bracket.parti.forEach((p,i)=>{if(i)base+=FA;su[i]=base;h+=`<h3 style="top:${base}px">${esc(p.t.replace(/ bracket$/i,''))}</h3>`;const y0=base+28,rg=righeB(p);let fine=y0;
+  p.c.forEach(c=>{h+=`<h4 style="left:${X(c.p[0].k)}px;top:${y0}px">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const d=[m.a.v,m.b.v].filter(k=>k&&parte[k]===i),y=y0+CT+rg[m.k]*CP;pos[m.k]=y;parte[m.k]=i;fine=Math.max(fine,y+CH);
    d.forEach(k=>{fili+=`<path d="M${X(k)+CW} ${pos[k]+CH/2}H${X(m.k)-PG/2}V${y+CH/2}H${X(m.k)}"/>`});
-   h+=`<div class="cx" data-x="${m.k}"${m.m?` data-m="${esc(m.m)}"`:' title="Senza video"'} style="left:${X(m.k)}px;top:${y}px">${m.m?`<button type="button" class="le" title="Vai al video" aria-label="Vai alla riga della partita ${m.l}">${m.l}</button>`:`<span class="le">${m.l}</span>`}<div class="in-c" style="display:grid">${dentroC(t,m)}</div></div>`})});base=fine});
+   h+=`<div class="cx" data-x="${m.k}"${m.m?` data-m="${esc(m.m)}"`:` title="${m.chi?'Senza video':'Da giocare'}"`} style="left:${X(m.k)}px;top:${y}px">${m.m?`<button type="button" class="le" title="Vai al video" aria-label="Vai alla riga della partita ${m.l}">${m.l}</button>`:`<span class="le">${m.l}</span>`}<div class="in-c" style="display:grid">${dentroC(t,m)}</div></div>`})});base=fine});
  const F={};cambi(t).forEach(l=>{const f=F[+l.giu+'-'+col[l.da]+'-'+col[l.a]]??={giu:l.giu,da:new Set,a:new Set};f.da.add(l.da);f.a.add(l.a)});
  // Frecce sul lato destro delle caselle, dove i nomi dei turni non arrivano. Se da una casella si risale, chi scende le entra da sinistra, nel suo posto.
  const DX=CW-10,punta=(x,y,c,g)=>`<path class="pt ${c}" transform="translate(${x} ${y}) rotate(${g})" d="M-5.5 -8L0 0L5.5 -8z"/>`,risale=new Set(cambi(t).filter(l=>!l.giu).map(l=>l.da));

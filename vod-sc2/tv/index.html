@@ -244,8 +244,10 @@ if(t.bracket)tutteB(t).forEach(x=>{if(x.m)lt[x.m]=x.l});
  +(g.completo?`<div class="pt tutta"><button type="button" data-f class="pa" data-id="c" data-c="1">${ic('play')}<span><b>Giornata intera</b><small>${esc(visto(t.id,chiave(g,giorno),g.completo.url))}</small></span></button></div>`:'')
  +(g.nota||g.coppie?.length?`<div class="extra"><div class="riga">${g.coppie?.length?'<button type="button" data-f class="b" data-id="xc" data-x="coppie">Accoppiamenti iniziali</button>':''}${g.nota?'<button type="button" data-f class="b" data-id="xn" data-x="nota">Note sui video</button>':''}</div><div id="ex" class="box" hidden></div></div>`:'')}
 // ---- Bracket, come sul sito: nomi coperti finche' non li si scopre, il vincitore solo se e' gia' rivelato dalla casella dopo. Mai punteggi.
-const kB=x=>x.m?'_n'+x.m:'_b'+x.k,scoB=(t,x)=>is(t.id,kB(x));
+const kB=x=>x.m?'_n'+x.m:'_b'+x.k,scoB=(t,x)=>!!x.chi&&is(t.id,kB(x));
 const tutteB=t=>t.bracket.parti.flatMap(p=>p.c.flatMap(c=>c.p)),trovaB=(t,k)=>tutteB(t).find(x=>x.k===k);
+// Posto in verticale di ogni casella: chi entra da fuori prende una riga sua, gli altri stanno a meta' tra le partite da cui arrivano.
+const righeB=p=>{const r={},K=new Map(p.c.flatMap(c=>c.p).map(m=>[m.k,m]));let n=0;const va=m=>{if(r[m.k]!=null)return r[m.k];const d=[m.a.v,m.b.v].filter(k=>K.has(k)).map(k=>va(K.get(k)));return r[m.k]=d.length?d.reduce((s,y)=>s+y,0)/d.length:n++};[...p.c].reverse().forEach(c=>c.p.forEach(va));return r};
 const fonti=x=>[x.a,x.b].map(s=>s.v||s.p).filter(Boolean);
 const anticipa=(t,k,s=new Set())=>{for(const f of fonti(trovaB(t,k)))if(!s.has(f)){s.add(f);anticipa(t,f,s)}return s};
 const nonViste=(t,k)=>[...anticipa(t,k)].map(f=>trovaB(t,f)).filter(x=>x.m&&!is(t.id,x.m));
@@ -254,7 +256,7 @@ const vinta=(t,x)=>{for(const y of tutteB(t))if(scoB(t,y)){const i=[y.a,y.b].fin
 const notiB=(t,x)=>x.a.n&&x.b.n&&vis(t);
 let casella=null;
 const disegnaBtieni=t=>{const y=box.querySelector('.scorre').scrollTop;disegnaB(t);box.querySelector('.scorre').scrollTop=y;metti(perId('x'+casella))};
-const nomiB=(t,x)=>{const w=vinta(t,x),su=scoB(t,x),n=names(x.chi).split(' vs ');return[x.a,x.b].map((y,i)=>{const no=su||y.n&&vis(t);return`<span class="ri${w>=0&&no?w===i?' vince':' perde':''}">${su?pl(n[i]):y.n?vis(t)?pl(names(y.n)):'Partecipante':`${y.v?'Vincente':'Perdente'} ${trovaB(t,y.v||y.p).l}`}</span>`}).join('')};
+const nomiB=(t,x)=>{const w=vinta(t,x),su=scoB(t,x),n=x.chi?names(x.chi).split(' vs '):[];return[x.a,x.b].map((y,i)=>{const no=su||y.n&&vis(t);return`<span class="ri${w>=0&&no?w===i?' vince':' perde':''}">${su?pl(n[i]):y.n?vis(t)?pl(names(y.n)):'Partecipante':y.x?vis(t)?esc(y.x):'Partecipante':`${y.v?'Vincente':'Perdente'} ${trovaB(t,y.v||y.p).l}`}</span>`}).join('')};
 // Collegamenti tra i due bracket (chi perde scende, chi vince risale): dipendono solo dallo schema, mai dai risultati.
 const doppio=t=>t.bracket.parti.length===2&&tutteB(t).some(x=>x.a.p||x.b.p);
 const arrivi=t=>tutteB(t).flatMap(x=>[x.a,x.b].map((s,i)=>({da:s.v||s.p,a:x.k,i,giu:!!s.p})).filter(l=>l.da));
@@ -275,8 +277,8 @@ function frecce(t,P,w){const X={},Y={},su=[];let base=0;t.bracket.parti.forEach(
 // Misure in rem: cinque colonne riempiono la larghezza.
 const BW=15.8,BG=1.7,BP=7,BH=6.1,BT=2.4;
 function disegnaB(t){const due=doppio(t),P=[],nx=prossimo(t).m,rip=daRipr(t)?.m.id,cop=t.bracket.coperto;
- box.innerHTML=`<div class="bk"><div class="scorre">${cop?`<div class="bh"><button type="button" class="b" data-f data-id="be" data-e="1">${vis(t)?'Copri':'Mostra'} i partecipanti</button>${vis(t)?'':`<span>${esc(cop)}</span>`}</div>`:''}${due?'<div class="lega">':''}${t.bracket.parti.map(q=>{const pos={};let alto=0,fili='',h='';
-  q.c.forEach((c,i)=>{const x=i*(BW+BG);h+=`<h4 style="left:${x}rem">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const da=[m.a.v,m.b.v].filter(k=>k&&pos[k]),y=da.length?da.reduce((n,k)=>n+pos[k].y,0)/da.length:BT+j*BP;pos[m.k]={x,y};alto=Math.max(alto,y+BH);
+ box.innerHTML=`<div class="bk"><div class="scorre">${cop?`<div class="bh"><button type="button" class="b" data-f data-id="be" data-e="1">${vis(t)?'Copri':'Mostra'} i partecipanti</button>${vis(t)?'':`<span>${esc(cop)}</span>`}</div>`:''}${due?'<div class="lega">':''}${t.bracket.parti.map(q=>{const pos={},rg=righeB(q);let alto=0,fili='',h='';
+  q.c.forEach((c,i)=>{const x=i*(BW+BG);h+=`<h4 style="left:${x}rem">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const da=[m.a.v,m.b.v].filter(k=>k&&pos[k]),y=BT+rg[m.k]*BP;pos[m.k]={x,y};alto=Math.max(alto,y+BH);
    da.forEach(k=>{const o=pos[k];fili+=`<path d="M${o.x+BW} ${o.y+BH/2}H${x-BG/2}V${y+BH/2}H${x}"/>`});
    h+=`<button type="button" data-f class="cx${m.m&&is(t.id,m.m)?' vista':''}${m.m&&m.m===nx?.id?' pross':''}${m.m&&m.m===rip?' ripr':''}${m.m?'':' senza'}" data-id="x${esc(m.k)}" data-x="${esc(m.k)}" style="left:${x}rem;top:${y}rem"><span class="le">${esc(m.l)}</span><span class="no">${nomiB(t,m)}</span></button>`})});
   const w=q.c.length*(BW+BG)-BG;P.push({pos,alto,w});return`${q.t?`<h3>${esc(due?q.t.replace(/ bracket$/i,''):q.t)}</h3>`:''}<div class="ck" style="width:${w}rem;height:${alto}rem"><svg viewBox="0 0 ${w} ${alto}" aria-hidden="true">${fili}</svg>${h}</div>`}).join('')}${due?frecce(t,P,Math.max(...P.map(p=>p.w)))+'</div>':''}</div><div id="az"></div></div>`;
@@ -284,7 +286,7 @@ function disegnaB(t){const due=doppio(t),P=[],nx=prossimo(t).m,rip=daRipr(t)?.m.
 // Sotto il bracket: di che partita si tratta e cosa si puo' fare. OK su una casella porta qui.
 function barraB(t){const x=casella&&trovaB(t,casella),az=$('az');if(!az)return;if(!x){az.innerHTML='<p>Scegli una casella e premi OK.</p>';return}
  const m=x.m&&partite(t).find(y=>y.m.id===x.m)?.m,su=scoB(t,x),q=su?0:nonViste(t,x.k).length;
- az.innerHTML=`<p><b>Partita ${esc(x.l)}</b>${m?' · '+esc(m.fase)+(is(t.id,m.id)?' · Vista':''):' · Senza video'}${q&&!notiB(t,x)?`<em>I nomi anticipano ${q===1?'una partita che non hai visto':q+' partite che non hai visto'}.</em>`:''}</p>${m?`<button type="button" class="b" data-f data-id="bg" data-az="g">${ic('play')}${ameta(t.id,m)?'Riprendi':'Guarda'}</button>`:''}${notiB(t,x)?'':`<button type="button" class="b" data-f data-id="bn" data-az="n">${su?'Copri':'Mostra'} giocatori</button>`}`;
+ az.innerHTML=`<p><b>Partita ${esc(x.l)}</b>${m?' · '+esc(m.fase)+(is(t.id,m.id)?' · Vista':''):x.chi?' · Senza video':' · Da giocare'}${x.chi&&q&&!notiB(t,x)?`<em>I nomi anticipano ${q===1?'una partita che non hai visto':q+' partite che non hai visto'}.</em>`:''}</p>${m?`<button type="button" class="b" data-f data-id="bg" data-az="g">${ic('play')}${ameta(t.id,m)?'Riprendi':'Guarda'}</button>`:''}${notiB(t,x)||!x.chi?'':`<button type="button" class="b" data-f data-id="bn" data-az="n">${su?'Copri':'Mostra'} giocatori</button>`}`;
  const f=fonti(x);box.querySelectorAll('.cx').forEach(c=>{c.classList.toggle('fonte',f.includes(c.dataset.x));c.classList.toggle('qui',c.dataset.x===casella);c.classList.remove('giu','sale');c.querySelectorAll('.ri').forEach(r=>r.classList.remove('giu','sale'))});
  if(doppio(t))cambi(t).filter(l=>l.da===casella||l.a===casella).forEach(l=>{const c=l.giu?'giu':'sale';perId('x'+(l.da===casella?l.a:l.da)).classList.add(c);perId('x'+l.a).querySelectorAll('.ri')[l.i].classList.add(c)})}
 box.addEventListener('focusin',e=>{const c=e.target.closest('.cx');if(c&&c.dataset.x!==casella){casella=c.dataset.x;barraB(torneo())}});
