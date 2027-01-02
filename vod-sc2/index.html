@@ -137,7 +137,7 @@ header::after{background:linear-gradient(0deg,var(--bg),transparent 72px),linear
 :root{--foto:url(sfondo-protoss.webp)}:root[data-race=terran]{--foto:url(sfondo-terran.webp)}:root[data-race=zerg]{--foto:url(sfondo-zerg.webp)}
 header .in{position:relative;z-index:1;padding-block:16px 84px}
 header h1{font-size:clamp(32px,5vw,46px);max-width:13ch}
-header p{max-width:30ch;margin-top:12px;color:var(--soft)}
+header p{max-width:30ch;margin-top:12px;color:var(--soft)}header p:empty{display:none}
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.back[hidden]{display:none}
 .su{position:fixed;inset:0 0 auto;z-index:5;padding-top:env(safe-area-inset-top);background:var(--deep);border-bottom:1px solid var(--line)}
 .su .in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:52px}.su a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:52px;font-weight:600}.su svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -146,7 +146,7 @@ header p{max-width:30ch;margin-top:12px;color:var(--soft)}
 </style>
 <header>
 <div class="in"><div class="barra"><a class="back" id="back" href="#tornei" hidden>All tournaments</a><button type="button" class="b" id="io" aria-label="Switch profile"></button></div><h1 id="ttl">Spoiler-free SC2 VODs</h1>
-<p id="sub">Pick a tournament. No results anywhere, and any name that would give something away stays hidden until you reveal it.</p>
+<p id="sub"></p>
 <div id="fatti"></div>
 </div>
 <nav class="sez in" id="sez" aria-label="Sections"><a href="#tornei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v1a4 4 0 0 0 4 4M17 6h4v1a4 4 0 0 1-4 4"/></svg><b>Tournaments</b></a><a href="#ladder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21V4h6v17M9 11H3v10h18v-7h-6"/></svg><b>Ladder</b></a></nav>
@@ -584,7 +584,7 @@ const cur=()=>{const h=location.hash.slice(1);if(h==='ladder')return LADDER;retu
 function show(top){
  const t=cur(),L=!!t?.ladder;$('sez').hidden=!!t&&!L;$('sez').querySelectorAll('a').forEach((a,i)=>i==L?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('app').classList.toggle('ladder',L);$('back').hidden=!t||L;if(!t||L)$('su').hidden=true;$('su-t').textContent=t?t.nome:'';$('app').classList.toggle('torneo',!!t&&!L);$('fatti').innerHTML=t&&!L?dettagli(t)+prestige(t):'';
  $('ttl').textContent=L?'Pro ladder POVs':t?t.nome:'Spoiler-free SC2 VODs';
- $('sub').textContent=L?'Pro players on the ladder, straight from their own screens. All free, no subscription needed.':t?range(t):'Pick a tournament. No results anywhere, and any name that would give something away stays hidden until you reveal it.';
+ $('sub').textContent=L?'Pro players on the ladder, straight from their own screens. All free, no subscription needed.':t?range(t):'';
  L?ladder(t):t?one(t):home();if(top)scrollTo(0,0);
 }
 addEventListener('hashchange',()=>show(true));

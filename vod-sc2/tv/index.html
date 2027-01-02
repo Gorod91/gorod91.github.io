@@ -38,7 +38,7 @@ svg.k{flex:none;width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-widt
 header{position:relative;display:flex;align-items:center;gap:2rem;padding:2.4rem 5rem 1.6rem;background:var(--deep)}
 header::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 60%),linear-gradient(90deg,var(--deep) 40%,transparent),var(--foto) 100% var(--fy,45%)/60% auto no-repeat}header::before{transition:opacity .4s}.attesa header::before{opacity:0}
 header>*{position:relative}header .t{flex:1}
-header h1{font-size:2.9rem}header p{margin-top:.3rem;color:var(--soft)}
+header h1{font-size:2.9rem}header p{margin-top:.3rem;color:var(--soft)}header p:empty{display:none}
 .ps .sim{width:100%;aspect-ratio:1;margin-bottom:.8rem;border-radius:.5rem}#io .sim{width:2.6rem;height:2.6rem;border-radius:.4rem}
 .av.sim{flex:none;display:block;position:relative;overflow:hidden;background:radial-gradient(circle,var(--s1),#0b0f16 110%) padding-box}.sim.terran{--s1:#23456b}.sim.zerg{--s1:#4a2367}.sim.protoss{--s1:#5a4a1c}
 #app .sim img,#chi .sim img{position:absolute;top:50%;left:50%;max-width:none;width:112%;height:112%;transform:translate(-50%,-50%);aspect-ratio:auto;margin:0;border-radius:0;-webkit-mask:var(--sg) center/100% 100%;mask:var(--sg) center/100% 100%}#app .tag img:not(.no),#chi .tag img:not(.no){height:auto;transform:none;object-fit:fill;-webkit-mask:none;mask:none}#app .sim img.no,#chi .sim img.no{width:100%;height:100%;-webkit-mask:none;mask:none}
@@ -212,7 +212,7 @@ addEventListener('popstate',e=>{const s=e.state||{v:'home'};if(P)chiudi();
  if(s.v===dovesono.v&&s.id===dovesono.id)return aggiorna();mostra(s)});
 const indietro=()=>history.back();
 function mostra(s){dovesono=s;if(!list.length||!io)return;const t=s.v!=='home'&&torneo();$('su').hidden=!t;$('app-get').hidden=!!t||!!APP||!/Android/.test(navigator.userAgent);$('su').innerHTML=ic('indietro')+(s.v==='b'?'Matches':'Tournaments');$('guida').hidden=s.v==='b';
- $('ttl').textContent=t?t.nome+(s.v==='b'?' · Bracket':''):'Spoiler-free SC2 VODs';$('sub').textContent=t?.ladder?'Pro players on the ladder, straight from their own screens. All free, no subscription needed.':t?periodo(t):'Pick a tournament. Any name that would give something away stays hidden until you reveal it.';
+ $('ttl').textContent=t?t.nome+(s.v==='b'?' · Bracket':''):'Spoiler-free SC2 VODs';$('sub').textContent=t?.ladder?'Pro players on the ladder, straight from their own screens. All free, no subscription needed.':t?periodo(t):'';
  if(t&&s.v==='b'){if(!casella||!trovaB(t,casella)){const n=prossimo(t).m;casella=(tutteB(t).find(x=>x.m===n?.id)||tutteB(t)[0]).k}disegnaB(t);return metti(perId('x'+casella))}
  if(t){const daB=box.querySelector('.bk')&&ultimoTorneo===t.id;if(!daB)casella=null;ultimoTorneo=t.id;if(t.ladder)filtro='';giorno=prossimo(t).g;disegnaT(t);metti(daB&&perId('br')||perId('continua')||box.querySelector('.next .pa')||box.querySelector('.pa'))}
  else{disegnaH();metti([...box.querySelectorAll('.to')].find(b=>b.dataset.t===ultimoTorneo&&!b.dataset.m)||box.querySelector('.to:not([data-id=ladder])'))}}
