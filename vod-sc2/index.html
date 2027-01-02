@@ -283,6 +283,32 @@ html.rid:has(dialog[open]){overflow:visible;overflow-x:clip}
 .rid li.onda,.rid li.onda:hover{background:color-mix(in srgb,var(--hot) 13%,var(--bg));box-shadow:inset 3px 0 var(--hot)}
 .rid li.onda .go.go{font-size:0!important;gap:0;border-color:transparent;background:none;color:var(--hot)}.rid li.onda .go .dv{display:none}.rid li.onda .go::after{content:"In onda";font-size:16px}.rid li.onda .prog{visibility:hidden}
 </style>
+<style>
+/* Tornei divisi in fasi (campo "parte" delle giornate): tre schede in alto e una fase per volta, coi gruppi affiancati su PC. */
+.lungo{padding:8px 0 22px}
+.fasi{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.fasi button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 14px;min-height:58px;padding:6px 8px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:none;color:var(--soft);cursor:pointer}.fasi button:hover{background:var(--card);color:var(--ink)}
+.fasi b{font:600 21px/1.15 "Chakra Petch",Figtree,sans-serif}.fasi [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:inset 0 4px var(--hot)}.fasi .st{font-size:14px;color:var(--soft)}.fasi .st:empty{display:none}
+/* Sotto le schede resta sempre almeno uno schermo: passando a una fase piu' corta la pagina non salta */
+.parte{min-height:100vh}.parte:not(.su-ora){display:none}
+.griglia{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;align-items:start}
+.griglia section,.griglia section:first-child{display:block;padding:12px;border:1px solid var(--line);border-radius:var(--rc)}
+.griglia .gg{position:static;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin:0 0 6px;padding:0 4px}.griglia .gg h2{flex:0 0 100%;font-size:21px}.griglia .gg p{margin:0;font-size:15px}.griglia .az{display:flex;gap:0 16px;margin-left:auto}.griglia .nota>div{left:auto;right:0}
+.griglia li{grid-template-columns:22px 110px 28px minmax(0,1fr) 104px;grid-template-areas:"s f b g o" "s p b g o";gap:0 8px;min-height:48px;padding:0 4px}
+.griglia li>label{grid-area:s}.griglia .fa{grid-area:f;grid-row:1/3}.griglia .fa b{font-size:15px}.griglia .bo{grid-area:b;font-size:14px}.griglia li>.gi,.griglia li>.intera{grid-area:g}.griglia li>.go{grid-area:o;height:38px;padding:0 8px;font-size:15px}.griglia .gi{height:38px}
+.griglia li>.prog{display:none}.griglia li:has(>.prog.iniz) .fa{grid-row:1;align-self:end}.griglia li>.prog.iniz{display:block;grid-area:p;align-self:start;text-align:left;font-size:13px;background:none}
+.griglia .due{gap:6px;font-size:15px}.griglia .pl b{gap:5px}.griglia .pl .ba{font-size:20px}.griglia .pl img{width:20px;height:20px}
+.griglia .lt{margin-right:6px}.griglia li:has(.lt){grid-template-columns:22px 142px 28px minmax(0,1fr) 104px}
+.attesa-v{max-width:60ch;padding:26px 4px;color:var(--soft)}
+@media(max-width:1180px){.griglia{grid-template-columns:1fr}.griglia li,.griglia li:has(.lt){grid-template-columns:24px 190px 36px minmax(0,1fr) 118px}}
+@media(max-width:900px){.griglia li,.griglia li:has(.lt){border-top:0;grid-template-columns:24px 146px 36px minmax(0,1fr) 112px}}
+@media(max-width:600px){.fasi{gap:5px}.fasi button{min-height:60px;flex-direction:column;padding:6px 2px}.fasi b{font-size:16px}.fasi .st{font-size:13px}
+.griglia{gap:12px}.griglia section,.griglia section:first-child{padding:10px 8px}
+.griglia li:has(.lt){grid-template-columns:24px 92px minmax(0,1fr) 46px}.griglia .gi{height:54px}.griglia .az{margin-left:0}.griglia .nota>div{left:0;right:auto}
+.griglia li{grid-template-columns:24px 78px minmax(0,1fr) 46px;grid-template-areas:"s f g o" "s b g o";gap:0 8px;min-height:62px}
+.griglia .fa{grid-row:1;align-self:end}.griglia .bo{align-self:start;text-align:left;font-size:13px}.griglia li:has(>.prog.iniz) .bo{display:none}.griglia li>.prog.iniz{grid-area:b}
+.griglia li>.go{height:46px;padding:0;font-size:0;gap:0}.griglia .go .dv{width:20px;height:20px}.griglia .gi .due{padding-left:10px}.griglia .gi .cop{font-size:14px;gap:6px}.griglia .fa b{line-height:1.15}}
+</style>
 <main class="in" id="list"><p class="note" style="padding-block:28px">Carico i tornei…</p></main>
 <footer><div class="in"><p>I video si aprono qui senza mostrare durata e tempo rimanente. Se passi a YouTube o Twitch, evita commenti, titoli e video consigliati: possono anticipare l’esito.</p><p>Il livello dei tornei è quello di Liquipedia: S è il massimo, poi A, B e C.</p><p>I simboli di Terran, Zerg e Protoss e le illustrazioni nelle immagini dei profili e in parte degli sfondi sono di Blizzard Entertainment, Inc. StarCraft® è un marchio registrato di Blizzard Entertainment, Inc. negli Stati Uniti e/o in altri paesi. Questo è un sito amatoriale, non affiliato a Blizzard.</p><p id="sync">I tuoi link aperti sono salvati in questo browser.</p></div></footer>
 </div>
@@ -417,7 +443,20 @@ const lasciato=(t,m)=>is(t,m.id)?sorg(m).filter(x=>seen[t][x.k]?.v).sort((a,b)=>
 const sospeso=(t,m)=>{const x=lasciato(t,m);return x&&/^Visti /.test(visto(t,x.k,x.url))?x:null};
 const tasto=(t,m,u)=>!dove(u)?'Apri':/^Visti /.test(visto(t,m,u))?'Riprendi':'Guarda';
 const dettagli=t=>{const x=[t.luogo&&`<span><i>Luogo</i> ${esc(t.luogo)}</span>`,t.cast&&`<span><i>Cast</i> ${esc(t.cast)}</span>`].filter(Boolean).join('');return x&&`<div class="det">${x}</div>`};
-const count=t=>{const p=t.giorni.flatMap(g=>g.partite);return[p.filter(m=>is(t.id,m.id)).length,p.length]};
+// Tornei divisi in fasi: ogni giornata ha "parte" (Qualificazioni, Gruppi, Playoff) e si vede una fase per volta. Senza quel campo resta l'elenco intero.
+// La trasmissione intera, quando ci sono anche le partite divise, e' un link accanto alla data: non e' una partita da vedere in fila.
+const intG=g=>{const x=g.partite.filter(m=>!m.chi&&/^Trasmissione intera/.test(m.info));return x.length===1&&g.partite.filter(m=>m.chi).length>1?x[0]:null},soloP=g=>{const x=intG(g);return x?g.partite.filter(m=>m!==x):g.partite};
+const fasi=t=>t.ladder?[]:[...new Set([...t.giorni.map(g=>g.parte).filter(Boolean),...(t.bracket&&t.giorni.some(g=>g.parte)?['Playoff']:[])])];
+// Il bracket compare solo quando almeno una sua partita ha un video.
+const conVideo=t=>!!t.bracket&&(!fasi(t).length||tutteB(t).some(x=>x.m));
+// ora = fase mostrata. Finche' non si tocca nulla segue la partita da vedere; poi cambia solo se lo chiede chi guarda.
+let ora=0,mia=false;
+const mostraG=i=>{ora=i;box.querySelectorAll('.parte').forEach((x,j)=>x.classList.toggle('su-ora',j===i));box.querySelectorAll('.fasi button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+const inFasi=(t,E)=>{const F=fasi(t);return`<div class="lungo"><nav class="fasi" aria-label="Fasi del torneo">${F.map((f,i)=>`<button type="button" data-fase="${i}" aria-pressed="false"><b>${esc(f)}</b><span class="st"></span></button>`).join('')}</nav>${F.map(f=>{const s=E.filter((x,i)=>t.giorni[i].parte===f).join('');
+ return`<div class="parte">${f==='Playoff'&&conVideo(t)?sopra(t):''}${s?`<div class="griglia">${s}</div>`:'<p class="attesa-v">Non ci sono ancora video dei playoff. Il bracket comparirà qui insieme alle prime partite.</p>'}</div>`}).join('')}</div>`};
+const segnaG=(t,next)=>{const F=fasi(t);if(!F.length)return;const n=F.indexOf(t.giorni.find(g=>g.partite.includes(next))?.parte);box.querySelectorAll('.fasi button').forEach((b,i)=>{const p=t.giorni.filter(g=>g.parte===F[i]).flatMap(soloP),v=p.filter(m=>is(t.id,m.id)).length;b.querySelector('.st').textContent=!v?'':v===p.length?'Tutte viste':v===1?'1 vista':v+' viste'});mostraG(mia||n<0?ora:n)};
+box.addEventListener('click',e=>{const b=e.target.closest('[data-fase]');if(e.target.closest('.lungo'))mia=true;if(b){riquadro();mostraG(+b.dataset.fase)}});
+const count=t=>{const p=t.giorni.flatMap(soloP);return[p.filter(m=>is(t.id,m.id)).length,p.length]};
 const ext='target="_blank" rel="noopener noreferrer"';
 // "Riprendi" in cima: l'ultima partita lasciata a meta' in tutti i tornei.
 const carta=(c,sotto)=>`<a class="t cont" href="#${esc(c.t.id)}" data-riprendi="${esc(c.m.id)}" data-k="${esc(c.x.k)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><h2>Riprendi: ${esc(c.m.fase)}</h2><span class="n">${visto(c.t.id,c.x.k,c.x.url)}</span><span>${esc(sotto)}${c.x.cast?' · Cast: '+esc(c.x.cast):''}</span></a>`;
@@ -438,8 +477,9 @@ const OC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10
 const formato=m=>{const n=/^Al meglio di (\d+)/.exec(m.info)?.[1],x=m.info.split(' · ').filter(y=>!/^(Twitch|YouTube)$/.test(y)).join(' · ');return{bo:n?`<span class="bo" title="Al meglio di ${n}">Bo${n}</span>`:'<span class="bo"></span>',x:n?'':x}};
 const riga=(t,m)=>{const f=formato(m),nota=[m.chi?f.x:'',m.cast?'Cast: '+m.cast:''].filter(Boolean).join(' · ');
  return`<li><label title="Segna come vista"><input type="checkbox" id="v-${esc(m.id)}" data-m="${esc(m.id)}" aria-label="Vista: ${esc(m.fase)}"></label><div class="fa"><b>${esc(m.fase)}</b>${nota?`<small>${esc(nota)}</small>`:''}${m.alt?.length?`<div class="alt"><span>Anche</span>${sorg(m).filter(x=>x.cast).map(x=>`<a href="${safe(x.url)}" ${ext} data-k="${esc(x.k)}" data-cast="${esc(x.cast)}" aria-label="Guarda con il cast di ${esc(x.cast)}: ${esc(m.fase)}">${logo(x.url)}<span>${esc(x.cast)}</span></a>`).join('')}</div>`:''}</div>${f.bo}${m.chi?`<button type="button" class="gi" data-c="${esc(m.chi)}" aria-expanded="false"><span class="cop">${OC}Mostra giocatori</span></button>`:`<span class="intera">${esc(f.x)}</span>`}<span class="prog"></span><a class="go" href="${safe(m.url)}" ${ext} title="${sito(m.url)&&`Su ${sito(m.url)}`}" aria-label="Guarda${sito(m.url)&&` su ${sito(m.url)}`}: ${esc(m.fase)}"></a></li>`};
-function one(t){
- box.innerHTML='<div id="ripr"></div>'+sopra(t)+t.giorni.map((g,i)=>`<section><div class="gg"><h2>${esc(g.titolo)}</h2><p>${esc(cap(day(g.data,{weekday:'long',day:'numeric',month:'long'})))}${g.cast?`<br>Cast: ${esc(g.cast)}`:''}</p><div class="az">${g.coppie?.length?`<div class="nota"><button type="button" aria-expanded="false">Accoppiamenti iniziali</button><div class="cp" hidden>${g.coppie.map(x=>sfida(x,' – ','vs')).join('')}</div></div>`:''}${g.nota?`<div class="nota"><button type="button" aria-expanded="false">Note sui video</button><div hidden>${esc(g.nota)}</div></div>`:''}${g.completo?`<div><a class="tutto" data-m="${intera(g,i)}" href="${safe(g.completo.url)}" title="${esc(g.completo.testo)}" ${ext}>${logo(g.completo.url)}Giornata intera</a><span class="prog"></span></div>`:''}</div></div><ol>${g.partite.map(m=>riga(t,m)).join('')}</ol></section>`).join('');
+function one(t){ora=0;mia=false;
+ const E=t.giorni.map((g,i)=>`<section><div class="gg"><h2>${esc(g.titolo)}</h2><p>${esc(cap(day(g.data,{weekday:'long',day:'numeric',month:'long'})))}${g.cast?`<br>Cast: ${esc(g.cast)}`:''}</p><div class="az">${g.coppie?.length?`<div class="nota"><button type="button" aria-expanded="false">Accoppiamenti iniziali</button><div class="cp" hidden>${g.coppie.map(x=>sfida(x,' – ','vs')).join('')}</div></div>`:''}${g.nota?`<div class="nota"><button type="button" aria-expanded="false">Note sui video</button><div hidden>${esc(g.nota)}</div></div>`:''}${g.completo?`<div><a class="tutto" data-m="${intera(g,i)}" href="${safe(g.completo.url)}" title="${esc(g.completo.testo)}" ${ext}>${logo(g.completo.url)}Giornata intera</a><span class="prog"></span></div>`:''}${intG(g)?`<div><a class="tutto" data-m="${esc(intG(g).id)}" href="${safe(intG(g).url)}" ${ext}>${logo(intG(g).url)}Trasmissione intera</a><span class="prog"></span></div>`:''}</div></div><ol>${soloP(g).map(m=>riga(t,m)).join('')}</ol></section>`);
+ box.innerHTML='<div id="ripr"></div>'+(fasi(t).length?inFasi(t,E):sopra(t)+E.join(''));
  lettere(t);refresh();
 }
 // Bracket senza spoiler. Si vedono subito solo i giocatori che entrano da fuori; ogni altra casella dice da quale partita arriva.
@@ -461,7 +501,7 @@ const CW=108,CG=12,CP=58,CH=50,CT=22;let telo=!matchMedia('(max-width:700px)').m
 // Chi ha vinto si segna solo se e' gia' rivelato: serve aver scoperto la casella dopo, dove arriva il vincente o il perdente. La finalissima non ne ha.
 const vinta=(t,x)=>{for(const y of tutteB(t))if(scoB(t,y)){const i=[y.a,y.b].findIndex(s=>(s.v||s.p)===x.k);if(i<0)continue;const q=names(y.chi).split(' vs ')[i],n=names(x.chi).split(' vs ');return n.indexOf(q)^([y.a,y.b][i].p?1:0)}return-1};
 const dentroC=(t,x)=>{const w=vinta(t,x);const L=k=>trovaB(t,k).l,su=scoB(t,x),n=x.chi?names(x.chi).split(' vs '):[],noti=!x.chi||x.a.n&&x.b.n&&vis(t),
- r=[x.a,x.b].map((s,i)=>`<span${w>=0&&(su||s.n&&vis(t))?w===i?' class="vince" title="Ha vinto"':' class="perde"':''}>${su?pl(n[i]):s.n?vis(t)?pl(names(s.n)):'<span class="da">Partecipante</span>':s.x?`<span class="da">${vis(t)?esc(s.x):'Partecipante'}</span>`:`<span class="da">${s.v?'Vincente':'Perdente'} ${L(s.v||s.p)}</span>`}</span>`).join('');
+ r=[x.a,x.b].map((s,i)=>`<span${w>=0&&(su||s.n&&vis(t))?w===i?' class="vince" title="Ha vinto"':' class="perde"':''}>${su?pl(n[i]):s.n?vis(t)?pl(names(s.n)):`<span class="da">${esc(s.da||'Partecipante')}</span>`:s.x?`<span class="da">${esc(s.da||(vis(t)?s.x:'Partecipante'))}</span>`:`<span class="da">${s.v?'Vincente':'Perdente'} ${L(s.v||s.p)}</span>`}</span>`).join('');
  return noti?`<div class="no">${r}</div>`:`<button type="button" class="no" data-k="${x.k}" aria-expanded="${!!su}" aria-label="Partita ${x.l}: ${su?'copri':'mostra'} i giocatori">${r}</button>`};
 function parteC(t,p){const pos={},rg=righeB(p);let alto=0,fili='',h='';
  p.c.forEach((c,i)=>{const x=i*(CW+CG);h+=`<h4 style="left:${x}px">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const da=[m.a.v,m.b.v].filter(k=>k&&pos[k]),y=CT+rg[m.k]*CP;pos[m.k]={x,y};alto=Math.max(alto,y+CH);
@@ -499,7 +539,7 @@ function insieme(t){const col=colonne(t),pos={},parte={},su=[],giro=CW+PG;let h=
  return`<div class="cs"><div class="ck ins lega" style="width:${w}px;height:${base}px"><svg width="${w}" height="${base}" aria-hidden="true">${fili}</svg>${h}</div></div>`}
 const sopra=t=>t.bracket?`<details class="cb"${telo?' open':''}><summary>Bracket</summary>${testaC(t)}${doppio(t)?insieme(t):`<div class="cc">${t.bracket.parti.map(p=>parteC(t,p)).join('')}</div>`}</details>`:'';
 const rigaDi=m=>[...box.querySelectorAll('li input')].find(i=>i.dataset.m===m)?.closest('li');
-const lettere=t=>{if(t.bracket)tutteB(t).filter(x=>x.m).forEach(x=>rigaDi(x.m)?.querySelector('.fa b').insertAdjacentHTML('afterbegin',`<button type="button" class="lt" data-x="${x.k}" title="Vedi nel bracket" aria-label="Vedi la partita ${x.l} nel bracket">${x.l}</button>`))};
+const lettere=t=>{if(conVideo(t))tutteB(t).filter(x=>x.m).forEach(x=>rigaDi(x.m)?.querySelector('.fa b').insertAdjacentHTML('afterbegin',`<button type="button" class="lt" data-x="${x.k}" title="Vedi nel bracket" aria-label="Vedi la partita ${x.l} nel bracket">${x.l}</button>`))};
 // Riscrive solo cio' che e' cambiato, per non togliere il fuoco alla casella premuta.
 const metteC=(e,h)=>{if(e.ultimo!==h){e.innerHTML=h;e.ultimo=h}};
 const disegnaC=t=>{const h=box.querySelector('.bh'),n=testaC(t);if(h.ultimo!==n){h.outerHTML=n;box.querySelector('.bh').ultimo=n}tutteB(t).forEach(x=>metteC(box.querySelector(`.cx[data-x="${x.k}"] .in-c`),dentroC(t,x)))};
@@ -511,7 +551,7 @@ box.addEventListener('click',e=>{const t=cur();if(!t?.bracket)return;
  if(e.target.closest('[data-e]')){ricorda(t,'_e',!is(t.id,'_e'));box.querySelector('[data-e]').focus();return}
  const l=e.target.closest('.lt');if(l){const d=box.querySelector('.cb');telo=d.open=true;const c=d.querySelector(`.cx[data-x="${l.dataset.x}"]`);c.scrollIntoView({block:'center',inline:'center',behavior:liscio()});lampeggia(c);c.querySelector('.le').focus({preventScroll:true});return}
  const c=e.target.closest('.cx');if(!c)return;const k=c.dataset.x;
- if(e.target.closest('button.le')){const li=rigaDi(c.dataset.m);li.scrollIntoView({block:'center',behavior:liscio()});lampeggia(li);li.querySelector('.go').focus({preventScroll:true});return}
+ if(e.target.closest('button.le')){const li=rigaDi(c.dataset.m);scopriL(li);li.scrollIntoView({block:'center',behavior:liscio()});lampeggia(li);li.querySelector('.go').focus({preventScroll:true});return}
  if(!e.target.closest('button.no'))return;const xk=trovaB(t,k),on=!scoB(t,xk),q=on?nonViste(t,k).length:0;
  const fai=()=>{ricorda(t,kB(xk),on);box.querySelector(`.cx[data-x="${k}"] button.no`)?.focus({preventScroll:true})};
  if(!q)return fai();
@@ -529,7 +569,7 @@ const trovaL=m=>LADDER.giorni.flatMap(g=>g.partite).find(x=>x.id===m);
 const rigaL=(m,i)=>`<li${i<5?'':' class="extra"'}><label title="Segna come visto"><input type="checkbox" data-m="${esc(m.id)}" aria-label="Visto: ${esc(m.fase)}"></label><div class="fa"><b>${esc(quando(m.data))}</b>${m.cosa?`<small>${esc(m.cosa)}</small>`:''}</div><span class="du">${durata(m.s)}</span><span class="prog"></span><a class="go" href="${safe(m.url)}" ${ext} title="Su ${sito(m.url)}" aria-label="Guarda su ${sito(m.url)}: ${esc(m.fase)}"></a></li>`;
 // Si vedono gli ultimi 5 stream; gli altri si aprono sotto, senza spostare quelli gia' visibili.
 const aperti=new Set(),allunga=i=>{const x=$('g-'+i),su=aperti.has(i),b=x.querySelector('.altri');x.classList.toggle('tutti',su);b.setAttribute('aria-expanded',su);b.textContent=su?'Mostra solo gli ultimi 5':`Mostra altri ${LADDER.giorni[i].partite.length-5}`};
-const scopriL=li=>{const x=li?.matches('.extra')&&li.closest('section');if(x){aperti.add(+x.id.slice(2));allunga(+x.id.slice(2))}};
+const scopriL=li=>{const s=li?.closest('.parte');if(s){mia=true;mostraG([...box.querySelectorAll('.parte')].indexOf(s))}const x=li?.matches('.extra')&&li.closest('section');if(x){aperti.add(+x.id.slice(2));allunga(+x.id.slice(2))}};
 // Filtro per razza: resta scelto anche tornando ai tornei.
 let filtro='';const ZN=[['','Tutte'],['T','Terran'],['Z','Zerg'],['P','Protoss']];
 const filtra=()=>{box.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===filtro));LADDER.giorni.forEach((g,i)=>{const no=!!filtro&&gio[g.g]?.[0]!==filtro;$('g-'+i).hidden=no;box.querySelector(`[data-g="${i}"]`).hidden=no});box.querySelector('section.primo')?.classList.remove('primo');box.querySelector('section:not([hidden])')?.classList.add('primo')};
@@ -550,7 +590,7 @@ const barraSu=()=>{$('su').hidden=$('back').hidden||$('back').getBoundingClientR
 addEventListener('scroll',barraSu,{passive:true});addEventListener('resize',barraSu);
 // Mette righe e bracket d'accordo con i nomi rivelati dal profilo.
 const rivela=t=>{box.querySelectorAll('.gi').forEach(b=>{const on=is(t.id,'_n'+b.closest('li').querySelector('input').dataset.m);if((b.getAttribute('aria-expanded')==='true')===on)return;b.querySelector('.due,.err')?.remove();
- if(on){const x=names(b.dataset.c);b.insertAdjacentHTML('beforeend',x.includes(' vs ')?sfida(x,' vs ','vs'):`<span class="err">${esc(x)}</span>`)}b.setAttribute('aria-expanded',on)});if(t.bracket)disegnaC(t)};
+ if(on){const x=names(b.dataset.c);b.insertAdjacentHTML('beforeend',x.includes(' vs ')?sfida(x,' vs ','vs'):`<span class="err">${esc(x)}</span>`)}b.setAttribute('aria-expanded',on)});if(conVideo(t))disegnaC(t)};
 box.addEventListener('click',e=>{const b=e.target.closest('.gi'),t=cur();if(!b||!t||e.target.closest('.pl i'))return;ricorda(t,'_n'+b.closest('li').querySelector('input').dataset.m,b.getAttribute('aria-expanded')!=='true')});
 // Riquadri di note e accoppiamenti: uno per volta, sopra la pagina.
 const riquadro=b=>box.querySelectorAll('.nota>button').forEach(x=>{const su=x===b&&x.nextElementSibling.hidden;x.nextElementSibling.hidden=!su;x.setAttribute('aria-expanded',su)});
@@ -567,11 +607,11 @@ box.addEventListener('change',e=>{const t=cur(),m=e.target.dataset.m;if(!t||!m)r
 // In evidenza c'e' una sola partita (tasto in alto, riga e bracket): l'ultima guardata, se e' a meta', altrimenti la prima ancora da vedere.
 const refresh=fermo=>{const t=cur();if(!t)return home();const p=t.giorni.flatMap(x=>x.partite),u=daRipr(t),sos=u?.x,R=$('ripr');
  if(u)R.innerHTML=carta(u,u.g.titolo);else if(!fermo)R.innerHTML='';R.classList.toggle('vuoto',!u);
- const next=u?u.m:t.ladder?null:p.find(m=>!is(t.id,m.id));
+ const next=u?u.m:t.ladder?null:t.giorni.flatMap(soloP).find(m=>!is(t.id,m.id));
  box.querySelectorAll('.go,.tutto').forEach(a=>{const li=a.closest('li'),i=li?.querySelector('input'),m=a.dataset.m||i.dataset.m,v=visto(t.id,m,a.href),q=a.parentElement.querySelector('.prog'),iniz=/^Visti /.test(v);
   q.textContent=iniz?v:v||li&&is(t.id,m)?t.ladder?'Visto':'Vista':'';q.classList.toggle('iniz',iniz);if(!li)return;
   i.checked=is(t.id,m);li.classList.toggle('seen',i.checked);li.classList.toggle('next',m===next?.id&&!sos?.cast);segnaC(m,i.checked,m===next?.id,m===u?.m.id);a.innerHTML=logo(a.href)+tasto(t.id,m,a.href)});
- box.querySelectorAll('.alt a').forEach(a=>{const k=a.dataset.k;a.classList.toggle('qui',sos?.k===k);a.title=visto(t.id,k,a.href)});rivela(t)};
+ box.querySelectorAll('.alt a').forEach(a=>{const k=a.dataset.k;a.classList.toggle('qui',sos?.k===k);a.title=visto(t.id,k,a.href)});rivela(t);segnaG(t,next)};
 
 const ready=Promise.all([fetch('tornei.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('giocatori.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('ladder.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([j,g,l])=>{list=j;gio=g;caricaL(l);riunisci(seen);if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
 $('io').onclick=()=>{if(D.open)chiudi();store.del('vod-profilo');scegli()};
@@ -709,9 +749,9 @@ addEventListener('visibilitychange',()=>{if(!document.hidden){tornato=Date.now()
 const prepara=(u,n,t,m,k=m)=>{const L=t==='ladder'&&trovaL(m),v={...dove(u),t,m,k,u,...(L?{dur:L.s}:{})},x=seen[t]?.[k];C.classList.toggle('dur',!!L);$('bar').setAttribute('aria-label',L?'Posizione nel video':'Posizione, fino al punto più avanti raggiunto');if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);$('pn').textContent=n;media(true);return v};
 const apri=(u,n,t,m,k)=>{if(P&&!P.finito)segna(P);const v=prepara(u,n,t,m,k);$('app').inert=true;D.show();disegnaT();document.activeElement?.blur();avvia(v,false);disegnaV();piccolo()};
 // Video precedente e successivo: l'ordine e' quello dell'elenco, anche da una giornata all'altra. Da una giornata intera si passa alle altre giornate intere.
-const vicino=d=>{const L=P?.v.t==='ladder',t=L?{giorni:LADDER.giorni.filter(g=>g.partite.some(m=>m.id===P.v.m))}:list.find(x=>x.id===P?.v.t);if(!t)return;const f=t.giorni.flatMap((g,i)=>P.v.m[0]==='_'?g.completo?[{id:intera(g,i),url:g.completo.url,fase:g.titolo+', giornata intera'}]:[]:g.partite).filter(m=>dove(m.url)),i=f.findIndex(m=>m.id===P.v.m);return i<0?null:f[i+d]};
+const vicino=d=>{const L=P?.v.t==='ladder',t=L?{giorni:LADDER.giorni.filter(g=>g.partite.some(m=>m.id===P.v.m))}:list.find(x=>x.id===P?.v.t);if(!t)return;const f=t.giorni.flatMap((g,i)=>P.v.m[0]==='_'?g.completo?[{id:intera(g,i),url:g.completo.url,fase:g.titolo+', giornata intera'}]:[]:t.giorni.some(y=>intG(y)?.id===P.v.m)?[intG(g)].filter(Boolean):soloP(g)).filter(m=>dove(m.url)),i=f.findIndex(m=>m.id===P.v.m);return i<0?null:f[i+d]};
 const disegnaV=()=>[['prec',-1,'Video precedente','P'],['succ',1,'Video successivo','N']].forEach(([k,d,l,h])=>{const b=C.querySelector(`[data-k=${k}]`),m=vicino(d);b.disabled=!m;b.title=m?`${l}: ${m.fase} (${h})`:`Questo è ${d>0?'l’ultimo':'il primo'} video ${P?.v.t==='ladder'?'di questo giocatore':'del torneo'}`});
-const passa=d=>{const m=vicino(d);if(!m)return;if(!P.finito)segna(P);const v=prepara(m.url,m.fase,P.v.t,m.id);v.passa=v.altro=true;avvia(v,false);disegnaV();piccolo();if(rid())rigaDi(m.id)?.scrollIntoView({block:'nearest',behavior:liscio()})};
+const passa=d=>{const m=vicino(d);if(!m)return;if(!P.finito)segna(P);const v=prepara(m.url,m.fase,P.v.t,m.id);v.passa=v.altro=true;avvia(v,false);disegnaV();piccolo();if(rid())scopriL(rigaDi(m.id));if(rid())rigaDi(m.id)?.scrollIntoView({block:'nearest',behavior:liscio()})};
 // Timer come ShuttiePy: parte da 8 minuti, ogni pressione di T ne aggiunge 2, senza limite. Continua anche passando a un altro video.
 // Una pagina non puo' mandare in standby il computer: alla fine toglie il video e l'audio muto, che lo tengono sveglio, e lo standby lo decide il sistema.
 let scade=0,battito=null,resta=0;
@@ -809,10 +849,10 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!rid())return;const
 let apro=false;
 // Dalla pagina principale si apre prima il torneo, cosi' uscendo dal video ci si ritrova li'.
 box.addEventListener('click',e=>{const c=e.target.closest('[data-riprendi]');if(!c||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();e.stopImmediatePropagation();
- const m=c.dataset.riprendi,k=c.dataset.k,qui=!!cur();if(!qui){history.pushState(null,'',c.getAttribute('href'));show(true)}const li=rigaDi(m);if(!qui)li?.scrollIntoView({block:'center'});([...li?.querySelectorAll('.alt a')||[]].find(a=>a.dataset.k===k)||li?.querySelector('.go'))?.click()});
+ const m=c.dataset.riprendi,k=c.dataset.k,qui=!!cur();if(!qui){history.pushState(null,'',c.getAttribute('href'));show(true)}const li=rigaDi(m);scopriL(li);if(!qui)li?.scrollIntoView({block:'center'});([...li?.querySelectorAll('.alt a')||[]].find(a=>a.dataset.k===k)||li?.querySelector('.go')||[...box.querySelectorAll('.tutto')].find(a=>a.dataset.m===m))?.click()});
 box.addEventListener('click',async e=>{const a=e.target.closest('.go,.tutto,.alt a');if(!a||!interno(e,a))return;e.preventDefault();if(apro)return;if(rid()&&a.matches('li.onda .go')&&P?.v.k===P?.v.m)return comando('pp');apro=true;silenzio();
  const t=cur().id,li=a.closest('li'),m=a.dataset.m||li.querySelector('input').dataset.m;
  if(io?.id&&Date.now()-fresco>15000)await Promise.race([sync(),new Promise(k=>setTimeout(k,900))]);
- apro=false;if(li)segnaAperto(a);apri(a.href,(t==='ladder'?trovaL(m).fase:li?.querySelector('.fa b').lastChild.textContent||a.closest('section').querySelector('h2').textContent+', giornata intera')+(a.dataset.cast?' · Cast: '+a.dataset.cast:''),t,m,a.dataset.k)});
+ apro=false;if(li)segnaAperto(a);apri(a.href,(t==='ladder'?trovaL(m).fase:li?.querySelector('.fa b').lastChild.textContent||a.closest('section').querySelector('h2').textContent+(m[0]==='_'?', giornata intera':', trasmissione intera'))+(a.dataset.cast?' · Cast: '+a.dataset.cast:''),t,m,a.dataset.k)});
 }
 </script></body></html>
