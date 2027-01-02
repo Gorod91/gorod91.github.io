@@ -146,7 +146,7 @@ header p{max-width:30ch;margin-top:12px;color:var(--soft)}
 </style>
 <header>
 <div class="in"><div class="barra"><a class="back" id="back" href="#tornei" hidden>Tutti i tornei</a><button type="button" class="b" id="io" aria-label="Cambia profilo"></button></div><h1 id="ttl">VOD SC2 senza spoiler</h1>
-<p id="sub">Scegli un torneo. Nessun risultato, e i giocatori restano nascosti finché non li riveli tu.</p>
+<p id="sub">Scegli un torneo. Nessun risultato, e i giocatori che anticipano qualcosa restano nascosti finché non li riveli tu.</p>
 <div id="fatti"></div>
 </div>
 <nav class="sez in" id="sez" aria-label="Sezioni"><a href="#tornei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v1a4 4 0 0 0 4 4M17 6h4v1a4 4 0 0 1-4 4"/></svg><b>Tornei</b></a><a href="#ladder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21V4h6v17M9 11H3v10h18v-7h-6"/></svg><b>Ladder</b></a></nav>
@@ -176,7 +176,7 @@ li.seen .fa b{color:var(--soft);font-weight:400}
 .prog{color:var(--soft);font-size:14px;white-space:nowrap}li .prog{text-align:right}.prog.iniz{color:var(--hot)}
 .go{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}.dv{flex:none;width:18px;height:18px;fill:currentColor}.tutto .dv{width:15px;height:15px;margin-right:6px;vertical-align:-2px}.go:hover{border-color:var(--hot);color:var(--hot)}
 .next .go{background:var(--hot);border-color:var(--hot);color:var(--on)}.next .go:hover{filter:brightness(1.15)}
-.gi{display:grid;align-items:center;width:100%;height:42px;padding:0;border:0;border-radius:var(--r);background:color-mix(in srgb,var(--line) 26%,transparent);color:var(--soft);cursor:pointer}.gi>*{grid-area:1/1}.gi:hover{background:color-mix(in srgb,var(--line) 48%,transparent);color:var(--ink)}.gi[aria-expanded=true]:not(:hover){background:none}.gi[aria-expanded=true] .cop{visibility:hidden}
+.gi{display:grid;align-items:center;width:100%;height:42px;padding:0;border:0;border-radius:var(--r);background:color-mix(in srgb,var(--line) 26%,transparent);color:var(--soft);cursor:pointer}.gi>*{grid-area:1/1}.gi:hover{background:color-mix(in srgb,var(--line) 48%,transparent);color:var(--ink)}.gi[aria-expanded=true]:not(:hover){background:none}.gi[aria-expanded=true] .cop{visibility:hidden}.gi.gi.noti{background:none;cursor:default}
 .cop{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}.cop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 .due{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;color:var(--moon);font-size:17px}.nota .due{font-size:15px}
 .pl b{display:flex;align-items:center;gap:7px;font-weight:600}.due .pl:first-child b{justify-content:flex-end}.pl b>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl .ba{font-size:26px;line-height:1;margin-inline:-.1em}.pl img{display:block;width:26px;height:26px;object-fit:contain;transform:scale(1.25);-webkit-mask:var(--sg) center/contain no-repeat;mask:var(--sg) center/contain no-repeat}.rz{font-size:14px;font-weight:400}.pl i{font-style:normal;position:relative;cursor:default}.pl i:hover::after{content:attr(data-t);position:absolute;left:0;bottom:calc(100% + 4px);z-index:2;padding:4px 9px;border-radius:6px;background:var(--ink);color:var(--deep);font-size:14px;line-height:1.3;font-weight:500;white-space:nowrap;pointer-events:none}.vs{font-size:13px;color:var(--soft)}
@@ -496,6 +496,8 @@ const fonti=x=>[x.a,x.b].map(s=>s.v||s.p).filter(Boolean);
 const anticipa=(t,k,s=new Set())=>{for(const f of fonti(trovaB(t,k)))if(!s.has(f)){s.add(f);anticipa(t,f,s)}return s};
 const nonViste=(t,k)=>[...anticipa(t,k)].map(f=>trovaB(t,f)).filter(x=>x.m&&!is(t.id,x.m));
 const vis=t=>!t.bracket.coperto||is(t.id,'_e');
+// Giocatori che si sapevano gia' prima del torneo: chi entra nel bracket da fuori (se i partecipanti non sono coperti) e le partite con `noti` nei dati. Mostrarli non anticipa nulla.
+const noto=(t,id)=>!!t.giorni.some(g=>g.partite.some(m=>m.id===id&&m.noti))||!!t.bracket&&vis(t)&&tutteB(t).some(x=>x.m===id&&x.a.n&&x.b.n);
 // Bracket compatto sopra l'elenco: ogni casella ha una lettera, la stessa della riga del video.
 const CW=108,CG=12,CP=58,CH=50,CT=22;let telo=!matchMedia('(max-width:700px)').matches;
 // Chi ha vinto si segna solo se e' gia' rivelato: serve aver scoperto la casella dopo, dove arriva il vincente o il perdente. La finalissima non ne ha.
@@ -581,7 +583,7 @@ const cur=()=>{const h=location.hash.slice(1);if(h==='ladder')return LADDER;retu
 function show(top){
  const t=cur(),L=!!t?.ladder;$('sez').hidden=!!t&&!L;$('sez').querySelectorAll('a').forEach((a,i)=>i==L?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('app').classList.toggle('ladder',L);$('back').hidden=!t||L;if(!t||L)$('su').hidden=true;$('su-t').textContent=t?t.nome:'';$('app').classList.toggle('torneo',!!t&&!L);$('fatti').innerHTML=t&&!L?dettagli(t)+prestige(t):'';
  $('ttl').textContent=L?'Ladder in prima persona':t?t.nome:'VOD SC2 senza spoiler';
- $('sub').textContent=L?'Le partite dei professionisti viste dal loro schermo. Tutto gratis, senza abbonamenti.':t?range(t):'Scegli un torneo. Nessun risultato, e i giocatori restano nascosti finché non li riveli tu.';
+ $('sub').textContent=L?'Le partite dei professionisti viste dal loro schermo. Tutto gratis, senza abbonamenti.':t?range(t):'Scegli un torneo. Nessun risultato, e i giocatori che anticipano qualcosa restano nascosti finché non li riveli tu.';
  L?ladder(t):t?one(t):home();if(top)scrollTo(0,0);
 }
 addEventListener('hashchange',()=>show(true));
@@ -589,9 +591,9 @@ addEventListener('hashchange',()=>show(true));
 const barraSu=()=>{$('su').hidden=$('back').hidden||$('back').getBoundingClientRect().bottom>0};
 addEventListener('scroll',barraSu,{passive:true});addEventListener('resize',barraSu);
 // Mette righe e bracket d'accordo con i nomi rivelati dal profilo.
-const rivela=t=>{box.querySelectorAll('.gi').forEach(b=>{const on=is(t.id,'_n'+b.closest('li').querySelector('input').dataset.m);if((b.getAttribute('aria-expanded')==='true')===on)return;b.querySelector('.due,.err')?.remove();
+const rivela=t=>{box.querySelectorAll('.gi').forEach(b=>{const m=b.closest('li').querySelector('input').dataset.m,no=noto(t,m),on=no||is(t.id,'_n'+m);if(b.classList.toggle('noti',no))b.tabIndex=-1;else b.removeAttribute('tabindex');if((b.getAttribute('aria-expanded')==='true')===on)return;b.querySelector('.due,.err')?.remove();
  if(on){const x=names(b.dataset.c);b.insertAdjacentHTML('beforeend',x.includes(' vs ')?sfida(x,' vs ','vs'):`<span class="err">${esc(x)}</span>`)}b.setAttribute('aria-expanded',on)});if(conVideo(t))disegnaC(t)};
-box.addEventListener('click',e=>{const b=e.target.closest('.gi'),t=cur();if(!b||!t||e.target.closest('.pl i'))return;ricorda(t,'_n'+b.closest('li').querySelector('input').dataset.m,b.getAttribute('aria-expanded')!=='true')});
+box.addEventListener('click',e=>{const b=e.target.closest('.gi'),t=cur();if(!b||!t||b.matches('.noti')||e.target.closest('.pl i'))return;ricorda(t,'_n'+b.closest('li').querySelector('input').dataset.m,b.getAttribute('aria-expanded')!=='true')});
 // Riquadri di note e accoppiamenti: uno per volta, sopra la pagina.
 const riquadro=b=>box.querySelectorAll('.nota>button').forEach(x=>{const su=x===b&&x.nextElementSibling.hidden;x.nextElementSibling.hidden=!su;x.setAttribute('aria-expanded',su)});
 document.addEventListener('click',e=>{if(!e.target.closest('.nota>div'))riquadro(e.target.closest('.nota>button'))});
