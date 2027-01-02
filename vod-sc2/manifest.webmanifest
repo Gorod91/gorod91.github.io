@@ -1,6 +1,6 @@
 {
- "name": "VOD SC2 senza spoiler",
- "short_name": "VOD SC2",
+ "name": "Spoiler-free SC2 VODs",
+ "short_name": "SC2 VODs",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

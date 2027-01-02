@@ -160,7 +160,7 @@ public class MainActivity extends Activity {
         errore = true;
         web.post(() -> web.loadDataWithBaseURL(null, "<meta charset=utf-8><body style='margin:0;height:100vh;display:grid;"
                 + "place-content:center;text-align:center;background:#040b19;color:#f3f3ea;font:4vh sans-serif'>"
-                + "<p>Non riesco a raggiungere il sito.</p><p>Controlla la connessione e premi OK per riprovare.</p>",
+                + "<p>The site is unreachable.</p><p>Check your connection, then press OK to try again.</p>",
                 "text/html", "utf-8", null));
     }
 

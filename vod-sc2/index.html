@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>VOD SC2 senza spoiler</title>
+<title>Spoiler-free SC2 VODs</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="VOD dei tornei di StarCraft II in ordine, senza risultati.">
+<meta name="description" content="StarCraft II tournament VODs in order, with no results in sight.">
 <meta name="theme-color" content="#040b19">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icona.png?v=2"><link rel="icon" type="image/png" sizes="64x64" href="icona-scheda.png?v=3">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VOD SC2"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SC2 VODs"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600&display=swap">
 <script>try{document.documentElement.dataset.race=JSON.parse(localStorage.getItem("sc2-razza-ultima"))||"protoss"}catch(e){document.documentElement.dataset.race="protoss"}</script>
 <style>
@@ -145,13 +145,13 @@ header p{max-width:30ch;margin-top:12px;color:var(--soft)}
 @media(max-width:640px){header::before,header::after{top:auto;height:230px}header::before{background-size:auto 100%;background-position:100% 0}header::after{background:linear-gradient(0deg,var(--bg),transparent 56px),linear-gradient(180deg,var(--deep),transparent 80px)}header .in{padding-block:12px 200px}}
 </style>
 <header>
-<div class="in"><div class="barra"><a class="back" id="back" href="#tornei" hidden>Tutti i tornei</a><button type="button" class="b" id="io" aria-label="Cambia profilo"></button></div><h1 id="ttl">VOD SC2 senza spoiler</h1>
-<p id="sub">Scegli un torneo. Nessun risultato, e i giocatori che anticipano qualcosa restano nascosti finché non li riveli tu.</p>
+<div class="in"><div class="barra"><a class="back" id="back" href="#tornei" hidden>All tournaments</a><button type="button" class="b" id="io" aria-label="Switch profile"></button></div><h1 id="ttl">Spoiler-free SC2 VODs</h1>
+<p id="sub">Pick a tournament. No results anywhere, and any name that would give something away stays hidden until you reveal it.</p>
 <div id="fatti"></div>
 </div>
-<nav class="sez in" id="sez" aria-label="Sezioni"><a href="#tornei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v1a4 4 0 0 0 4 4M17 6h4v1a4 4 0 0 1-4 4"/></svg><b>Tornei</b></a><a href="#ladder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21V4h6v17M9 11H3v10h18v-7h-6"/></svg><b>Ladder</b></a></nav>
+<nav class="sez in" id="sez" aria-label="Sections"><a href="#tornei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v1a4 4 0 0 0 4 4M17 6h4v1a4 4 0 0 1-4 4"/></svg><b>Tournaments</b></a><a href="#ladder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21V4h6v17M9 11H3v10h18v-7h-6"/></svg><b>Ladder</b></a></nav>
 </header>
-<nav class="su" id="su" aria-label="Torna ai tornei" hidden><div class="in"><a href="#tornei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Tutti i tornei</a><span id="su-t" aria-hidden="true"></span></div></nav>
+<nav class="su" id="su" aria-label="Back to tournaments" hidden><div class="in"><a href="#tornei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All tournaments</a><span id="su-t" aria-hidden="true"></span></div></nav>
 
 <style>
 main{padding-block:8px 40px}
@@ -281,7 +281,7 @@ html.rid:has(dialog[open]){overflow:visible;overflow-x:clip}
 @container(max-width:690px){#cine .cr :is([data-k="-60"],[data-k="60"],#lu,#ing,#tx),#cine .cr #tm:not(.va){display:none}#cine .cr .i{width:42px}}
 /* La riga del video in corso */
 .rid li.onda,.rid li.onda:hover{background:color-mix(in srgb,var(--hot) 13%,var(--bg));box-shadow:inset 3px 0 var(--hot)}
-.rid li.onda .go.go{font-size:0!important;gap:0;border-color:transparent;background:none;color:var(--hot)}.rid li.onda .go .dv{display:none}.rid li.onda .go::after{content:"In onda";font-size:16px}.rid li.onda .prog{visibility:hidden}
+.rid li.onda .go.go{font-size:0!important;gap:0;border-color:transparent;background:none;color:var(--hot)}.rid li.onda .go .dv{display:none}.rid li.onda .go::after{content:"Now playing";font-size:16px}.rid li.onda .prog{visibility:hidden}
 </style>
 <style>
 /* Tornei divisi in fasi (campo "parte" delle giornate): tre schede in alto e una fase per volta, coi gruppi affiancati su PC. */
@@ -302,6 +302,7 @@ html.rid:has(dialog[open]){overflow:visible;overflow-x:clip}
 .attesa-v{max-width:60ch;padding:26px 4px;color:var(--soft)}
 @media(max-width:1180px){.griglia{grid-template-columns:1fr}.griglia li,.griglia li:has(.lt){grid-template-columns:24px 190px 36px minmax(0,1fr) 118px}}
 @media(max-width:900px){.griglia li,.griglia li:has(.lt){border-top:0;grid-template-columns:24px 146px 36px minmax(0,1fr) 112px}}
+@media(max-width:600px){#app .sez a{gap:7px;font-size:clamp(16px,5vw,20px)}#app .sez svg{width:26px;height:26px}}
 @media(max-width:600px){.fasi{gap:5px}.fasi button{min-height:60px;flex-direction:column;padding:6px 2px}.fasi b{font-size:16px}.fasi .st{font-size:13px}
 .griglia{gap:12px}.griglia section,.griglia section:first-child{padding:10px 8px}
 .griglia li:has(.lt){grid-template-columns:24px 92px minmax(0,1fr) 46px}.griglia .gi{height:54px}.griglia .az{margin-left:0}.griglia .nota>div{left:0;right:auto}
@@ -309,23 +310,23 @@ html.rid:has(dialog[open]){overflow:visible;overflow-x:clip}
 .griglia .fa{grid-row:1;align-self:end}.griglia .bo{align-self:start;text-align:left;font-size:13px}.griglia li:has(>.prog.iniz) .bo{display:none}.griglia li>.prog.iniz{grid-area:b}
 .griglia li>.go{height:46px;padding:0;font-size:0;gap:0}.griglia .go .dv{width:20px;height:20px}.griglia .gi .due{padding-left:10px}.griglia .gi .cop{font-size:14px;gap:6px}.griglia .fa b{line-height:1.15}}
 </style>
-<main class="in" id="list"><p class="note" style="padding-block:28px">Carico i tornei…</p></main>
-<footer><div class="in"><p>I video si aprono qui senza mostrare durata e tempo rimanente. Se passi a YouTube o Twitch, evita commenti, titoli e video consigliati: possono anticipare l’esito.</p><p>Il livello dei tornei è quello di Liquipedia: S è il massimo, poi A, B e C.</p><p>I simboli di Terran, Zerg e Protoss e le illustrazioni nelle immagini dei profili e in parte degli sfondi sono di Blizzard Entertainment, Inc. StarCraft® è un marchio registrato di Blizzard Entertainment, Inc. negli Stati Uniti e/o in altri paesi. Questo è un sito amatoriale, non affiliato a Blizzard.</p><p id="sync">I tuoi link aperti sono salvati in questo browser.</p></div></footer>
+<main class="in" id="list"><p class="note" style="padding-block:28px">Loading tournaments…</p></main>
+<footer><div class="in"><p>Videos play right here, with no running time or time remaining to tip you off. If you head over to YouTube or Twitch, steer clear of comments, titles and recommended videos: they can spoil the result.</p><p>Tournament tiers follow Liquipedia: S is the highest, then A, B and C.</p><p>The Terran, Zerg and Protoss emblems, the profile artwork and some of the backgrounds are the property of Blizzard Entertainment, Inc. StarCraft® is a registered trademark of Blizzard Entertainment, Inc. in the U.S. and/or other countries. This is a fan site and is not affiliated with Blizzard.</p><p id="sync">Your watch history is saved in this browser.</p></div></footer>
 </div>
 <dialog id="play" aria-labelledby="pn"><div id="cine">
-<div id="stage"><div id="vid"></div><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Riproduci</button></div></div>
-<div class="pc"><div id="fin" role="group" aria-label="Sleep sta per finire" hidden><i></i><p><span id="fin-t"></span> <b id="fin-n"></b></p><button type="button" class="b main" data-k="ancora">+2 min<kbd>Spazio</kbd></button><button type="button" class="b" data-k="tstop">Annulla<kbd>⇧ T</kbd></button></div><input type="range" id="bar" min="0" max="60" step="1" value="0" aria-label="Posizione, fino al punto più avanti raggiunto">
-<div class="cr"><button type="button" class="i" id="pp" data-k="pp" data-h="Spazio"></button><button type="button" class="i" data-k="prec" data-h="P" data-i="prec" aria-label="Video precedente"></button><button type="button" class="i" data-k="-60" data-h="⇧ ←" data-i="m60" aria-label="Indietro di 1 minuto" title="Indietro di 1 min (J o Maiusc ←)"></button><button type="button" class="i" data-k="-10" data-h="←" data-i="m10" aria-label="Indietro di 10 secondi" title="Indietro di 10 s (←)"></button><button type="button" class="i" data-k="10" data-h="→" data-i="p10" aria-label="Avanti di 10 secondi" title="Avanti di 10 s (→)"></button><button type="button" class="i" data-k="60" data-h="⇧ →" data-i="p60" aria-label="Avanti di 1 minuto" title="Avanti di 1 min (L o Maiusc →)"></button><button type="button" class="i" data-k="succ" data-h="N" data-i="succ" aria-label="Video successivo"></button><span class="vo" data-h="↑ ↓"><button type="button" class="i" id="mu" data-k="mu" data-h="M"></button><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume"></span><button type="button" class="b main" id="suona" data-k="mu" hidden>Attiva audio</button><span id="pe"></span><span id="lampo" aria-hidden="true"></span><b id="pn"></b><button type="button" class="b solo" data-k="nat">Nascondi durata</button><span class="sempre" id="tx"><button type="button" class="i" data-k="tstop" data-h="⇧ T" data-i="chiudi" aria-label="Togli Sleep" title="Togli Sleep (Maiusc T)"></button><span id="tl" aria-hidden="true"></span></span><button type="button" class="i sempre" id="tm" data-k="timer" data-h="T"></button><button type="button" class="i sempre" id="lu" data-i="luna" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i" id="ing" data-i="ruota" aria-label="Impostazioni" title="Impostazioni" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i sempre" data-k="mini" data-h="I"></button><button type="button" class="i sempre" data-k="fs" data-h="F"></button><button type="button" class="i sempre" id="px" data-h="Esc" data-i="chiudi" aria-label="Chiudi il video" title="Chiudi (Esc)"></button></div></div>
+<div id="stage"><div id="vid"></div><div id="velo"><p id="vt"></p><button type="button" class="b main" id="vb">Play</button></div></div>
+<div class="pc"><div id="fin" role="group" aria-label="Sleep timer about to end" hidden><i></i><p><span id="fin-t"></span> <b id="fin-n"></b></p><button type="button" class="b main" data-k="ancora">+2 min<kbd>Space</kbd></button><button type="button" class="b" data-k="tstop">Cancel<kbd>⇧ T</kbd></button></div><input type="range" id="bar" min="0" max="60" step="1" value="0" aria-label="Position, up to the furthest point you’ve reached">
+<div class="cr"><button type="button" class="i" id="pp" data-k="pp" data-h="Space"></button><button type="button" class="i" data-k="prec" data-h="P" data-i="prec" aria-label="Previous video"></button><button type="button" class="i" data-k="-60" data-h="⇧ ←" data-i="m60" aria-label="Back 1 minute" title="Back 1 min (J or Shift ←)"></button><button type="button" class="i" data-k="-10" data-h="←" data-i="m10" aria-label="Back 10 seconds" title="Back 10 s (←)"></button><button type="button" class="i" data-k="10" data-h="→" data-i="p10" aria-label="Forward 10 seconds" title="Forward 10 s (→)"></button><button type="button" class="i" data-k="60" data-h="⇧ →" data-i="p60" aria-label="Forward 1 minute" title="Forward 1 min (L or Shift →)"></button><button type="button" class="i" data-k="succ" data-h="N" data-i="succ" aria-label="Next video"></button><span class="vo" data-h="↑ ↓"><button type="button" class="i" id="mu" data-k="mu" data-h="M"></button><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume"></span><button type="button" class="b main" id="suona" data-k="mu" hidden>Unmute</button><span id="pe"></span><span id="lampo" aria-hidden="true"></span><b id="pn"></b><button type="button" class="b solo" data-k="nat">Hide running time</button><span class="sempre" id="tx"><button type="button" class="i" data-k="tstop" data-h="⇧ T" data-i="chiudi" aria-label="Turn off sleep timer" title="Turn off sleep timer (Shift T)"></button><span id="tl" aria-hidden="true"></span></span><button type="button" class="i sempre" id="tm" data-k="timer" data-h="T"></button><button type="button" class="i sempre" id="lu" data-i="luna" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i" id="ing" data-i="ruota" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="menu"></button><button type="button" class="i sempre" data-k="mini" data-h="I"></button><button type="button" class="i sempre" data-k="fs" data-h="F"></button><button type="button" class="i sempre" id="px" data-h="Esc" data-i="chiudi" aria-label="Close video" title="Close (Esc)"></button></div></div>
 <div id="menu" role="menu" hidden></div>
-</div><i class="tira" data-t="x"></i><i class="tira" data-t="y"></i><i class="tira" data-t="xy" title="Trascina per ridimensionare. Doppio clic: misura di partenza"></i><i class="tira giu" data-t="xy" title="Trascina per ridimensionare. Doppio clic: misura di partenza"></i><i class="tira su2" data-t="xy" title="Trascina per ridimensionare. Doppio clic: misura di partenza"></i></dialog>
+</div><i class="tira" data-t="x"></i><i class="tira" data-t="y"></i><i class="tira" data-t="xy" title="Drag to resize. Double-click to reset"></i><i class="tira giu" data-t="xy" title="Drag to resize. Double-click to reset"></i><i class="tira su2" data-t="xy" title="Drag to resize. Double-click to reset"></i></dialog>
 
 <script>
 {
 const $=i=>document.getElementById(i),box=$('list');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const safe=u=>/^https:\/\//.test(u)?esc(u):'#tornei';
-const names=c=>{try{return new TextDecoder().decode(Uint8Array.from(atob(c),x=>x.charCodeAt(0)))}catch(e){return 'Giocatori non disponibili'}};
-const day=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('it-IT',o);
+const names=c=>{try{return new TextDecoder().decode(Uint8Array.from(atob(c),x=>x.charCodeAt(0)))}catch(e){return 'Players unavailable'}};
+const day=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',o);
 const full={day:'numeric',month:'long',year:'numeric'};
 const range=t=>t.inizio===t.fine?day(t.fine,full):t.inizio.slice(0,4)!==t.fine.slice(0,4)?day(t.inizio,full)+' – '+day(t.fine,full):t.inizio.slice(0,7)===t.fine.slice(0,7)?day(t.inizio,{day:'numeric'})+'–'+day(t.fine,full):day(t.inizio,{day:'numeric',month:'long'})+' – '+day(t.fine,full);
 const cap=x=>x[0].toUpperCase()+x.slice(1);
@@ -333,7 +334,7 @@ let list=[],gio={};
 // Razza e paese vengono da giocatori.json; chi non c'e' resta con il solo nome.
 // Simboli ufficiali, presi com'e' il file dal sito di Blizzard (starcraft2.blizzard.com, sezione Races). Se uno non si carica compare la razza scritta.
 // Il cerchio colorato fa parte di quei file: lo nascondono le maschere sagoma-*.svg, ricavate dagli stessi file.
-const BZ='https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/',RZ={T:['Terran','blt5f3c3757deac7e1a/696462e26da5301f6a07b56e/terran_icon_active.webp'],Z:['Zerg','blt8b941c0b5f41c114/6964630e9380ae7d643b2f87/zerg_icon_active.webp'],P:['Protoss','bltaa4525d455260a07/6964625bb39c9bc201dbf6bd/protoss_icon_active.webp']},paese=c=>{try{return new Intl.DisplayNames('it',{type:'region'}).of(c)}catch(e){return c}};
+const BZ='https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/',RZ={T:['Terran','blt5f3c3757deac7e1a/696462e26da5301f6a07b56e/terran_icon_active.webp'],Z:['Zerg','blt8b941c0b5f41c114/6964630e9380ae7d643b2f87/zerg_icon_active.webp'],P:['Protoss','bltaa4525d455260a07/6964625bb39c9bc201dbf6bd/protoss_icon_active.webp']},paese=c=>{try{return new Intl.DisplayNames('en',{type:'region'}).of(c)}catch(e){return c}};
 const pl=n=>{const g=gio[n];return`<span class="pl"><b>${g?`${g[1]?`<i class="ba" role="img" aria-label="${esc(paese(g[1]))}" data-t="${esc(paese(g[1]))}">${String.fromCodePoint(...[...g[1]].map(x=>127397+x.charCodeAt(0)))}</i>`:''}<i class="rz" data-t="${RZ[g[0]][0]}"><img style="--sg:url(sagoma-${RZ[g[0]][0].toLowerCase()}.svg)" src="${BZ+RZ[g[0]][1]}" alt="${RZ[g[0]][0]}" width="28" height="28" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(this.alt)"></i>`:''}<span>${esc(n)}</span></b></span>`};
 const sfida=(x,s,v)=>{const p=x.split(s);return p.length===2?`<span class="due">${p.map(n=>pl(n.trim())).join(`<span class="vs">${v}</span>`)}</span>`:esc(x)};
 // Riconosce i video incorporabili: {w:id Twitch | y:id YouTube, s:secondi}.
@@ -349,42 +350,42 @@ const API='https://eymvyuqjgnfwlnijjcgw.supabase.co/rest/v1/',PUB='sb_publishabl
 const rest=async(path,o={})=>{const x=await fetch(API+path,{...o,headers:{apikey:PUB,'Content-Type':'application/json',...o.headers}});if(!x.ok){const e=new Error('http '+x.status);e.stato=x.status;throw e}const q=await x.text();return q?JSON.parse(q):null};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let fresco=0,io=null,seen={},queue=Promise.resolve();
-const LOCALE={id:'',nome:'Senza profilo',razza:'protoss'};
+const LOCALE={id:'',nome:'Guest',razza:'protoss'};
 const adesso=x=>Math.max(Date.now(),(x?.t||0)+1); // regge anche se l'orologio di un altro dispositivo e' avanti
 const keep=()=>{const k='vod-visti-'+(io?.id||'locale'),o=store.get(k)||{};for(const t in o)for(const m in o[t]){const a=seen[t]??={};if(!a[m]||a[m].t<o[t][m].t)a[m]=o[t][m]}store.set(k,seen)};
 // Tornei riuniti: "ex" elenca gli id di prima, i loro segni valgono per il torneo nuovo.
 const riunisci=o=>{for(const t of list)for(const v of t.ex||[])for(const m in o[v]||{}){const a=o[t.id]??={};if(!a[m]||a[m].t<o[v][m].t)a[m]={...o[v][m]}}return o};
 const is=(t,m)=>!!seen[t]?.[m]?.v;
 const status=x=>$('sync').textContent=x;
-const solo='I tuoi link aperti per ora sono salvati solo in questo browser.';
-const push=rows=>{const p=io;if(!p?.id||!rows.length)return;queue=queue.then(()=>rest('vod_aperti?on_conflict=profilo,torneo,partita',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},keepalive:rows.length<50,body:JSON.stringify(rows.map(([torneo,partita,x])=>({profilo:p.id,torneo,partita,v:x.v,t:x.t,s:x.s??null,fine:!!x.fine})))})).then(()=>io===p&&status('I link aperti e il tema seguono il profilo '+p.nome+' su ogni dispositivo.')).catch(()=>io===p&&status(solo))};
-async function sync(){const p=io;if(!p?.id){status('Senza profilo, i link aperti restano solo in questo browser.');return}
+const solo='For now, your watch history is saved in this browser only.';
+const push=rows=>{const p=io;if(!p?.id||!rows.length)return;queue=queue.then(()=>rest('vod_aperti?on_conflict=profilo,torneo,partita',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},keepalive:rows.length<50,body:JSON.stringify(rows.map(([torneo,partita,x])=>({profilo:p.id,torneo,partita,v:x.v,t:x.t,s:x.s??null,fine:!!x.fine})))})).then(()=>io===p&&status('Your watch history and theme follow the '+p.nome+' profile on every device.')).catch(()=>io===p&&status(solo))};
+async function sync(){const p=io;if(!p?.id){status('You’re browsing as a guest, so your watch history stays in this browser.');return}
  try{const srv={};for(let n=0;;n+=1000){const q=await rest('vod_aperti?select=torneo,partita,v,t,s,fine&profilo=eq.'+p.id+'&order=torneo,partita&limit=1000&offset='+n);q.forEach(x=>(srv[x.torneo]??={})[x.partita]={v:x.v,t:+x.t,s:x.s,fine:x.fine});if(q.length<1000)break}
   if(io!==p)return;await ready;if(io!==p)return;riunisci(srv);riunisci(seen);const mancano=[];
   for(const t in seen)for(const m in seen[t]){const o=srv[t]?.[m];if(!o||o.t<seen[t][m].t)mancano.push([t,m,seen[t][m]])}
   for(const t in srv)for(const m in srv[t]){const a=seen[t]??={};if(!a[m]||a[m].t<srv[t][m].t)a[m]=srv[t][m];else if(a[m].s==null){a[m].s=srv[t][m].s;a[m].fine=srv[t][m].fine}}
   fresco=Date.now();
-  keep();if(list.length)refresh();status('I link aperti e il tema seguono il profilo '+p.nome+' su ogni dispositivo.');push(mancano)}catch(e){if(io===p)status(solo)}}
+  keep();if(list.length)refresh();status('Your watch history and theme follow the '+p.nome+' profile on every device.');push(mancano)}catch(e){if(io===p)status(solo)}}
 
 // Immagini profilo: si scelgono a parte dalla razza. Senza scelta vale quella della razza.
 // Loghi dal sito di Blizzard, caricati dal suo CDN che fa anche il ritaglio: [nome, razza, file, lato, x, y] nei pixel del file. Se uno non si carica compare l'immagine della razza.
 const LG={raynor:['Jim Raynor','terran','blt998dd9afaacbca3f/696452deb0cf6f853c26d709/game_features_f2p.webp',440,180,5],swann:['Swann','terran','@',190,326,2],tychus:['Tychus','terran','blt90bdca505ef87047/69646f7ffb2fd92021da49ca/media_gallery_6.webp',340,530,20],marine:['Marine','terran','blt9c761610eddbeedf/6964b8ec6a1a5662dc4f0692/outro_background_1600.webp',340,0,0],
- kerrigan:['Kerrigan','zerg','blt420e07320e92892c/69646fdc8393be63ba5b1ab3/media_gallery_4.webp',240,575,105],regina:['Regina delle Lame','zerg','@',170,66,280],abathur:['Abathur','zerg','@',200,347,256],zagara:['Zagara','zerg','@',230,673,241],
+ kerrigan:['Kerrigan','zerg','blt420e07320e92892c/69646fdc8393be63ba5b1ab3/media_gallery_4.webp',240,575,105],regina:['Queen of Blades','zerg','@',170,66,280],abathur:['Abathur','zerg','@',200,347,256],zagara:['Zagara','zerg','@',230,673,241],
  artanis:['Artanis','protoss','bltf9ee715e89e26ff1/696463578393bed9645b1aaf/races_protoss_960.png',900,1150,1250],alarak:['Alarak','protoss','@',250,1050,175],vorazun:['Vorazun','protoss','@',190,1110,0],karax:['Karax','protoss','@',190,920,0]};
 const lg=k=>{const[,r,f,l,x,y]=LG[k];return`src="${BZ+f.replace('@','blt91b7ae8a446d22ed/696464eb2575e13a77416517/game_mode_coop.webp')}?crop=${l},${l},x${x},y${y}&width=256&format=webp" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='icona-${r}.webp'"`};
 // Simbolo della razza su fondo scuro, senza il cerchio (maschere sagoma-*.svg).
 const sim=k=>{const r=k.slice(8);return`<span class="av sim ${r}"><img style="--sg:url(sagoma-${r}.svg)" src="${BZ+RZ[r[0].toUpperCase()][1]}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.className='no';this.src='icona-${r}.webp'"></span>`};
 // Illustrazioni dalle notizie di Blizzard (premi dei War Chest): quel server non ritaglia, quindi lo fa la pagina. [nome, razza, file, lato, x, y, larghezza del file].
 const BN='https://bnetcmsus-a.akamaihd.net/cms/',FU='page_media/CLXSQ3ISQ6F71502862683822.jpg',CA='page_media/TAVGM43N9IBQ1565312140179.jpg';
-const AR={'fumetto-infestato':['Fumetto: infestato','zerg',FU,172,387,130,1200],'fumetto-argento':['Fumetto: Protoss d’argento','protoss',FU,172,897,130,1200],'fumetto-oro':['Fumetto: Protoss dorato','protoss',FU,172,387,385,1200],'fumetto-zanne':['Fumetto: zanne','zerg',FU,172,897,385,1200],
- 'carbone-bestia':['Carboncino: bestia corazzata','zerg',CA,182,70,43,787],'carbone-guerriero':['Carboncino: guerriero','protoss',CA,182,534,233,787],zelota:['Dipinto: lame verdi','protoss','blog_header/GGGC3QWU92PO1367527724569.jpg',190,190,5,600]};
-Object.assign(LG,{incendio:['Dipinto: Marine nell’incendio','terran','blt0c06ce479ab7a95b/6964695cf4fa3f2f9e01a331/media_gallery_1.webp',560,330,60]});
+const AR={'fumetto-infestato':['Comic: Infested','zerg',FU,172,387,130,1200],'fumetto-argento':['Comic: Silver Protoss','protoss',FU,172,897,130,1200],'fumetto-oro':['Comic: Golden Protoss','protoss',FU,172,387,385,1200],'fumetto-zanne':['Comic: Fangs','zerg',FU,172,897,385,1200],
+ 'carbone-bestia':['Charcoal: Armored Beast','zerg',CA,182,70,43,787],'carbone-guerriero':['Charcoal: Warrior','protoss',CA,182,534,233,787],zelota:['Painting: Green Blades','protoss','blog_header/GGGC3QWU92PO1367527724569.jpg',190,190,5,600]};
+Object.assign(LG,{incendio:['Painting: Marine in the Blaze','terran','blt0c06ce479ab7a95b/6964695cf4fa3f2f9e01a331/media_gallery_1.webp',560,330,60]});
 const ar=k=>{const[,r,f,l,x,y,w]=AR[k],p=n=>(n/l*100).toFixed(2)+'%';return`<span class="av sim tag"><img style="width:${p(w)};left:-${p(x)};top:-${p(y)}" src="${BN+f}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.removeAttribute('style');this.className='no';this.src='icona-${r}.webp'"></span>`};
 const IC={terran:1,zerg:1,protoss:1};
-const AV=[['terran','Nucleo d’acciaio'],['zerg','Spirale organica'],['protoss','Cristalli']].flatMap(a=>[['simbolo-'+a[0],'Simbolo '+cap(a[0])],...Object.keys(LG).filter(k=>LG[k][1]===a[0]&&k!=='incendio').map(k=>[k,LG[k][0]]),a]).concat(Object.keys(AR).map(k=>[k,AR[k][0]]),[['incendio',LG.incendio[0]]]);
+const AV=[['terran','Steel Core'],['zerg','Organic Spiral'],['protoss','Crystals']].flatMap(a=>[['simbolo-'+a[0],cap(a[0])+' Emblem'],...Object.keys(LG).filter(k=>LG[k][1]===a[0]&&k!=='incendio').map(k=>[k,LG[k][0]]),a]).concat(Object.keys(AR).map(k=>[k,AR[k][0]]),[['incendio',LG.incendio[0]]]);
 const chi=p=>AV.some(a=>a[0]===p.immagine)?p.immagine:IC[p.razza]?p.razza:'protoss';
 const av=k=>k.startsWith('simbolo-')?sim(k):AR[k]?ar(k):`<img class="av" ${LG[k]?lg(k):`src="icona-${k}.webp"`} width="128" height="128" alt="">`;
-const griglia=k=>`<fieldset class="im"><legend>Immagine</legend>${AV.map(a=>`<label title="${a[1]}"><input type="radio" name="im" value="${a[0]}" aria-label="${a[1]}"${a[0]===k?' checked':''}>${av(a[0])}</label>`).join('')}</fieldset>`;
+const griglia=k=>`<fieldset class="im"><legend>Avatar</legend>${AV.map(a=>`<label title="${a[1]}"><input type="radio" name="im" value="${a[0]}" aria-label="${a[1]}"${a[0]===k?' checked':''}>${av(a[0])}</label>`).join('')}</fieldset>`;
 // Sfondi dal sito di Blizzard, divisi per razza: [file, ritaglio, posizione verticale]. A ogni apertura e a ogni cambio di razza ne esce uno a caso, mai lo stesso di prima; 0 e' sfondo-RAZZA.webp.
 const SF={terran:[0,['bltb017c0048472fd04/69646379b1b0ff9682e39241/terran_background_2600.webp','width=1920',16],['blt9c5095f6f8cddaf0/696464b96da530520f07b57a/game_mode_story.jpeg','width=1920',45],['blt8c19cd2467c7e069/6964b8f96da530a37607b5a6/outro_background_2600.webp','width=1920',12],['blt0c06ce479ab7a95b/6964695cf4fa3f2f9e01a331/media_gallery_1.webp','crop=1150,788,x0,y0',15]],
  zerg:[0,['blt2b5bdd88c4d2dca0/696463fab1b0ff50fde39245/zerg_background_2600.webp','width=1920',28],['blt76c5965b8529d567/675814f7449bc4dab9c01acf/masthead_overview_background_2600.webp','width=1920',58],['blt420e07320e92892c/69646fdc8393be63ba5b1ab3/media_gallery_4.webp','crop=1150,788,x0,y0',18]],
@@ -395,90 +396,90 @@ const sfondo=z=>{if(!SF[z]||root.dataset.sf===z)return;root.dataset.sf=z;const s
  m.referrerPolicy='no-referrer';m.onload=()=>{if(!vale())return;st.setProperty('--foto',`url("${a}")`);st.setProperty('--fy',y+'%');root.classList.remove('attesa')};m.onerror=()=>{if(vale())root.classList.remove('attesa')};m.src=a};
 const razza=z=>{if(!IC[z])return;root.dataset.race=z;sfondo(z);store.set('sc2-razza-ultima',z)};
 function entra(p){io=p;fresco=0;if(p.id)store.set('vod-profilo',p);seen=store.get('vod-visti-'+(p.id||'locale'))||{};riunisci(seen);razza(p.razza);$('io').innerHTML=av(chi(p))+'<span>'+esc(p.nome)+'</span>';$('chi').hidden=true;$('app').hidden=false;scrollTo(0,0);if(list.length)show();sync()}
-async function scegli(mod=false){$('app').hidden=true;const c=$('chi');c.hidden=false;c.innerHTML='<p>Carico i profili…</p>';
- let ps,via;try{[ps,via]=await Promise.all([rest('vod_profili?select=id,nome,razza,immagine&order=creato'),rest('rpc/vod_eliminati',{method:'POST',body:'{}'}).catch(()=>[])])}catch(e){c.innerHTML='<h1>Profili non raggiungibili</h1><p>Riprova tra poco. Puoi comunque guardare i video senza profilo.</p><div class="riga"><button type="button" class="b main" data-a="riprova">Riprova</button><button type="button" class="b" data-a="senza">Continua senza profilo</button></div>';c.onclick=e=>{const a=e.target.dataset.a;a==='riprova'?scegli():a==='senza'&&entra(LOCALE)};return}
- c.innerHTML=`<h1></h1><div class="ps">${ps.map((p,i)=>`<button type="button" data-i="${i}">${av(chi(p))}<span>${esc(p.nome)}</span></button>`).join('')}<button type="button" data-i="n"><b class="piu" aria-hidden="true">+</b><span>Nuovo profilo</span></button></div><div class="riga">${ps.length?'<button type="button" class="b" data-i="m"></button>':''}${via.length?'<button type="button" class="b" data-i="e">Profili eliminati</button>':''}</div>`;
- const modo=()=>{const m=c.querySelector('[data-i=m]'),e=c.querySelector('[data-i=e]');if(!m)mod=false;else m.textContent=mod?'Fine':'Modifica profili';if(e)e.hidden=!!m&&!mod;c.querySelector('h1').textContent=mod?'Quale profilo vuoi modificare?':'Chi sta guardando?';c.classList.toggle('mod',mod)};modo();
+async function scegli(mod=false){$('app').hidden=true;const c=$('chi');c.hidden=false;c.innerHTML='<p>Loading profiles…</p>';
+ let ps,via;try{[ps,via]=await Promise.all([rest('vod_profili?select=id,nome,razza,immagine&order=creato'),rest('rpc/vod_eliminati',{method:'POST',body:'{}'}).catch(()=>[])])}catch(e){c.innerHTML='<h1>Can’t reach your profiles</h1><p>Try again in a moment, or keep watching as a guest.</p><div class="riga"><button type="button" class="b main" data-a="riprova">Try again</button><button type="button" class="b" data-a="senza">Continue as guest</button></div>';c.onclick=e=>{const a=e.target.dataset.a;a==='riprova'?scegli():a==='senza'&&entra(LOCALE)};return}
+ c.innerHTML=`<h1></h1><div class="ps">${ps.map((p,i)=>`<button type="button" data-i="${i}">${av(chi(p))}<span>${esc(p.nome)}</span></button>`).join('')}<button type="button" data-i="n"><b class="piu" aria-hidden="true">+</b><span>Add profile</span></button></div><div class="riga">${ps.length?'<button type="button" class="b" data-i="m"></button>':''}${via.length?'<button type="button" class="b" data-i="e">Deleted profiles</button>':''}</div>`;
+ const modo=()=>{const m=c.querySelector('[data-i=m]'),e=c.querySelector('[data-i=e]');if(!m)mod=false;else m.textContent=mod?'Done':'Manage profiles';if(e)e.hidden=!!m&&!mod;c.querySelector('h1').textContent=mod?'Which profile do you want to edit?':'Who’s watching?';c.classList.toggle('mod',mod)};modo();
  c.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=b.dataset.i;if(i==='m'){mod=!mod;return modo()}i==='n'?nuovo(ps):i==='e'?eliminati(via):mod?modifica(ps[i],ps):entra(ps[i])}}
-const nomeUsato='Questo nome è già di un altro profilo: scegline uno diverso.',sparito='Questo profilo non c’è più: potrebbe essere stato eliminato da un altro dispositivo.';
+const nomeUsato='That name’s already taken. Pick a different one.',sparito='This profile no longer exists. It may have been deleted on another device.';
 function modifica(p,ps){const c=$('chi');c.onclick=null;c.classList.remove('mod');
- c.innerHTML=`<h1>Modifica ${esc(p.nome)}</h1><form id="nuovo"><label>Nome<input type="text" id="nome" maxlength="16" autocomplete="off" autocapitalize="none" required value="${esc(p.nome)}"></label><fieldset class="tm"><legend>Tema</legend>${['terran','zerg','protoss'].map(z=>`<label><input type="radio" name="z" value="${z}"${z===p.razza?' checked':''}>${cap(z)}</label>`).join('')}</fieldset>${griglia(chi(p))}<p id="err" role="alert"></p><div class="riga"><button class="b main">Salva</button><button type="button" class="b" id="ann">Annulla</button><button type="button" class="b" id="eli">Elimina profilo</button></div></form>`;
+ c.innerHTML=`<h1>Edit ${esc(p.nome)}</h1><form id="nuovo"><label>Name<input type="text" id="nome" maxlength="16" autocomplete="off" autocapitalize="none" required value="${esc(p.nome)}"></label><fieldset class="tm"><legend>Theme</legend>${['terran','zerg','protoss'].map(z=>`<label><input type="radio" name="z" value="${z}"${z===p.razza?' checked':''}>${cap(z)}</label>`).join('')}</fieldset>${griglia(chi(p))}<p id="err" role="alert"></p><div class="riga"><button class="b main">Save</button><button type="button" class="b" id="ann">Cancel</button><button type="button" class="b" id="eli">Delete profile</button></div></form>`;
  const prima=root.dataset.race;razza(p.razza);$('nuovo').querySelector('.tm').onchange=e=>razza(e.target.value);$('ann').onclick=()=>{razza(prima);scegli(true)};$('eli').onclick=()=>{razza(prima);elimina(p,ps)};
  $('nuovo').onsubmit=async e=>{e.preventDefault();const nome=$('nome').value.trim(),im=e.target.elements.im.value,er=x=>$('err').textContent=x,b=e.target.querySelector('.main');
-  if(!nome)return er('Scrivi un nome.');if(ps.some(x=>x.id!==p.id&&x.nome.toLowerCase()===nome.toLowerCase()))return er(nomeUsato);
+  if(!nome)return er('Enter a name.');if(ps.some(x=>x.id!==p.id&&x.nome.toLowerCase()===nome.toLowerCase()))return er(nomeUsato);
   const d={};if(nome!==p.nome)d.nome=nome;const z=e.target.elements.z.value;if(z!==p.razza)d.razza=z;if(im!==chi(p)||d.razza)d.immagine=im;if(!Object.keys(d).length)return scegli();
   b.disabled=true;try{const q=await rest('vod_profili?select=id&id=eq.'+p.id,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(d)});if(q.length)return scegli();er(sparito)}
-  catch(x){er(x.stato===409?nomeUsato:'Non riesco a salvare. Riprova tra poco.')}b.disabled=false}}
+  catch(x){er(x.stato===409?nomeUsato:'Couldn’t save your changes. Try again in a moment.')}b.disabled=false}}
 // L'eliminazione nasconde il profilo ma tiene i suoi segni: per 30 giorni si puo' ripristinare, poi il database lo toglie.
 // Due conferme: nella seconda i pulsanti sono scambiati, cosi' un doppio clic non elimina nulla.
-function elimina(p,ps,sicuro=false){const c=$('chi'),si=`<button type="button" class="b${sicuro?' main':''}" id="si">${sicuro?'Sì, elimina':'Elimina profilo'}</button>`,no='<button type="button" class="b" id="ann">Annulla</button>';
- c.innerHTML=`<h1>${sicuro?`Vuoi davvero eliminare ${esc(p.nome)}?`:`Eliminare ${esc(p.nome)}?`}</h1><div id="nuovo"><p>${sicuro?'Dopo 30 giorni non si potrà più recuperare.':'Il profilo sparisce da tutti i dispositivi, con le partite viste e i punti dei video. Puoi ripristinarlo entro 30 giorni, da “Modifica profili”.'}</p><p id="err" role="alert"></p><div class="riga">${sicuro?no+si:si+no}</div></div>`;
+function elimina(p,ps,sicuro=false){const c=$('chi'),si=`<button type="button" class="b${sicuro?' main':''}" id="si">${sicuro?'Yes, delete it':'Delete profile'}</button>`,no='<button type="button" class="b" id="ann">Cancel</button>';
+ c.innerHTML=`<h1>${sicuro?`Are you sure you want to delete ${esc(p.nome)}?`:`Delete ${esc(p.nome)}?`}</h1><div id="nuovo"><p>${sicuro?'After 30 days, there’s no getting it back.':'This removes the profile from every device, along with its watch history and video positions. You can restore it within 30 days from “Manage profiles”.'}</p><p id="err" role="alert"></p><div class="riga">${sicuro?no+si:si+no}</div></div>`;
  $('ann').focus();$('ann').onclick=()=>modifica(p,ps);
  $('si').onclick=async()=>{if(!sicuro)return elimina(p,ps,true);const er=x=>$('err').textContent=x,b=$('si');
-  b.disabled=true;try{if(await rest('rpc/vod_elimina',{method:'POST',body:JSON.stringify({p_id:p.id,p_nome:p.nome})})){if(io?.id===p.id)io=null;return scegli()}er('Il profilo è cambiato nel frattempo: torna indietro e riprova.')}
-  catch(x){er('Non riesco a eliminare il profilo. Riprova tra poco.')}b.disabled=false}}
+  b.disabled=true;try{if(await rest('rpc/vod_elimina',{method:'POST',body:JSON.stringify({p_id:p.id,p_nome:p.nome})})){if(io?.id===p.id)io=null;return scegli()}er('This profile was changed in the meantime. Go back and try again.')}
+  catch(x){er('Couldn’t delete the profile. Try again in a moment.')}b.disabled=false}}
 function eliminati(via){const c=$('chi');c.classList.remove('mod');
- c.innerHTML=`<h1>Profili eliminati</h1><ul class="via">${via.map((p,i)=>`<li>${av(chi(p))}<span><b>${esc(p.nome)}</b>Recuperabile fino al ${new Date(Date.parse(p.eliminato)+2592e6).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}</span><button type="button" class="b" data-i="${i}" aria-label="Ripristina ${esc(p.nome)}">Ripristina</button></li>`).join('')}</ul><p id="err" role="alert"></p><button type="button" class="b" data-i="x">Indietro</button>`;
+ c.innerHTML=`<h1>Deleted profiles</h1><ul class="via">${via.map((p,i)=>`<li>${av(chi(p))}<span><b>${esc(p.nome)}</b>Can be restored until ${new Date(Date.parse(p.eliminato)+2592e6).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</span><button type="button" class="b" data-i="${i}" aria-label="Restore ${esc(p.nome)}">Restore</button></li>`).join('')}</ul><p id="err" role="alert"></p><button type="button" class="b" data-i="x">Back</button>`;
  c.onclick=async e=>{const b=e.target.closest('[data-i]');if(!b)return;if(b.dataset.i==='x')return scegli(true);b.disabled=true;
-  try{if(await rest('rpc/vod_ripristina',{method:'POST',body:JSON.stringify({p_id:via[b.dataset.i].id})}))return scegli();$('err').textContent='Questo profilo non è più recuperabile, oppure è già stato ripristinato.'}
-  catch(x){b.disabled=false;$('err').textContent=x.stato===409?'Un altro profilo usa già questo nome: cambia prima quello, poi ripristina.':'Non riesco a ripristinare il profilo. Riprova tra poco.'}}}
+  try{if(await rest('rpc/vod_ripristina',{method:'POST',body:JSON.stringify({p_id:via[b.dataset.i].id})}))return scegli();$('err').textContent='This profile can no longer be restored, or it already has been.'}
+  catch(x){b.disabled=false;$('err').textContent=x.stato===409?'Another profile is using this name. Rename that one first, then restore this one.':'Couldn’t restore the profile. Try again in a moment.'}}}
 function nuovo(ps){const c=$('chi');c.onclick=null;c.classList.remove('mod');
- c.innerHTML=`<h1>Nuovo profilo</h1><form id="nuovo"><label>Nome<input type="text" id="nome" maxlength="16" autocomplete="off" autocapitalize="none" required></label><fieldset><legend>Razza</legend>${['terran','zerg','protoss'].map(z=>`<label><input type="radio" name="z" value="${z}"${z==='protoss'?' checked':''}>${cap(z)}</label>`).join('')}</fieldset>${griglia('protoss')}<p id="err" role="alert"></p><div class="riga"><button class="b main">Crea profilo</button><button type="button" class="b" id="ann">Annulla</button></div></form>`;
+ c.innerHTML=`<h1>Add a profile</h1><form id="nuovo"><label>Name<input type="text" id="nome" maxlength="16" autocomplete="off" autocapitalize="none" required></label><fieldset><legend>Race</legend>${['terran','zerg','protoss'].map(z=>`<label><input type="radio" name="z" value="${z}"${z==='protoss'?' checked':''}>${cap(z)}</label>`).join('')}</fieldset>${griglia('protoss')}<p id="err" role="alert"></p><div class="riga"><button class="b main">Create profile</button><button type="button" class="b" id="ann">Cancel</button></div></form>`;
  $('nome').focus();$('ann').onclick=()=>scegli();
  $('nuovo').onsubmit=async e=>{e.preventDefault();const nome=$('nome').value.trim(),z=e.target.elements.z.value,er=x=>$('err').textContent=x,b=e.submitter||e.target.querySelector('.main');
-  if(!nome)return er('Scrivi un nome.');if(ps.some(p=>p.nome.toLowerCase()===nome.toLowerCase()))return er('Questo profilo esiste già: torna indietro e sceglilo.');
+  if(!nome)return er('Enter a name.');if(ps.some(p=>p.nome.toLowerCase()===nome.toLowerCase()))return er('That profile already exists. Go back and select it.');
   b.disabled=true;try{const[p]=await rest('vod_profili?select=id,nome,razza,immagine',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({nome,razza:z,immagine:e.target.elements.im.value})});entra(p)}
-  catch(x){b.disabled=false;er(x.stato===409?'Questo profilo esiste già: torna indietro e sceglilo.':'Non riesco a creare il profilo. Riprova tra poco.')}}}
+  catch(x){b.disabled=false;er(x.stato===409?'That profile already exists. Go back and select it.':'Couldn’t create the profile. Try again in a moment.')}}}
 
 const LV={S:4,A:3,B:2,C:1};
-const prestige=t=>{const n=LV[t.livello]||0,x=[t.tipo,n?'Livello '+t.livello:'',t.premio?'Montepremi '+t.premio:''].filter(Boolean).map(esc).join(' · ');return x?`<span class="pr">${n?`<span class="pips" aria-hidden="true">${[1,2,3,4].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`:''}${x}</span>`:''};
+const prestige=t=>{const n=LV[t.livello]||0,x=[t.tipo,n?t.livello+'-Tier':'',t.premio?'Prize pool '+t.premio:''].filter(Boolean).map(esc).join(' · ');return x?`<span class="pr">${n?`<span class="pips" aria-hidden="true">${[1,2,3,4].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`:''}${x}</span>`:''};
 // Quanto si e' visto dall'inizio della partita. Mai la durata: direbbe quanto manca.
-const durata=n=>{const h=n/3600|0,m=n%3600/60|0;return [h&&h+' h',(m||!h)&&m+' min'].filter(Boolean).join(' ')};
-const visto=(t,m,u)=>{const x=seen[t]?.[m],d=dove(u);if(!x||!d)return'';if(x.fine)return'Visto fino alla fine';return x.s-d.s>=60?'Visti '+durata(x.s-d.s):''};
+const durata=n=>{const h=n/3600|0,m=n%3600/60|0;return [h&&h+'h',(m||!h)&&m+(h?'m':' min')].filter(Boolean).join(' ')};
+const visto=(t,m,u)=>{const x=seen[t]?.[m],d=dove(u);if(!x||!d)return'';if(x.fine)return'Finished';return x.s-d.s>=60?'Watched '+durata(x.s-d.s):''};
 // Cast alternativi (campo "alt" della partita): la spunta e' una sola per partita, il punto del video e' di ogni cast (chiave _a+partita_+cast).
 const chA=(m,c)=>'_a'+m.id+'_'+c.toLowerCase().replace(/[^a-z0-9]/g,'');
 const sorg=m=>[{k:m.id,url:m.url},...(m.alt||[]).map(x=>({k:chA(m,x.cast),url:x.url,cast:x.cast}))];
 // L'ultimo video lasciato a meta' per questa partita, anche se di un altro cast.
 const lasciato=(t,m)=>is(t,m.id)?sorg(m).filter(x=>seen[t][x.k]?.v).sort((a,b)=>seen[t][b.k].t-seen[t][a.k].t).map(x=>({...x,o:seen[t][x.k].t}))[0]:null;
-const sospeso=(t,m)=>{const x=lasciato(t,m);return x&&/^Visti /.test(visto(t,x.k,x.url))?x:null};
-const tasto=(t,m,u)=>!dove(u)?'Apri':/^Visti /.test(visto(t,m,u))?'Riprendi':'Guarda';
-const dettagli=t=>{const x=[t.luogo&&`<span><i>Luogo</i> ${esc(t.luogo)}</span>`,t.cast&&`<span><i>Cast</i> ${esc(t.cast)}</span>`].filter(Boolean).join('');return x&&`<div class="det">${x}</div>`};
-// Tornei divisi in fasi: ogni giornata ha "parte" (Qualificazioni, Gruppi, Playoff) e si vede una fase per volta. Senza quel campo resta l'elenco intero.
+const sospeso=(t,m)=>{const x=lasciato(t,m);return x&&/^Watched /.test(visto(t,x.k,x.url))?x:null};
+const tasto=(t,m,u)=>!dove(u)?'Open':/^Watched /.test(visto(t,m,u))?'Resume':'Watch';
+const dettagli=t=>{const x=[t.luogo&&`<span><i>Location</i> ${esc(t.luogo)}</span>`,t.cast&&`<span><i>Cast by</i> ${esc(t.cast)}</span>`].filter(Boolean).join('');return x&&`<div class="det">${x}</div>`};
+// Tornei divisi in fasi: ogni giornata ha "parte" (Qualifiers, Groups, Playoffs) e si vede una fase per volta. Senza quel campo resta l'elenco intero.
 // La trasmissione intera, quando ci sono anche le partite divise, e' un link accanto alla data: non e' una partita da vedere in fila.
-const intG=g=>{const x=g.partite.filter(m=>!m.chi&&/^Trasmissione intera/.test(m.info));return x.length===1&&g.partite.filter(m=>m.chi).length>1?x[0]:null},soloP=g=>{const x=intG(g);return x?g.partite.filter(m=>m!==x):g.partite};
-const fasi=t=>t.ladder?[]:[...new Set([...t.giorni.map(g=>g.parte).filter(Boolean),...(t.bracket&&t.giorni.some(g=>g.parte)?['Playoff']:[])])];
+const intG=g=>{const x=g.partite.filter(m=>!m.chi&&/^Full broadcast/.test(m.info));return x.length===1&&g.partite.filter(m=>m.chi).length>1?x[0]:null},soloP=g=>{const x=intG(g);return x?g.partite.filter(m=>m!==x):g.partite};
+const fasi=t=>t.ladder?[]:[...new Set([...t.giorni.map(g=>g.parte).filter(Boolean),...(t.bracket&&t.giorni.some(g=>g.parte)?['Playoffs']:[])])];
 // Il bracket compare solo quando almeno una sua partita ha un video.
 const conVideo=t=>!!t.bracket&&(!fasi(t).length||tutteB(t).some(x=>x.m));
 // ora = fase mostrata. Finche' non si tocca nulla segue la partita da vedere; poi cambia solo se lo chiede chi guarda.
 let ora=0,mia=false;
 const mostraG=i=>{ora=i;box.querySelectorAll('.parte').forEach((x,j)=>x.classList.toggle('su-ora',j===i));box.querySelectorAll('.fasi button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
-const inFasi=(t,E)=>{const F=fasi(t);return`<div class="lungo"><nav class="fasi" aria-label="Fasi del torneo">${F.map((f,i)=>`<button type="button" data-fase="${i}" aria-pressed="false"><b>${esc(f)}</b><span class="st"></span></button>`).join('')}</nav>${F.map(f=>{const s=E.filter((x,i)=>t.giorni[i].parte===f).join('');
- return`<div class="parte">${f==='Playoff'&&conVideo(t)?sopra(t):''}${s?`<div class="griglia">${s}</div>`:'<p class="attesa-v">Non ci sono ancora video dei playoff. Il bracket comparirà qui insieme alle prime partite.</p>'}</div>`}).join('')}</div>`};
-const segnaG=(t,next)=>{const F=fasi(t);if(!F.length)return;const n=F.indexOf(t.giorni.find(g=>g.partite.includes(next))?.parte);box.querySelectorAll('.fasi button').forEach((b,i)=>{const p=t.giorni.filter(g=>g.parte===F[i]).flatMap(soloP),v=p.filter(m=>is(t.id,m.id)).length;b.querySelector('.st').textContent=!v?'':v===p.length?'Tutte viste':v===1?'1 vista':v+' viste'});mostraG(mia||n<0?ora:n)};
+const inFasi=(t,E)=>{const F=fasi(t);return`<div class="lungo"><nav class="fasi" aria-label="Tournament stages">${F.map((f,i)=>`<button type="button" data-fase="${i}" aria-pressed="false"><b>${esc(f)}</b><span class="st"></span></button>`).join('')}</nav>${F.map(f=>{const s=E.filter((x,i)=>t.giorni[i].parte===f).join('');
+ return`<div class="parte">${f==='Playoffs'&&conVideo(t)?sopra(t):''}${s?`<div class="griglia">${s}</div>`:'<p class="attesa-v">No playoff videos yet. The bracket will show up here along with the first matches.</p>'}</div>`}).join('')}</div>`};
+const segnaG=(t,next)=>{const F=fasi(t);if(!F.length)return;const n=F.indexOf(t.giorni.find(g=>g.partite.includes(next))?.parte);box.querySelectorAll('.fasi button').forEach((b,i)=>{const p=t.giorni.filter(g=>g.parte===F[i]).flatMap(soloP),v=p.filter(m=>is(t.id,m.id)).length;b.querySelector('.st').textContent=!v?'':v===p.length?'All watched':v+' watched'});mostraG(mia||n<0?ora:n)};
 box.addEventListener('click',e=>{const b=e.target.closest('[data-fase]');if(e.target.closest('.lungo'))mia=true;if(b){riquadro();mostraG(+b.dataset.fase)}});
 const count=t=>{const p=t.giorni.flatMap(soloP);return[p.filter(m=>is(t.id,m.id)).length,p.length]};
 const ext='target="_blank" rel="noopener noreferrer"';
 // "Riprendi" in cima: l'ultima partita lasciata a meta' in tutti i tornei.
-const carta=(c,sotto)=>`<a class="t cont" href="#${esc(c.t.id)}" data-riprendi="${esc(c.m.id)}" data-k="${esc(c.x.k)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><h2>Riprendi: ${esc(c.m.fase)}</h2><span class="n">${visto(c.t.id,c.x.k,c.x.url)}</span><span>${esc(sotto)}${c.x.cast?' · Cast: '+esc(c.x.cast):''}</span></a>`;
+const carta=(c,sotto)=>`<a class="t cont" href="#${esc(c.t.id)}" data-riprendi="${esc(c.m.id)}" data-k="${esc(c.x.k)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><h2>Resume: ${esc(c.m.fase)}</h2><span class="n">${visto(c.t.id,c.x.k,c.x.url)}</span><span>${esc(sotto)}${c.x.cast?' · Cast by '+esc(c.x.cast):''}</span></a>`;
 // Dentro un torneo: l'ultimo video guardato li', se e' rimasto a meta'. Le spunte messe a mano e i video aperti per meno di un minuto non contano.
 const daRipr=t=>{const c=t.giorni.flatMap(g=>g.partite.map(m=>({t,g,m,x:lasciato(t.id,m)}))).filter(y=>y.x&&visto(t.id,y.x.k,y.x.url)).sort((a,b)=>b.x.o-a.x.o)[0];return c&&sospeso(t.id,c.m)?c:null};
 const ripresa=()=>{const c=list.flatMap(t=>t.giorni.flatMap(g=>g.partite).map(m=>({t,m,x:sospeso(t.id,m)})).filter(y=>y.x)).sort((a,b)=>b.x.o-a.x.o)[0];
  return c?carta(c,c.t.nome):''};
 function home(){
  let y='';const n0=new Date(),now=[n0.getFullYear(),String(n0.getMonth()+1).padStart(2,'0'),String(n0.getDate()).padStart(2,'0')].join('-');
- box.innerHTML=ripresa()+[...list].sort((a,b)=>b.fine.localeCompare(a.fine)).map(t=>{const[n,k]=count(t),yy=t.fine>=now?'In corso':cap(day(t.fine,{month:'long',year:'numeric'})),h=yy!==y?`<h2 class="year">${esc(y=yy)}</h2>`:'';
- return h+`<a class="t${t.livello==='S'?' top-s':''}" href="#${esc(t.id)}"><h2>${esc(t.nome)}</h2><span class="n">${n} di ${k} viste</span><span>${esc(range(t))}</span>${dettagli(t)}${prestige(t)}<div class="bar"><i style="width:${k?n/k*100:0}%"></i></div></a>`}).join('')||'<p class="note" style="padding-block:28px">Ancora nessun torneo.</p>';
+ box.innerHTML=ripresa()+[...list].sort((a,b)=>b.fine.localeCompare(a.fine)).map(t=>{const[n,k]=count(t),yy=t.fine>=now?'Ongoing':cap(day(t.fine,{month:'long',year:'numeric'})),h=yy!==y?`<h2 class="year">${esc(y=yy)}</h2>`:'';
+ return h+`<a class="t${t.livello==='S'?' top-s':''}" href="#${esc(t.id)}"><h2>${esc(t.nome)}</h2><span class="n">${n} of ${k} watched</span><span>${esc(range(t))}</span>${dettagli(t)}${prestige(t)}<div class="bar"><i style="width:${k?n/k*100:0}%"></i></div></a>`}).join('')||'<p class="note" style="padding-block:28px">No tournaments yet.</p>';
 }
 const intera=(g,i)=>'_c'+(g.c??i);
 // Dove sta il video: simbolo di Twitch o YouTube.
 const DV={Twitch:'M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z',YouTube:'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'},sito=u=>{const d=dove(u);return d?d.y?'YouTube':'Twitch':''},logo=u=>sito(u)?`<svg class="dv" viewBox="0 0 24 24" aria-hidden="true"><path d="${DV[sito(u)]}"/></svg>`:'';
 const OC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-// "Al meglio di 5 · Twitch" diventa Bo5; le altre indicazioni restano scritte, senza la piattaforma.
-const formato=m=>{const n=/^Al meglio di (\d+)/.exec(m.info)?.[1],x=m.info.split(' · ').filter(y=>!/^(Twitch|YouTube)$/.test(y)).join(' · ');return{bo:n?`<span class="bo" title="Al meglio di ${n}">Bo${n}</span>`:'<span class="bo"></span>',x:n?'':x}};
-const riga=(t,m)=>{const f=formato(m),nota=[m.chi?f.x:'',m.cast?'Cast: '+m.cast:''].filter(Boolean).join(' · ');
- return`<li><label title="Segna come vista"><input type="checkbox" id="v-${esc(m.id)}" data-m="${esc(m.id)}" aria-label="Vista: ${esc(m.fase)}"></label><div class="fa"><b>${esc(m.fase)}</b>${nota?`<small>${esc(nota)}</small>`:''}${m.alt?.length?`<div class="alt"><span>Anche</span>${sorg(m).filter(x=>x.cast).map(x=>`<a href="${safe(x.url)}" ${ext} data-k="${esc(x.k)}" data-cast="${esc(x.cast)}" aria-label="Guarda con il cast di ${esc(x.cast)}: ${esc(m.fase)}">${logo(x.url)}<span>${esc(x.cast)}</span></a>`).join('')}</div>`:''}</div>${f.bo}${m.chi?`<button type="button" class="gi" data-c="${esc(m.chi)}" aria-expanded="false"><span class="cop">${OC}Mostra giocatori</span></button>`:`<span class="intera">${esc(f.x)}</span>`}<span class="prog"></span><a class="go" href="${safe(m.url)}" ${ext} title="${sito(m.url)&&`Su ${sito(m.url)}`}" aria-label="Guarda${sito(m.url)&&` su ${sito(m.url)}`}: ${esc(m.fase)}"></a></li>`};
+// "Best of 5 · Twitch" diventa Bo5; le altre indicazioni restano scritte, senza la piattaforma.
+const formato=m=>{const n=/^Best of (\d+)/.exec(m.info)?.[1],x=m.info.split(' · ').filter(y=>!/^(Twitch|YouTube)$/.test(y)).join(' · ');return{bo:n?`<span class="bo" title="Best of ${n}">Bo${n}</span>`:'<span class="bo"></span>',x:n?'':x}};
+const riga=(t,m)=>{const f=formato(m),nota=[m.chi?f.x:'',m.cast?'Cast by '+m.cast:''].filter(Boolean).join(' · ');
+ return`<li><label title="Mark as watched"><input type="checkbox" id="v-${esc(m.id)}" data-m="${esc(m.id)}" aria-label="Watched: ${esc(m.fase)}"></label><div class="fa"><b>${esc(m.fase)}</b>${nota?`<small>${esc(nota)}</small>`:''}${m.alt?.length?`<div class="alt"><span>Also cast by</span>${sorg(m).filter(x=>x.cast).map(x=>`<a href="${safe(x.url)}" ${ext} data-k="${esc(x.k)}" data-cast="${esc(x.cast)}" aria-label="Watch with ${esc(x.cast)} casting: ${esc(m.fase)}">${logo(x.url)}<span>${esc(x.cast)}</span></a>`).join('')}</div>`:''}</div>${f.bo}${m.chi?`<button type="button" class="gi" data-c="${esc(m.chi)}" aria-expanded="false"><span class="cop">${OC}Show players</span></button>`:`<span class="intera">${esc(f.x)}</span>`}<span class="prog"></span><a class="go" href="${safe(m.url)}" ${ext} title="${sito(m.url)&&`On ${sito(m.url)}`}" aria-label="Watch${sito(m.url)&&` on ${sito(m.url)}`}: ${esc(m.fase)}"></a></li>`};
 function one(t){ora=0;mia=false;
- const E=t.giorni.map((g,i)=>`<section><div class="gg"><h2>${esc(g.titolo)}</h2><p>${esc(cap(day(g.data,{weekday:'long',day:'numeric',month:'long'})))}${g.cast?`<br>Cast: ${esc(g.cast)}`:''}</p><div class="az">${g.coppie?.length?`<div class="nota"><button type="button" aria-expanded="false">Accoppiamenti iniziali</button><div class="cp" hidden>${g.coppie.map(x=>sfida(x,' – ','vs')).join('')}</div></div>`:''}${g.nota?`<div class="nota"><button type="button" aria-expanded="false">Note sui video</button><div hidden>${esc(g.nota)}</div></div>`:''}${g.completo?`<div><a class="tutto" data-m="${intera(g,i)}" href="${safe(g.completo.url)}" title="${esc(g.completo.testo)}" ${ext}>${logo(g.completo.url)}Giornata intera</a><span class="prog"></span></div>`:''}${intG(g)?`<div><a class="tutto" data-m="${esc(intG(g).id)}" href="${safe(intG(g).url)}" ${ext}>${logo(intG(g).url)}Trasmissione intera</a><span class="prog"></span></div>`:''}</div></div><ol>${soloP(g).map(m=>riga(t,m)).join('')}</ol></section>`);
+ const E=t.giorni.map((g,i)=>`<section><div class="gg"><h2>${esc(g.titolo)}</h2><p>${esc(cap(day(g.data,{weekday:'long',day:'numeric',month:'long'})))}${g.cast?`<br>Cast by ${esc(g.cast)}`:''}</p><div class="az">${g.coppie?.length?`<div class="nota"><button type="button" aria-expanded="false">Opening matchups</button><div class="cp" hidden>${g.coppie.map(x=>sfida(x,' – ','vs')).join('')}</div></div>`:''}${g.nota?`<div class="nota"><button type="button" aria-expanded="false">Video notes</button><div hidden>${esc(g.nota)}</div></div>`:''}${g.completo?`<div><a class="tutto" data-m="${intera(g,i)}" href="${safe(g.completo.url)}" title="${esc(g.completo.testo)}" ${ext}>${logo(g.completo.url)}Full day</a><span class="prog"></span></div>`:''}${intG(g)?`<div><a class="tutto" data-m="${esc(intG(g).id)}" href="${safe(intG(g).url)}" ${ext}>${logo(intG(g).url)}Full broadcast</a><span class="prog"></span></div>`:''}</div></div><ol>${soloP(g).map(m=>riga(t,m)).join('')}</ol></section>`);
  box.innerHTML='<div id="ripr"></div>'+(fasi(t).length?inFasi(t,E):sopra(t)+E.join(''));
  lettere(t);refresh();
 }
@@ -503,14 +504,14 @@ const CW=108,CG=12,CP=58,CH=50,CT=22;let telo=!matchMedia('(max-width:700px)').m
 // Chi ha vinto si segna solo se e' gia' rivelato: serve aver scoperto la casella dopo, dove arriva il vincente o il perdente. La finalissima non ne ha.
 const vinta=(t,x)=>{for(const y of tutteB(t))if(scoB(t,y)){const i=[y.a,y.b].findIndex(s=>(s.v||s.p)===x.k);if(i<0)continue;const q=names(y.chi).split(' vs ')[i],n=names(x.chi).split(' vs ');return n.indexOf(q)^([y.a,y.b][i].p?1:0)}return-1};
 const dentroC=(t,x)=>{const w=vinta(t,x);const L=k=>trovaB(t,k).l,su=scoB(t,x),n=x.chi?names(x.chi).split(' vs '):[],noti=!x.chi||x.a.n&&x.b.n&&vis(t),
- r=[x.a,x.b].map((s,i)=>`<span${w>=0&&(su||s.n&&vis(t))?w===i?' class="vince" title="Ha vinto"':' class="perde"':''}>${su?pl(n[i]):s.n?vis(t)?pl(names(s.n)):`<span class="da">${esc(s.da||'Partecipante')}</span>`:s.x?`<span class="da">${esc(s.da||(vis(t)?s.x:'Partecipante'))}</span>`:`<span class="da">${s.v?'Vincente':'Perdente'} ${L(s.v||s.p)}</span>`}</span>`).join('');
- return noti?`<div class="no">${r}</div>`:`<button type="button" class="no" data-k="${x.k}" aria-expanded="${!!su}" aria-label="Partita ${x.l}: ${su?'copri':'mostra'} i giocatori">${r}</button>`};
+ r=[x.a,x.b].map((s,i)=>`<span${w>=0&&(su||s.n&&vis(t))?w===i?' class="vince" title="Won"':' class="perde"':''}>${su?pl(n[i]):s.n?vis(t)?pl(names(s.n)):`<span class="da">${esc(s.da||'Participant')}</span>`:s.x?`<span class="da">${esc(s.da||(vis(t)?s.x:'Participant'))}</span>`:`<span class="da">${s.v?'Winner':'Loser'} of ${L(s.v||s.p)}</span>`}</span>`).join('');
+ return noti?`<div class="no">${r}</div>`:`<button type="button" class="no" data-k="${x.k}" aria-expanded="${!!su}" aria-label="Match ${x.l}: ${su?'hide':'show'} players">${r}</button>`};
 function parteC(t,p){const pos={},rg=righeB(p);let alto=0,fili='',h='';
  p.c.forEach((c,i)=>{const x=i*(CW+CG);h+=`<h4 style="left:${x}px">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const da=[m.a.v,m.b.v].filter(k=>k&&pos[k]),y=CT+rg[m.k]*CP;pos[m.k]={x,y};alto=Math.max(alto,y+CH);
   da.forEach(k=>{const o=pos[k];fili+=`<path d="M${o.x+CW} ${o.y+CH/2}H${x-CG/2}V${y+CH/2}H${x}"/>`});
-  h+=`<div class="cx" data-x="${m.k}"${m.m?` data-m="${esc(m.m)}"`:` title="${m.chi?'Senza video':'Da giocare'}"`} style="left:${x}px;top:${y}px">${m.m?`<button type="button" class="le" title="Vai al video" aria-label="Vai alla riga della partita ${m.l}">${m.l}</button>`:`<span class="le">${m.l}</span>`}<div class="in-c" style="display:grid">${dentroC(t,m)}</div></div>`})});
+  h+=`<div class="cx" data-x="${m.k}"${m.m?` data-m="${esc(m.m)}"`:` title="${m.chi?'No video':'Not played yet'}"`} style="left:${x}px;top:${y}px">${m.m?`<button type="button" class="le" title="Go to video" aria-label="Go to match ${m.l} in the list">${m.l}</button>`:`<span class="le">${m.l}</span>`}<div class="in-c" style="display:grid">${dentroC(t,m)}</div></div>`})});
  const w=p.c.length*(CW+CG)-CG;return`<div class="cp1">${p.t?`<h3>${esc(p.t)}</h3>`:''}<div class="cs"><div class="ck" style="width:${w}px;height:${alto}px"><svg width="${w}" height="${alto}" aria-hidden="true">${fili}</svg>${h}</div></div></div>`}
-const testaC=t=>{const c=t.bracket.coperto;return`<div class="bh">${c?`<button type="button" class="b" data-e="1">${vis(t)?'Copri':'Mostra'} i partecipanti</button>`:''}<p>${c&&!vis(t)?esc(c):!tutteB(t).some(x=>x.chi)?'Le partite del bracket sono ancora da giocare.':'Premi una casella per scoprire i nomi, la lettera per andare al video.'}</p></div>`};
+const testaC=t=>{const c=t.bracket.coperto;return`<div class="bh">${c?`<button type="button" class="b" data-e="1">${vis(t)?'Hide':'Show'} participants</button>`:''}<p>${c&&!vis(t)?esc(c):!tutteB(t).some(x=>x.chi)?'None of the bracket matches have been played yet.':'Select a match to reveal the names, or its letter to jump to the video.'}</p></div>`};
 // Collegamenti tra i due bracket (chi perde scende, chi vince risale): dipendono solo dallo schema, mai dai risultati.
 const doppio=t=>t.bracket.parti.length===2&&tutteB(t).some(x=>x.a.p||x.b.p);
 const arrivi=t=>tutteB(t).flatMap(x=>[x.a,x.b].map((s,i)=>({da:s.v||s.p,a:x.k,i,giu:!!s.p})).filter(l=>l.da));
@@ -528,7 +529,7 @@ function insieme(t){const col=colonne(t),pos={},parte={},su=[],giro=CW+PG;let h=
  t.bracket.parti.forEach((p,i)=>{if(i)base+=FA;su[i]=base;h+=`<h3 style="top:${base}px">${esc(p.t.replace(/ bracket$/i,''))}</h3>`;const y0=base+28,rg=righeB(p);let fine=y0;
   p.c.forEach(c=>{h+=`<h4 style="left:${X(c.p[0].k)}px;top:${y0}px">${esc(c.t)}</h4>`;c.p.forEach((m,j)=>{const d=[m.a.v,m.b.v].filter(k=>k&&parte[k]===i),y=y0+CT+rg[m.k]*CP;pos[m.k]=y;parte[m.k]=i;fine=Math.max(fine,y+CH);
    d.forEach(k=>{fili+=`<path d="M${X(k)+CW} ${pos[k]+CH/2}H${X(m.k)-PG/2}V${y+CH/2}H${X(m.k)}"/>`});
-   h+=`<div class="cx" data-x="${m.k}"${m.m?` data-m="${esc(m.m)}"`:` title="${m.chi?'Senza video':'Da giocare'}"`} style="left:${X(m.k)}px;top:${y}px">${m.m?`<button type="button" class="le" title="Vai al video" aria-label="Vai alla riga della partita ${m.l}">${m.l}</button>`:`<span class="le">${m.l}</span>`}<div class="in-c" style="display:grid">${dentroC(t,m)}</div></div>`})});base=fine});
+   h+=`<div class="cx" data-x="${m.k}"${m.m?` data-m="${esc(m.m)}"`:` title="${m.chi?'No video':'Not played yet'}"`} style="left:${X(m.k)}px;top:${y}px">${m.m?`<button type="button" class="le" title="Go to video" aria-label="Go to match ${m.l} in the list">${m.l}</button>`:`<span class="le">${m.l}</span>`}<div class="in-c" style="display:grid">${dentroC(t,m)}</div></div>`})});base=fine});
  const F={};cambi(t).forEach(l=>{const f=F[+l.giu+'-'+col[l.da]+'-'+col[l.a]]??={giu:l.giu,da:new Set,a:new Set};f.da.add(l.da);f.a.add(l.a)});
  // Frecce sul lato destro delle caselle, dove i nomi dei turni non arrivano. Se da una casella si risale, chi scende le entra da sinistra, nel suo posto.
  const DX=CW-10,punta=(x,y,c,g)=>`<path class="pt ${c}" transform="translate(${x} ${y}) rotate(${g})" d="M-5.5 -8L0 0L5.5 -8z"/>`,risale=new Set(cambi(t).filter(l=>!l.giu).map(l=>l.da));
@@ -541,7 +542,7 @@ function insieme(t){const col=colonne(t),pos={},parte={},su=[],giro=CW+PG;let h=
  return`<div class="cs"><div class="ck ins lega" style="width:${w}px;height:${base}px"><svg width="${w}" height="${base}" aria-hidden="true">${fili}</svg>${h}</div></div>`}
 const sopra=t=>t.bracket?`<details class="cb"${telo?' open':''}><summary>Bracket</summary>${testaC(t)}${doppio(t)?insieme(t):`<div class="cc">${t.bracket.parti.map(p=>parteC(t,p)).join('')}</div>`}</details>`:'';
 const rigaDi=m=>[...box.querySelectorAll('li input')].find(i=>i.dataset.m===m)?.closest('li');
-const lettere=t=>{if(conVideo(t))tutteB(t).filter(x=>x.m).forEach(x=>rigaDi(x.m)?.querySelector('.fa b').insertAdjacentHTML('afterbegin',`<button type="button" class="lt" data-x="${x.k}" title="Vedi nel bracket" aria-label="Vedi la partita ${x.l} nel bracket">${x.l}</button>`))};
+const lettere=t=>{if(conVideo(t))tutteB(t).filter(x=>x.m).forEach(x=>rigaDi(x.m)?.querySelector('.fa b').insertAdjacentHTML('afterbegin',`<button type="button" class="lt" data-x="${x.k}" title="Show in bracket" aria-label="Show match ${x.l} in the bracket">${x.l}</button>`))};
 // Riscrive solo cio' che e' cambiato, per non togliere il fuoco alla casella premuta.
 const metteC=(e,h)=>{if(e.ultimo!==h){e.innerHTML=h;e.ultimo=h}};
 const disegnaC=t=>{const h=box.querySelector('.bh'),n=testaC(t);if(h.ultimo!==n){h.outerHTML=n;box.querySelector('.bh').ultimo=n}tutteB(t).forEach(x=>metteC(box.querySelector(`.cx[data-x="${x.k}"] .in-c`),dentroC(t,x)))};
@@ -557,7 +558,7 @@ box.addEventListener('click',e=>{const t=cur();if(!t?.bracket)return;
  if(!e.target.closest('button.no'))return;const xk=trovaB(t,k),on=!scoB(t,xk),q=on?nonViste(t,k).length:0;
  const fai=()=>{ricorda(t,kB(xk),on);box.querySelector(`.cx[data-x="${k}"] button.no`)?.focus({preventScroll:true})};
  if(!q)return fai();
- const r=c.getBoundingClientRect(),d=document.createElement('div');d.id='avv';d.innerHTML=`Anticipa ${q===1?'una partita che non hai visto':q+' partite che non hai visto'}.<button type="button">Mostra lo stesso</button>`;document.body.append(d);
+ const r=c.getBoundingClientRect(),d=document.createElement('div');d.id='avv';d.innerHTML=`This gives away ${q===1?'a match':q+' matches'} you haven’t watched.<button type="button">Show anyway</button>`;document.body.append(d);
  d.style.left=Math.max(8,Math.min(r.left,innerWidth-228))+'px';d.style.top=(r.bottom+d.offsetHeight+90>innerHeight?r.top-d.offsetHeight-6:r.bottom+6)+'px';d.querySelector('button').focus({preventScroll:true});d.querySelector('button').onclick=()=>{via();fai()}});
 box.addEventListener('toggle',e=>{if(e.target.matches('.cb'))telo=e.target.open},true);
 // Passando su una riga si accende la sua casella, e viceversa; in giallo le partite da cui arrivano i giocatori.
@@ -568,22 +569,22 @@ const LADDER={id:'ladder',ladder:true,nome:'Ladder',giorni:[]};
 const caricaL=j=>{LADDER.giorni=j.map(x=>({titolo:'Ladder',g:x.g,canale:x.canale,partite:x.v.map(([k,data,s,cosa])=>({id:k,data,s,cosa,info:'',fase:x.g+', '+day(data,{day:'numeric',month:'long'}),url:k[0]==='y'?'https://www.youtube.com/watch?v='+k.slice(3):'https://www.twitch.tv/videos/'+k.slice(3)}))}))};
 const quando=d=>cap(day(d,{weekday:'short',day:'numeric',month:'long',...(d.slice(0,4)===String(new Date().getFullYear())?{}:{year:'numeric'})}));
 const trovaL=m=>LADDER.giorni.flatMap(g=>g.partite).find(x=>x.id===m);
-const rigaL=(m,i)=>`<li${i<5?'':' class="extra"'}><label title="Segna come visto"><input type="checkbox" data-m="${esc(m.id)}" aria-label="Visto: ${esc(m.fase)}"></label><div class="fa"><b>${esc(quando(m.data))}</b>${m.cosa?`<small>${esc(m.cosa)}</small>`:''}</div><span class="du">${durata(m.s)}</span><span class="prog"></span><a class="go" href="${safe(m.url)}" ${ext} title="Su ${sito(m.url)}" aria-label="Guarda su ${sito(m.url)}: ${esc(m.fase)}"></a></li>`;
+const rigaL=(m,i)=>`<li${i<5?'':' class="extra"'}><label title="Mark as watched"><input type="checkbox" data-m="${esc(m.id)}" aria-label="Watched: ${esc(m.fase)}"></label><div class="fa"><b>${esc(quando(m.data))}</b>${m.cosa?`<small>${esc(m.cosa)}</small>`:''}</div><span class="du">${durata(m.s)}</span><span class="prog"></span><a class="go" href="${safe(m.url)}" ${ext} title="On ${sito(m.url)}" aria-label="Watch on ${sito(m.url)}: ${esc(m.fase)}"></a></li>`;
 // Si vedono gli ultimi 5 stream; gli altri si aprono sotto, senza spostare quelli gia' visibili.
-const aperti=new Set(),allunga=i=>{const x=$('g-'+i),su=aperti.has(i),b=x.querySelector('.altri');x.classList.toggle('tutti',su);b.setAttribute('aria-expanded',su);b.textContent=su?'Mostra solo gli ultimi 5':`Mostra altri ${LADDER.giorni[i].partite.length-5}`};
+const aperti=new Set(),allunga=i=>{const x=$('g-'+i),su=aperti.has(i),b=x.querySelector('.altri');x.classList.toggle('tutti',su);b.setAttribute('aria-expanded',su);b.textContent=su?'Show only the latest 5':`Show ${LADDER.giorni[i].partite.length-5} more`};
 const scopriL=li=>{const s=li?.closest('.parte');if(s){mia=true;mostraG([...box.querySelectorAll('.parte')].indexOf(s))}const x=li?.matches('.extra')&&li.closest('section');if(x){aperti.add(+x.id.slice(2));allunga(+x.id.slice(2))}};
 // Filtro per razza: resta scelto anche tornando ai tornei.
-let filtro='';const ZN=[['','Tutte'],['T','Terran'],['Z','Zerg'],['P','Protoss']];
+let filtro='';const ZN=[['','All'],['T','Terran'],['Z','Zerg'],['P','Protoss']];
 const filtra=()=>{box.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===filtro));LADDER.giorni.forEach((g,i)=>{const no=!!filtro&&gio[g.g]?.[0]!==filtro;$('g-'+i).hidden=no;box.querySelector(`[data-g="${i}"]`).hidden=no});box.querySelector('section.primo')?.classList.remove('primo');box.querySelector('section:not([hidden])')?.classList.add('primo')};
 const simbolo=z=>`<img style="--sg:url(sagoma-${RZ[z][0].toLowerCase()}.svg)" src="${BZ+RZ[z][1]}" alt="" width="26" height="26" referrerpolicy="no-referrer" onerror="this.remove()">`;
 function ladder(t){
- box.innerHTML=`<div id="ripr"></div><div class="fz" role="group" aria-label="Filtra per razza">${ZN.map(([z,n])=>`<button type="button" data-z="${z}">${z?simbolo(z):''}${n}</button>`).join('')}</div><nav class="chi" aria-label="Giocatori">${t.giorni.map((g,i)=>`<button type="button" class="b" data-g="${i}">${pl(g.g)}</button>`).join('')}</nav>`+t.giorni.map((g,i)=>`<section id="g-${i}"><div class="gg"><h2>${pl(g.g)}</h2><p>${esc(g.canale)}</p></div><ol>${g.partite.map(rigaL).join('')}</ol>${g.partite.length>5?`<button type="button" class="altri" data-altri="${i}"></button>`:''}</section>`).join('');t.giorni.forEach((g,i)=>g.partite.length>5&&allunga(i));filtra();refresh()}
+ box.innerHTML=`<div id="ripr"></div><div class="fz" role="group" aria-label="Filter by race">${ZN.map(([z,n])=>`<button type="button" data-z="${z}">${z?simbolo(z):''}${n}</button>`).join('')}</div><nav class="chi" aria-label="Players">${t.giorni.map((g,i)=>`<button type="button" class="b" data-g="${i}">${pl(g.g)}</button>`).join('')}</nav>`+t.giorni.map((g,i)=>`<section id="g-${i}"><div class="gg"><h2>${pl(g.g)}</h2><p>${esc(g.canale)}</p></div><ol>${g.partite.map(rigaL).join('')}</ol>${g.partite.length>5?`<button type="button" class="altri" data-altri="${i}"></button>`:''}</section>`).join('');t.giorni.forEach((g,i)=>g.partite.length>5&&allunga(i));filtra();refresh()}
 box.addEventListener('click',e=>{const al=e.target.closest('[data-altri]');if(al){const i=+al.dataset.altri;aperti.has(i)?aperti.delete(i):aperti.add(i);return allunga(i)}const f=e.target.closest('[data-z]');if(f){filtro=f.dataset.z;return filtra()}const b=e.target.closest('[data-g]');if(!b)return;const x=$('g-'+b.dataset.g);x.scrollIntoView({behavior:liscio()});lampeggia(x);x.querySelector('.go').focus({preventScroll:true})});
 const cur=()=>{const h=location.hash.slice(1);if(h==='ladder')return LADDER;return list.find(t=>t.id===h||t.ex?.includes(h))};
 function show(top){
  const t=cur(),L=!!t?.ladder;$('sez').hidden=!!t&&!L;$('sez').querySelectorAll('a').forEach((a,i)=>i==L?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('app').classList.toggle('ladder',L);$('back').hidden=!t||L;if(!t||L)$('su').hidden=true;$('su-t').textContent=t?t.nome:'';$('app').classList.toggle('torneo',!!t&&!L);$('fatti').innerHTML=t&&!L?dettagli(t)+prestige(t):'';
- $('ttl').textContent=L?'Ladder in prima persona':t?t.nome:'VOD SC2 senza spoiler';
- $('sub').textContent=L?'Le partite dei professionisti viste dal loro schermo. Tutto gratis, senza abbonamenti.':t?range(t):'Scegli un torneo. Nessun risultato, e i giocatori che anticipano qualcosa restano nascosti finché non li riveli tu.';
+ $('ttl').textContent=L?'Pro ladder POVs':t?t.nome:'Spoiler-free SC2 VODs';
+ $('sub').textContent=L?'Pro players on the ladder, straight from their own screens. All free, no subscription needed.':t?range(t):'Pick a tournament. No results anywhere, and any name that would give something away stays hidden until you reveal it.';
  L?ladder(t):t?one(t):home();if(top)scrollTo(0,0);
 }
 addEventListener('hashchange',()=>show(true));
@@ -610,12 +611,12 @@ box.addEventListener('change',e=>{const t=cur(),m=e.target.dataset.m;if(!t||!m)r
 const refresh=fermo=>{const t=cur();if(!t)return home();const p=t.giorni.flatMap(x=>x.partite),u=daRipr(t),sos=u?.x,R=$('ripr');
  if(u)R.innerHTML=carta(u,u.g.titolo);else if(!fermo)R.innerHTML='';R.classList.toggle('vuoto',!u);
  const next=u?u.m:t.ladder?null:t.giorni.flatMap(soloP).find(m=>!is(t.id,m.id));
- box.querySelectorAll('.go,.tutto').forEach(a=>{const li=a.closest('li'),i=li?.querySelector('input'),m=a.dataset.m||i.dataset.m,v=visto(t.id,m,a.href),q=a.parentElement.querySelector('.prog'),iniz=/^Visti /.test(v);
-  q.textContent=iniz?v:v||li&&is(t.id,m)?t.ladder?'Visto':'Vista':'';q.classList.toggle('iniz',iniz);if(!li)return;
+ box.querySelectorAll('.go,.tutto').forEach(a=>{const li=a.closest('li'),i=li?.querySelector('input'),m=a.dataset.m||i.dataset.m,v=visto(t.id,m,a.href),q=a.parentElement.querySelector('.prog'),iniz=/^Watched /.test(v);
+  q.textContent=iniz?v:v||li&&is(t.id,m)?'Watched':'';q.classList.toggle('iniz',iniz);if(!li)return;
   i.checked=is(t.id,m);li.classList.toggle('seen',i.checked);li.classList.toggle('next',m===next?.id&&!sos?.cast);segnaC(m,i.checked,m===next?.id,m===u?.m.id);a.innerHTML=logo(a.href)+tasto(t.id,m,a.href)});
  box.querySelectorAll('.alt a').forEach(a=>{const k=a.dataset.k;a.classList.toggle('qui',sos?.k===k);a.title=visto(t.id,k,a.href)});rivela(t);segnaG(t,next)};
 
-const ready=Promise.all([fetch('tornei.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('giocatori.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('ladder.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([j,g,l])=>{list=j;gio=g;caricaL(l);riunisci(seen);if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Non riesco a caricare i tornei. Ricarica la pagina.</p>'});
+const ready=Promise.all([fetch('tornei.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch('giocatori.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('ladder.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([j,g,l])=>{list=j;gio=g;caricaL(l);riunisci(seen);if(io)show()}).catch(()=>{box.innerHTML='<p class="note" style="padding-block:28px">Couldn’t load the tournaments. Reload the page to try again.</p>'});
 $('io').onclick=()=>{if(D.open)chiudi();store.del('vod-profilo');scegli()};
 // Il profilo puo' cambiare nome o sparire da un altro dispositivo: si controlla all'avvio e quando si torna sulla pagina, mai con un video aperto.
 const verifica=()=>{const p=io;if(!p?.id||$('play').open||$('app').hidden)return;rest('vod_profili?select=id,nome,razza,immagine&id=eq.'+p.id).then(q=>{if(io!==p||$('play').open||$('app').hidden)return;if(!q.length){io=null;store.del('vod-profilo');return scegli()}if(q[0].razza!==p.razza||q[0].nome!==p.nome||q[0].immagine!==(p.immagine??null)){Object.assign(p,q[0]);store.set('vod-profilo',p);razza(p.razza);$('io').innerHTML=av(chi(p))+'<span>'+esc(p.nome)+'</span>'}}).catch(()=>{})};
@@ -637,7 +638,7 @@ const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`;
 const metti=(q,n,l,t)=>D.querySelectorAll(q).forEach(b=>{b.innerHTML=svg(n);b.setAttribute('aria-label',l);b.title=t||l});
 D.querySelectorAll('[data-i]').forEach(b=>b.innerHTML=svg(b.dataset.i));
 const lampo=(x,id='lampo')=>{const l=$(id);l.textContent=x;l.classList.remove('via');void l.offsetWidth;l.classList.add('via')};$('tl').onanimationend=e=>e.target.classList.remove('via');
-const stato=on=>{if(!P)return;P.on=on;metti('.i[data-k=pp]',on?'pausa':'play',on?'Pausa':'Riproduci',(on?'Pausa':'Riproduci')+' (spazio o K)');if(MS){MS.playbackState=on?'playing':'paused';on?silenzio():au?.pause()}muovi()};
+const stato=on=>{if(!P)return;P.on=on;metti('.i[data-k=pp]',on?'pausa':'play',on?'Pause':'Play',(on?'Pause':'Play')+' (Space or K)');if(MS){MS.playbackState=on?'playing':'paused';on?silenzio():au?.pause()}muovi()};
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 // Tasti multimediali: il browser li da' alla pagina solo se suona qualcosa di suo, quindi accanto al video gira un audio muto.
 // Su iPhone e iPad no: li' un secondo audio puo' fermare il video.
@@ -647,9 +648,9 @@ const silenzio=()=>{if(!MS)return;if(!au){const n=80000,b=new DataView(new Array
  new Uint8Array(b.buffer,44).fill(128);au=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));au.loop=true}au.play().catch(()=>{})};
 const media=on=>{if(!MS)return;const f={play:()=>P&&!P.on&&comando('pp'),pause:()=>P?.on&&comando('pp'),previoustrack:()=>comando('-60'),nexttrack:()=>comando('60'),seekbackward:()=>comando('-60'),seekforward:()=>comando('60')};
  for(const k in f)try{MS.setActionHandler(k,on?f[k]:null)}catch(e){}
- if(self.MediaMetadata)MS.metadata=on?new MediaMetadata({title:$('pn').textContent,artist:'VOD SC2'}):null;if(!on){au?.pause();MS.playbackState='none'}};
+ if(self.MediaMetadata)MS.metadata=on?new MediaMetadata({title:$('pn').textContent,artist:'SC2 VODs'}):null;if(!on){au?.pause();MS.playbackState='none'}};
 const volume=()=>store.get('vod-volume')??100;
-const audio=m=>{if(!P)return;P.muto=m;metti('#mu',m?'muto':'suono',m?'Attiva audio':'Togli audio',(m?'Attiva audio':'Togli audio')+' (M)');$('suona').hidden=!m||!P.forzato;$('suona').textContent='Attiva audio';const n=m?0:volume();$('vol').value=n;$('vol').style.setProperty('--p',n+'%')};
+const audio=m=>{if(!P)return;P.muto=m;metti('#mu',m?'muto':'suono',m?'Unmute':'Mute',(m?'Unmute':'Mute')+' (M)');$('suona').hidden=!m||!P.forzato;$('suona').textContent='Unmute';const n=m?0:volume();$('vol').value=n;$('vol').style.setProperty('--p',n+'%')};
 const ore=n=>[n/3600|0,n%3600/60|0,n%60].map(x=>String(x).padStart(2,'0')).join(':').replace(/^00:/,'');
 const orologio=n=>{n=Math.max(0,Math.floor(n));const tot=P?.v.dur;$('pe').textContent=ore(n)+(tot?' / '+ore(tot):'');
  // Ladder: la durata non e' uno spoiler, la barra va dall'inizio alla fine.
@@ -676,19 +677,19 @@ const salva=solo=>{const me=P;if(!me?.v.m||me.pos==null||!io)return;const{t,k:m}
 // Qualita': Twitch la lascia scegliere, YouTube accetta solo l'automatica. La scelta vale per i video successivi.
 const qualita=w=>{const l=w?.getQualities?.()||[];if(!P)return;P.ql=l;if(!l.length)return;
  const vuole=store.get('vod-qualita'),c=vuole&&l.some(x=>x.group===vuole)?vuole:w.getQuality()||'auto';if(vuole===c&&w.getQuality()!==c)w.setQuality(c);P.qc=c;if(!$('menu').hidden&&$('menu').dataset.vista!=='s')menu(true,$('menu').dataset.vista)};
-const nomeQ=x=>x.group==='auto'?'Automatica':x.name.replace('(Source)','(originale)');
+const nomeQ=x=>x.group==='auto'?'Auto':x.name.replace('(Source)','(source)');
 // Twitch si ferma se il menu gli passa sopra: il video si fa da parte quanto basta, dal lato che lo rimpicciolisce meno.
 const scansa=()=>{const m=$('menu'),a=!m.hidden;St.style.margin='';if(!a||rid()){m.style.bottom='';return}m.style.bottom=C.querySelector('.pc').offsetHeight+10+'px';const W=St.clientWidth,H=St.clientHeight,w=m.offsetWidth+24,h=Math.max(0,m.offsetHeight+22),f=(x,y)=>Math.min(x,y*16/9);
  if(f(W-w,H)>=f(W,H-h))St.style.marginRight=w+'px';else St.style.marginBottom=h+'px'};
 const menu=(su,vista)=>{const m=$('menu');if(su||!m.hidden)tieni();m.hidden=!su;$('ing').setAttribute('aria-expanded',!!su&&vista!=='s');$('lu').setAttribute('aria-expanded',!!su&&vista==='s');m.setAttribute('role',vista==='s'?'group':'menu');if(!su){scansa();return muovi()}const l=P.ql||[],q=l.find(x=>x.group===P.qc);m.dataset.vista=vista||'';
- m.innerHTML=vista==='s'?`<div class="sel"><p>Ferma il video tra<b></b></p><div><button type="button" data-tm="-1" aria-label="Un minuto in meno">−</button><input type="range" min="1" max="90" aria-label="Minuti"><button type="button" data-tm="1" aria-label="Un minuto in più">+</button></div><button type="button" class="main" data-tm="0">${scade?'Riparti da qui':'Avvia'}</button><small>Da ora T parte da questo tempo, su ogni dispositivo.</small></div>`
- :vista==='q'?`<button type="button" class="testa" data-v="">${svg('indietro')}Qualità</button>`+l.map(x=>`<button type="button" role="menuitemradio" data-q="${esc(x.group)}" aria-checked="${x.group===P.qc}">${svg('ok')}${esc(nomeQ(x))}</button>`).join('')
- :`<button type="button" role="menuitem"${l.length?' data-v="q"':' disabled'}>${svg('qualita')}Qualità<em>${esc(q?nomeQ(q):'Automatica')}${l.length?' ›':''}</em></button><button type="button" role="menuitem" data-k="ini">${svg('inizio')}Ricomincia dall’inizio</button>${P.v.k!==P.v.m?'':`<button type="button" role="menuitem" data-k="nat">${svg('orologio')}Comandi con durata</button><a role="menuitem" href="${safe(P.v.u)}" ${ext}>${svg('fuori')}Apri su ${P.v.y?'YouTube':'Twitch'}</a>`}`;
+ m.innerHTML=vista==='s'?`<div class="sel"><p>Stop the video in<b></b></p><div><button type="button" data-tm="-1" aria-label="One minute less">−</button><input type="range" min="1" max="90" aria-label="Minutes"><button type="button" data-tm="1" aria-label="One minute more">+</button></div><button type="button" class="main" data-tm="0">${scade?'Restart timer':'Start'}</button><small>From now on, T starts with this time on all your devices.</small></div>`
+ :vista==='q'?`<button type="button" class="testa" data-v="">${svg('indietro')}Quality</button>`+l.map(x=>`<button type="button" role="menuitemradio" data-q="${esc(x.group)}" aria-checked="${x.group===P.qc}">${svg('ok')}${esc(nomeQ(x))}</button>`).join('')
+ :`<button type="button" role="menuitem"${l.length?' data-v="q"':' disabled'}>${svg('qualita')}Quality<em>${esc(q?nomeQ(q):'Auto')}${l.length?' ›':''}</em></button><button type="button" role="menuitem" data-k="ini">${svg('inizio')}Start over</button>${P.v.k!==P.v.m?'':`<button type="button" role="menuitem" data-k="nat">${svg('orologio')}Controls with running time</button><a role="menuitem" href="${safe(P.v.u)}" ${ext}>${svg('fuori')}Open on ${P.v.y?'YouTube':'Twitch'}</a>`}`;
  if(vista==='s')sceglie(scelta);scansa();muovi()};
 addEventListener('resize',()=>{if(D.open){tieni();scansa()}});
 $('ing').onclick=()=>menu($('menu').hidden||$('menu').dataset.vista==='s');
 // Selettore di Sleep: si apre dalla luna, "Avvia" fa partire il timer e salva i minuti nel profilo.
-let scelta=8;const sceglie=n=>{scelta=Math.min(90,Math.max(1,n));const x=$('menu').querySelector('.sel input');if(!x)return;x.value=scelta;x.setAttribute('aria-valuetext',scelta+' minuti');x.style.setProperty('--p',(scelta-1)/89*100+'%');$('menu').querySelector('.sel b').textContent=scelta+' min'};
+let scelta=8;const sceglie=n=>{scelta=Math.min(90,Math.max(1,n));const x=$('menu').querySelector('.sel input');if(!x)return;x.value=scelta;x.setAttribute('aria-valuetext',scelta+(scelta===1?' minute':' minutes'));x.style.setProperty('--p',(scelta-1)/89*100+'%');$('menu').querySelector('.sel b').textContent=scelta+' min'};
 const avviaScelta=()=>{const g=seen._sito??={},x=g._sleep={v:true,t:adesso(g._sleep),s:scelta};keep();push([['_sito','_sleep',x]]);menu(false);parti()};
 $('lu').onclick=()=>{if(!P)return;if(!$('menu').hidden&&$('menu').dataset.vista==='s')return menu(false);scelta=minTimer();menu(true,'s')};
 $('menu').addEventListener('input',e=>{if(e.target.matches('.sel input'))sceglie(+e.target.value)});
@@ -699,10 +700,10 @@ const metteVol=n=>{$('vol').value=n;$('vol').style.setProperty('--p',n+'%');if(!
 $('vol').oninput=e=>metteVol(+e.target.value);$('vol').onchange=e=>e.target.blur();
 const WK=/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Android/.test(navigator.userAgent);
 // iPhone e iPad: l'audio parte solo con un tocco dentro il riquadro di Twitch o YouTube, non da un nostro pulsante.
-const tocca=me=>{St.classList.add('tocca');if(me.v.y)St.classList.add('ferma');velo('');$('suona').textContent='Tocca il video';$('suona').hidden=false;muovi()};
+const tocca=me=>{St.classList.add('tocca');if(me.v.y)St.classList.add('ferma');velo('');$('suona').textContent='Tap the video';$('suona').hidden=false;muovi()};
 const hms=n=>`${n/3600|0}h${n%3600/60|0}m${n%60|0}s`;
 async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();salva();clearInterval(P?.giro);P={v,nat,on:false,pos:null,da:0};const me=P,da=v.da??v.s;
- $('vid').innerHTML='<div id="slot"></div>';St.classList.toggle('mio',!nat);St.classList.remove('tocca');St.classList.toggle('ferma',!nat&&!!v.y);C.classList.toggle('nat',!!nat);C.classList.remove('notte');menu(false);audio(!!v.zitto);stato(false);velo(nat||v.w?'':'Avvio il video…');
+ $('vid').innerHTML='<div id="slot"></div>';St.classList.toggle('mio',!nat);St.classList.remove('tocca');St.classList.toggle('ferma',!nat&&!!v.y);C.classList.toggle('nat',!!nat);C.classList.remove('notte');menu(false);audio(!!v.zitto);stato(false);velo(nat||v.w?'':'Starting video…');
  me.giro=setInterval(()=>segna(me),1000);me.max=0;me.zero=Math.min(v.s,da);orologio(da-me.zero);
  // YouTube mostra il titolo (possibile spoiler) quando parte, dopo una pausa e a volte quando il riquadro cambia misura:
  // per questo resta allungato (.ferma) per tutto il video. L'immagine e' identica, il titolo e' sempre fuori dalla vista.
@@ -714,12 +715,12 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
   // Fermato da Twitch perche' la pagina non si vede: al ritorno riparte da solo (vedi riprendi).
   if(!me.ferma&&!IOS&&(document.hidden||!document.hasFocus()||!nat&&Date.now()-tornato<3000)){me.sosp=true;if(!document.hidden&&document.hasFocus())setTimeout(riprendi,0)}
   stato(false);salva();if(!nat&&v.y){velo('');St.classList.add('ferma')}};
- const finito=()=>{if(!qui())return;stato(false);me.finito=true;me.sosp=false;salva();velo('Il video è finito.','')};
+ const finito=()=>{if(!qui())return;stato(false);me.finito=true;me.sosp=false;salva();velo('That’s the end of the video.','')};
  if(!nat&&WK&&!(IOS&&v.w))me.muta=setTimeout(()=>{if(qui()&&!me.on&&me.play){me.forzato=true;me.zitto(true);audio(true);me.play()}},IOS?1500:5000);
- if(!nat&&v.y)me.att=setTimeout(()=>qui()&&!me.on&&velo('Il video è pronto.','Riproduci'),8500);
+ if(!nat&&v.y)me.att=setTimeout(()=>qui()&&!me.on&&velo('The video is ready.','Play'),8500);
  try{
   if(v.y){await load('https://www.youtube.com/iframe_api');while(!self.YT?.Player){await new Promise(k=>setTimeout(k,60));if(!qui())return}if(!qui())return;
-   const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:da,controls:nat?1:0,disablekb:nat?0:1,fs:nat?1:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>{clearTimeout(me.att);clearTimeout(me.muta);qui()&&velo(v.k!==v.m?'YouTube non permette di vedere qui questo video. Chiudi e scegli un altro cast.':'YouTube non permette di vedere qui questo video. Aprilo dal menu delle impostazioni.')}}});
+   const y=new YT.Player('slot',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:v.y,playerVars:{autoplay:1,start:da,controls:nat?1:0,disablekb:nat?0:1,fs:nat?1:0,rel:0,playsinline:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>y.playVideo(),onStateChange:e=>{const q=e.data;q===1?partito():q===2?fermo():q===0&&finito()},onError:()=>{clearTimeout(me.att);clearTimeout(me.muta);qui()&&velo(v.k!==v.m?'YouTube won’t let this video play here. Close it and pick another cast.':'YouTube won’t let this video play here. Open it from the settings menu instead.')}}});
    // Pubblicita' prima del video: YouTube non la dice "partita", ma il suo tempo scorre. Si scopre, se no si sentirebbe solo l'audio.
    const spia=setInterval(()=>{if(!qui()||me.visto)return clearInterval(spia);const c=y.getCurrentTime?.(),d=c-me.pt;me.pt=c;if(d>0&&d<2)me.pn=(me.pn||0)+1;else if(d)me.pn=0;if(me.pn>1){clearTimeout(me.att);clearTimeout(me.muta);velo('')}},300);
    // Durante le pubblicita' YouTube da' il tempo della pubblicita': si tiene l'ultima posizione buona.
@@ -733,7 +734,7 @@ async function avvia(v,nat){const g=++giro,qui=()=>g===giro&&D.open;P?.fine?.();
      const va=()=>{if(!qui()||me.prova!==id||me.gira||me.ferma)return;const f=Date.now()<(me.tieni||0);
       if(f||i++<(w.getPlayerState?.().playback==='Buffering'?11:4)){if(me.visto)scuoti();w.play();return setTimeout(va,f?120:900)}
       if(document.hidden)me.sosp=true;else if(me.visto&&!IOS)rifai(me)};va()},bloccato:()=>/Idle|Ready/.test(w.getPlayerState?.().playback),pause:()=>w.pause(),ora:()=>me.da?w.getCurrentTime():da,vai:n=>w.seek(n),zitto:m=>w.setMuted(m),volume:n=>w.setVolume(n/100),setQ:q=>w.setQuality(q),sentoMuto:()=>w.getMuted?.()});if(IOS&&!nat)tocca(me)}
- }catch(e){if(qui())velo('Non riesco a caricare il lettore. Aprilo dal menu delle impostazioni.')}}
+ }catch(e){if(qui())velo('Couldn’t load the player. Open the video from the settings menu instead.')}}
 // Twitch si ferma quando la pagina non si vede (altra scrivania o app a schermo intero) e a volte poi ignora play.
 // Al ritorno si riprova; se non risponde si ricarica il lettore dallo stesso punto. Una pausa chiesta resta una pausa.
 let tornato=0;
@@ -748,11 +749,11 @@ const riprendi=()=>{const me=P;if(IOS||!me?.play||document.hidden||me.ferma||me.
  if(!me.gira||!me.v.w)return;const n=me.ora(),ok=()=>me===P&&me.gira&&!me.ferma&&!me.finito&&!document.hidden,su=()=>{me.gira=false;me.tieni=Date.now()+2500;me.play()};clearTimeout(me.c1);clearTimeout(me.c2);
  me.c1=setTimeout(()=>{if(ok()&&me.bloccato())su()},1500);me.c2=setTimeout(()=>{if(ok()&&me.ora()===n)su()},6000);setTimeout(()=>me===P&&me.gira&&scuoti(true),300)};
 addEventListener('visibilitychange',()=>{if(!document.hidden){tornato=Date.now();riprendi()}});addEventListener('focus',riprendi);
-const prepara=(u,n,t,m,k=m)=>{const L=t==='ladder'&&trovaL(m),v={...dove(u),t,m,k,u,...(L?{dur:L.s}:{})},x=seen[t]?.[k];C.classList.toggle('dur',!!L);$('bar').setAttribute('aria-label',L?'Posizione nel video':'Posizione, fino al punto più avanti raggiunto');if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);$('pn').textContent=n;media(true);return v};
+const prepara=(u,n,t,m,k=m)=>{const L=t==='ladder'&&trovaL(m),v={...dove(u),t,m,k,u,...(L?{dur:L.s}:{})},x=seen[t]?.[k];C.classList.toggle('dur',!!L);$('bar').setAttribute('aria-label',L?'Position in the video':'Position, up to the furthest point you’ve reached');if(x?.s>0&&!x.fine&&Math.abs(x.s-v.s)>10)v.da=Math.max(0,x.s-3);$('pn').textContent=n;media(true);return v};
 const apri=(u,n,t,m,k)=>{if(P&&!P.finito)segna(P);const v=prepara(u,n,t,m,k);$('app').inert=true;D.show();disegnaT();document.activeElement?.blur();avvia(v,false);disegnaV();piccolo()};
 // Video precedente e successivo: l'ordine e' quello dell'elenco, anche da una giornata all'altra. Da una giornata intera si passa alle altre giornate intere.
-const vicino=d=>{const L=P?.v.t==='ladder',t=L?{giorni:LADDER.giorni.filter(g=>g.partite.some(m=>m.id===P.v.m))}:list.find(x=>x.id===P?.v.t);if(!t)return;const f=t.giorni.flatMap((g,i)=>P.v.m[0]==='_'?g.completo?[{id:intera(g,i),url:g.completo.url,fase:g.titolo+', giornata intera'}]:[]:t.giorni.some(y=>intG(y)?.id===P.v.m)?[intG(g)].filter(Boolean):soloP(g)).filter(m=>dove(m.url)),i=f.findIndex(m=>m.id===P.v.m);return i<0?null:f[i+d]};
-const disegnaV=()=>[['prec',-1,'Video precedente','P'],['succ',1,'Video successivo','N']].forEach(([k,d,l,h])=>{const b=C.querySelector(`[data-k=${k}]`),m=vicino(d);b.disabled=!m;b.title=m?`${l}: ${m.fase} (${h})`:`Questo è ${d>0?'l’ultimo':'il primo'} video ${P?.v.t==='ladder'?'di questo giocatore':'del torneo'}`});
+const vicino=d=>{const L=P?.v.t==='ladder',t=L?{giorni:LADDER.giorni.filter(g=>g.partite.some(m=>m.id===P.v.m))}:list.find(x=>x.id===P?.v.t);if(!t)return;const f=t.giorni.flatMap((g,i)=>P.v.m[0]==='_'?g.completo?[{id:intera(g,i),url:g.completo.url,fase:g.titolo+', full day'}]:[]:t.giorni.some(y=>intG(y)?.id===P.v.m)?[intG(g)].filter(Boolean):soloP(g)).filter(m=>dove(m.url)),i=f.findIndex(m=>m.id===P.v.m);return i<0?null:f[i+d]};
+const disegnaV=()=>[['prec',-1,'Previous video','P'],['succ',1,'Next video','N']].forEach(([k,d,l,h])=>{const b=C.querySelector(`[data-k=${k}]`),m=vicino(d);b.disabled=!m;b.title=m?`${l}: ${m.fase} (${h})`:`This is ${P?.v.t==='ladder'?'this player’s':'the tournament’s'} ${d>0?'last':'first'} video`});
 const passa=d=>{const m=vicino(d);if(!m)return;if(!P.finito)segna(P);const v=prepara(m.url,m.fase,P.v.t,m.id);v.passa=v.altro=true;avvia(v,false);disegnaV();piccolo();if(rid())scopriL(rigaDi(m.id));if(rid())rigaDi(m.id)?.scrollIntoView({block:'nearest',behavior:liscio()})};
 // Timer come ShuttiePy: parte da 8 minuti, ogni pressione di T ne aggiunge 2, senza limite. Continua anche passando a un altro video.
 // Una pagina non puo' mandare in standby il computer: alla fine toglie il video e l'audio muto, che lo tengono sveglio, e lo standby lo decide il sistema.
@@ -763,11 +764,11 @@ const finale=()=>!!scade&&D.open&&(scade-Date.now()<=2e4||Date.now()<resta);
 // Minuti di partenza: nel profilo, come riga dei segni (torneo _sito, partita _sleep, s = minuti).
 const minTimer=()=>seen._sito?._sleep?.s||8;
 const disegnaT=()=>{const b=$('tm'),n=Math.max(0,Math.ceil((scade-Date.now())/1000)),va=!!scade,fin=finale();b.classList.toggle('va',va);$('tx').classList.toggle('va',va);
- b.textContent=va?(n/60|0)+':'+String(n%60).padStart(2,'0'):'';b.setAttribute('aria-label','Sleep: aggiungi 2 minuti');b.title='Aggiungi 2 minuti (T). Maiusc T toglie il timer';
- const u=$('lu'),l='Sleep: scegli tra quanto fermare il video';u.classList.toggle('va',va);u.dataset.h=va?'':'T';u.setAttribute('aria-label',l);u.title=va?l:l+`. T parte da ${minTimer()} min`;
- $('fin').hidden=!fin;if(fin){const di=Date.now()<resta;$('fin-t').textContent=di?'+2 min. Il video si ferma tra':'Il video si ferma tra';$('fin-n').textContent=(n/60|0)+':'+String(n%60).padStart(2,'0');$('fin').firstChild.style.transform=`scaleX(${Math.min(1,(scade-Date.now())/2e4)})`;if(!$('menu').hidden)menu(false);muovi()}};
+ b.textContent=va?(n/60|0)+':'+String(n%60).padStart(2,'0'):'';b.setAttribute('aria-label','Sleep timer: add 2 minutes');b.title='Add 2 minutes (T). Shift T turns the timer off';
+ const u=$('lu'),l='Sleep timer: choose when the video stops';u.classList.toggle('va',va);u.dataset.h=va?'':'T';u.setAttribute('aria-label',l);u.title=va?l:l+`. T starts at ${minTimer()} min`;
+ $('fin').hidden=!fin;if(fin){const di=Date.now()<resta;$('fin-t').textContent=di?'+2 min. Video stops in':'Video stops in';$('fin-n').textContent=(n/60|0)+':'+String(n%60).padStart(2,'0');$('fin').firstChild.style.transform=`scaleX(${Math.min(1,(scade-Date.now())/2e4)})`;if(!$('menu').hidden)menu(false);muovi()}};
 const fermaT=()=>{clearInterval(battito);scade=resta=0;disegnaT()};
-const annulla=()=>{fermaT();lampo('Tolto','tl');muovi()};
+const annulla=()=>{fermaT();lampo('Off','tl');muovi()};
 const parti=()=>{clearInterval(battito);resta=0;scade=Date.now()+minTimer()*6e4;battito=setInterval(()=>{if(Date.now()>=scade){fermaT();spegni()}else disegnaT()},250);lampo(minTimer()+' min','tl');disegnaT();muovi()};
 const timer=()=>{if(finale())resta=Date.now()+3000;if(!scade)return parti();scade+=12e4;lampo('+2 min','tl');disegnaT();muovi()};
 const spegni=()=>{const me=P;if(!me)return;if(!me.finito)segna(me);salva();menu(false);giro++;clearTimeout(me.att);clearTimeout(me.muta);clearInterval(me.giro);St.classList.remove('tocca');me.ferma=true;try{me.pause?.()}catch(e){}
@@ -775,7 +776,7 @@ const spegni=()=>{const me=P;if(!me)return;if(!me.finito)segna(me);salva();menu(
  const g=giro;setTimeout(()=>{if(P!==me||giro!==g)return;me.fine?.();me.fine=no;$('vid').innerHTML='';St.classList.remove('ferma')},1600);
  const v={...me.v,da:Math.max(0,Math.floor(me.pos??me.v.da??me.v.s))},no=()=>{};
  Object.assign(me,{play:()=>avvia(v,me.nat),pause:no,ora:()=>v.da,vai:n=>{v.da=Math.floor(n)},zitto:no,volume:no,setQ:no,sentoMuto:null,notte:true,visto:true});C.classList.add('notte');
- stato(false);au?.pause();velo('Il video è fermo e lo standby può partire.','Riprendi')};
+ stato(false);au?.pause();velo('The video has stopped, so your device can go to sleep.','Resume')};
 const comando=k=>{if(!P)return;
  if(k==='timer')return timer();
  if(k==='ancora')return scade&&timer();
@@ -793,7 +794,7 @@ const comando=k=>{if(!P)return;
 // Dopo un clic il tasto non resta selezionato (con la tastiera si').
 C.addEventListener('click',e=>{if(e.detail)e.target.closest('button,a')?.blur()});
 C.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)comando(b.dataset.k)});
-const vai=()=>{if(!P?.play)return;if(P.v.y&&!P.visto){velo('Avvio il video…');return P.play()}velo('');P.play()};
+const vai=()=>{if(!P?.play)return;if(P.v.y&&!P.visto){velo('Starting video…');return P.play()}velo('');P.play()};
 // Mouse: un clic pausa, doppio clic schermo intero. Dito: un tocco mostra o nasconde i comandi, due ai lati saltano 10 secondi.
 let clic=null,dito=false,ultimo=0;
 St.onclick=e=>{if(e.target.closest('#velo'))return;if(!$('menu').hidden)return menu(false);if(!P?.visto)return comando('pp');
@@ -823,7 +824,7 @@ document.addEventListener('keyup',e=>{if(D.open&&e.key===' ')e.preventDefault()}
 // Schermo intero: quello del browser dove c'e' (con prefisso su Safari vecchi), altrimenti il video riempie la pagina (iPhone).
 let quieto,scopri=false;const muovi=()=>{const pc=C.querySelector('.pc');C.classList.remove('fermo');C.classList.toggle('posto',innerHeight-innerWidth*9/16>=pc.offsetHeight);clearTimeout(quieto);quieto=setTimeout(()=>{if((P?.on&&!P.nat||P?.notte)&&!P.trascina&&$('menu').hidden)C.classList.add('fermo')},3000)};
 const inFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
-const pieno=on=>{C.classList.toggle('pieno',on);const l=on?'Esci dallo schermo intero':'Schermo intero';metti('[data-k=fs]',on?'esci':'pieno',l,l+' (F)');if(D.open)piccolo();muovi()};
+const pieno=on=>{C.classList.toggle('pieno',on);const l=on?'Exit full screen':'Full screen';metti('[data-k=fs]',on?'esci':'pieno',l,l+' (F)');if(D.open)piccolo();muovi()};
 const tieni=()=>{if(P?.on)P.tieni=Date.now()+4000}; // passando a schermo intero il video non deve fermarsi
 const esciFs=()=>{tieni();if(inFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else pieno(false)};
 const intero=()=>{tieni();if(C.classList.contains('pieno'))return esciFs();const E=document.documentElement,q=E.requestFullscreen||E.webkitRequestFullscreen;if(!q)return pieno(true);try{q.call(E)?.catch?.(()=>pieno(true))}catch(e){pieno(true)}};
@@ -836,7 +837,7 @@ let mini=!!store.get('vod-piccolo');const larga=matchMedia('(min-width:1000px) a
 const rid=()=>root.classList.contains('rid'),largo=n=>n?root.style.setProperty('--wp',n+'px'):root.style.removeProperty('--wp');largo(store.get('vod-piccolo-w'));
 const piccolo=()=>{const t=cur(),puo=larga.matches&&D.open&&!!P&&!!t&&!t.ladder&&t.id===P.v.t,on=puo&&mini&&!C.classList.contains('pieno');
  box.querySelectorAll('li').forEach(l=>l.classList.toggle('onda',puo&&l.querySelector('input')?.dataset.m===P.v.m));
- const l=on?'Ingrandisci il video':'Riduci il video nell’angolo';metti('[data-k=mini]',on?'grande':'mini',l,l+' (I)');root.classList.toggle('puo',puo);if(D.open)$('app').inert=!on;
+ const l=on?'Expand video':'Shrink video to the corner';metti('[data-k=mini]',on?'grande':'mini',l,l+' (I)');root.classList.toggle('puo',puo);if(D.open)$('app').inert=!on;
  if(on===rid())return;if(!$('menu').hidden)menu(false);tieni();root.classList.toggle('rid',on);if(D.open)muovi()};
 const cambiaMisura=()=>{if(!root.classList.contains('puo'))return;mini=!mini;store.set('vod-piccolo',mini);piccolo()};
 larga.addEventListener('change',piccolo);addEventListener('hashchange',()=>{if(rid())chiudi()});
@@ -855,6 +856,6 @@ box.addEventListener('click',e=>{const c=e.target.closest('[data-riprendi]');if(
 box.addEventListener('click',async e=>{const a=e.target.closest('.go,.tutto,.alt a');if(!a||!interno(e,a))return;e.preventDefault();if(apro)return;if(rid()&&a.matches('li.onda .go')&&P?.v.k===P?.v.m)return comando('pp');apro=true;silenzio();
  const t=cur().id,li=a.closest('li'),m=a.dataset.m||li.querySelector('input').dataset.m;
  if(io?.id&&Date.now()-fresco>15000)await Promise.race([sync(),new Promise(k=>setTimeout(k,900))]);
- apro=false;if(li)segnaAperto(a);apri(a.href,(t==='ladder'?trovaL(m).fase:li?.querySelector('.fa b').lastChild.textContent||a.closest('section').querySelector('h2').textContent+(m[0]==='_'?', giornata intera':', trasmissione intera'))+(a.dataset.cast?' · Cast: '+a.dataset.cast:''),t,m,a.dataset.k)});
+ apro=false;if(li)segnaAperto(a);apri(a.href,(t==='ladder'?trovaL(m).fase:li?.querySelector('.fa b').lastChild.textContent||a.closest('section').querySelector('h2').textContent+(m[0]==='_'?', full day':', full broadcast'))+(a.dataset.cast?' · Cast by '+a.dataset.cast:''),t,m,a.dataset.k)});
 }
 </script></body></html>
